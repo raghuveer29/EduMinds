@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% block title %}Live Mentoring Rooms – EduMinds{% endblock %}
+{% block page_title %}Live Mentoring Rooms{% endblock %}
+{% block content %}
+<div class="min-h-full bg-[#FAF9F6] text-[#111111] p-4 sm:p-6 md:p-8 max-w-5xl mx-auto space-y-8 animate-fade-up">
+
+  <!-- Header Surface -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E0]">
+    <div class="space-y-1">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-6 h-6 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+        <h1 class="text-2xl font-bold text-[#111111] tracking-tight">Live Mentoring Rooms</h1>
+      </div>
+      <p class="text-xs text-[#525252] max-w-xl leading-relaxed">
+        Connect with your academic mentor through real-time video, audio, and screen sharing.
+      </p>
+    </div>
+    <a href="{{ url_for('student.dashboard') }}" class="px-3.5 py-2 bg-[#FFFFFF] hover:bg-[#FAF9F6] text-[#111111] font-semibold text-xs rounded-xl border border-[#E5E5E0] shadow-2xs transition shrink-0 self-start sm:self-auto flex items-center gap-1.5 cursor-pointer">
+      <span aria-hidden="true">←</span> Back to Dashboard
+    </a>
+  </div>
+
+  {% set active_rooms = invitations | selectattr("status", "equalto", "active") | list %}
+  {% set scheduled_rooms = invitations | selectattr("status", "equalto", "scheduled") | list %}
+  {% set completed_rooms = invitations | selectattr("status", "equalto", "completed") | list %}
+
+  <!-- LIVE NOW SECTION -->
+  <section class="space-y-4 pb-8 border-b border-[#E5E5E0]">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="relative flex h-3 w-3 items-center justify-center">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38A169] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#22543D]"></span>
+        </div>
+        <h2 class="text-base font-bold text-[#111111]">Live Now</h2>
+      </div>
+      {% if active_rooms %}
+        <span class="text-[11px] font-bold text-[#22543D] bg-[#F0FFF4] border border-[#9AE6B4] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+          {{ active_rooms | length }} Active
+        </span>
+      {% endif %}
+    </div>
+    
+    {% if active_rooms %}
+      <div class="space-y-3">
+        {% for session in active_rooms %}
+        <div class="bg-[#FFFFFF] p-5 rounded-2xl border border-[#9AE6B4] shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative overflow-hidden">
+          <div class="space-y-2 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F0FFF4] text-[#22543D] border border-[#9AE6B4] tracking-wide uppercase">
+                LIVE NOW
+              </span>
+              {% if session.academic_category %}
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF9F6] text-[#111111] border border-[#E5E5E0] uppercase tracking-wide">
+                  {{ session.academic_category }}
+                </span>
+              {% endif %}
+            </div>
+            
+            <h3 class="text-sm font-bold text-[#111111] truncate">{{ session.title }}</h3>
+            <p class="text-xs text-[#525252]">
+              Mentor: <strong class="text-[#111111] font-semibold">{{ session.mentor_name }}</strong>
+              {% if session.topic %}
+                <span class="text-[#737373] mx-1">•</span> Topic: <span class="text-[#111111] font-medium">{{ session.topic }}</span>
+              {% endif %}
+            </p>
+            {% if session.description %}
+              <p class="text-xs text-[#525252] leading-relaxed line-clamp-2 max-w-2xl">{{ session.description }}</p>
+            {% endif %}
+            <div class="text-[11px] text-[#737373] flex items-center gap-1 font-medium pt-0.5">
+              <span>Started {{ session.start_time }}</span>
+            </div>
+          </div>
+
+          <a href="{{ url_for('student.student_live_session_room', meeting_id=session.meeting_id) }}" class="px-5 py-2.5 bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-semibold text-xs rounded-xl border border-[#D6C49D] shadow-2xs transition shrink-0 flex items-center gap-1.5 self-stretch sm:self-auto justify-center cursor-pointer">
+            Join Live Room <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="py-4 px-5 bg-[#FFFFFF] border border-[#E5E5E0] rounded-xl flex items-center gap-3 text-xs text-[#525252]">
+        <svg class="w-4 h-4 text-[#737373] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+        <span>There are no active live sessions right now. Active rooms hosted by mentors will appear here.</span>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- SCHEDULED SESSIONS SECTION -->
+  <section class="space-y-4 pb-8 border-b border-[#E5E5E0]">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <h2 class="text-base font-bold text-[#111111]">Scheduled Sessions</h2>
+      </div>
+      {% if scheduled_rooms %}
+        <span class="text-[11px] font-bold text-[#525252] bg-[#FAF9F6] border border-[#E5E5E0] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+          {{ scheduled_rooms | length }} Upcoming
+        </span>
+      {% endif %}
+    </div>
+
+    {% if scheduled_rooms %}
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl divide-y divide-[#E5E5E0] overflow-hidden shadow-2xs">
+        {% for session in scheduled_rooms %}
+        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF9F6] transition-colors">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[#111111] font-bold text-sm">{{ session.title }}</span>
+              {% if session.academic_category %}
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#FAF9F6] text-[#111111] border border-[#E5E5E0] uppercase">{{ session.academic_category }}</span>
+              {% endif %}
+            </div>
+            <div class="text-xs text-[#525252]">
+              Mentor: <strong class="text-[#111111]">{{ session.mentor_name }}</strong>
+              {% if session.topic %}
+                <span class="text-[#737373] mx-1">•</span> Topic: {{ session.topic }}
+              {% endif %}
+            </div>
+            <div class="text-xs text-[#737373] flex items-center gap-3 font-medium pt-0.5 flex-wrap">
+              <span>Date: {{ session.session_date }}</span>
+              <span>Time: {{ session.start_time }}</span>
+              {% if session.end_time_or_duration %}
+                <span>Duration: {{ session.end_time_or_duration }}</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="shrink-0 pt-1 sm:pt-0">
+            <span class="px-3 py-1 bg-[#FAF9F6] text-[#737373] font-semibold text-xs rounded-lg border border-[#E5E5E0] inline-block">
+              Waiting for Host
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="py-4 px-5 bg-[#FFFFFF] border border-[#E5E5E0] rounded-xl flex items-center gap-3 text-xs text-[#525252]">
+        <svg class="w-4 h-4 text-[#737373] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span>No upcoming live sessions are currently scheduled.</span>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- PAST SESSIONS SECTION -->
+  <section class="space-y-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 13l4 4L19 7"/>
+        </svg>
+        <h2 class="text-base font-bold text-[#111111]">Past Sessions</h2>
+      </div>
+      {% if completed_rooms %}
+        <span class="bg-[#111111] text-[#FFFFFF] px-3 py-0.5 rounded-full text-[11px] font-semibold">
+          {{ completed_rooms | length }} History
+        </span>
+      {% endif %}
+    </div>
+
+    {% if completed_rooms %}
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl divide-y divide-[#E5E5E0] overflow-hidden shadow-2xs">
+        {% for session in completed_rooms %}
+        <div class="p-4 sm:p-5 hover:bg-[#FAF9F6] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+          <div class="space-y-2 min-w-0">
+            <!-- TOP: Title & Category -->
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-[#111111] font-bold text-sm">{{ session.title }}</span>
+              {% if session.academic_category %}
+                <span class="bg-[#FAF9F6] text-[#111111] border border-[#E5E5E0] px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide">
+                  {{ session.academic_category }}
+                </span>
+              {% endif %}
+            </div>
+            
+            <!-- MIDDLE: Mentor & Topic -->
+            <div class="text-[#525252] text-xs flex items-center gap-2 flex-wrap">
+              <span>Mentor: <strong class="text-[#111111] font-semibold">{{ session.mentor_name }}</strong></span>
+              {% if session.topic %}
+                <span class="text-[#737373]">•</span>
+                <span>Topic: <strong class="text-[#111111] font-medium">{{ session.topic }}</strong></span>
+              {% endif %}
+            </div>
+
+            <!-- BOTTOM: Date -->
+            <div class="text-[#737373] text-xs font-medium pt-0.5">
+              Held on: <span class="text-[#111111] font-semibold">{{ session.session_date }}</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Status Badge -->
+          <div class="shrink-0 self-start sm:self-center">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#F0FFF4] text-[#22543D] border border-[#9AE6B4] flex items-center gap-1.5">
+              Completed
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="py-4 px-5 bg-[#FFFFFF] border border-[#E5E5E0] rounded-xl flex items-center gap-3 text-xs text-[#525252]">
+        <svg class="w-4 h-4 text-[#737373] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>No previous session history available.</span>
+      </div>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}
+
+

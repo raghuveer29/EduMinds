@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Counselor Profile{% endblock %}
+
+{% block content %}
+<div class="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl space-y-6 animate-fade-up">
+
+        <!-- Header -->
+        <div class="relative overflow-hidden rounded-3xl border border-[#E5E5E0] bg-[#FFFFFF] shadow-xs dark:border-[#2B3038] dark:bg-[#171A20]">
+            <div class="relative p-6 sm:p-8">
+                <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+
+                    <!-- Avatar -->
+                    <div class="flex h-24 w-24 shrink-0 items-center justify-center
+                                rounded-3xl bg-[#F1E2C2] border border-[#D6C49D]
+                                text-3xl font-extrabold uppercase text-[#111111] shadow-xs">
+                        {{ (profile.name or 'C')[0]|upper }}
+                    </div>
+
+                    <!-- Profile heading -->
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-2xl font-bold text-[#111111] sm:text-3xl dark:text-[#F5F5F3]">
+                                {{ profile.name or 'Counselor' }}
+                            </h1>
+
+                            <span class="rounded-full border border-[#D6C49D]
+                                         bg-[#F1E2C2]/40 px-3 py-1 text-xs font-bold
+                                         text-[#111111]
+                                         dark:border-[#F1E2C2]/30 dark:bg-[#F1E2C2]/15
+                                         dark:text-[#F1E2C2]">
+                                Counselor
+                            </span>
+                        </div>
+
+                        <p class="mt-2 text-sm text-[#525252] dark:text-[#A5A8AD]">
+                            {{ profile.department or 'Department not set' }}
+                            {% if profile.year_of_study %}
+                                · {{ profile.year_of_study }}
+                            {% endif %}
+                        </p>
+
+                        <p class="mt-3 max-w-2xl text-sm leading-6 text-[#404040] dark:text-[#D0D2D5]">
+                            {{ profile.bio or
+                               'Your professional profile helps students understand your expertise and experience.' }}
+                        </p>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20">
+                                <svg class="h-5 w-5 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+
+                            <div>
+                                <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                                    Profile Active
+                                </p>
+                                <p class="text-xs text-emerald-700 dark:text-emerald-400">
+                                    Available for students
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Main grid -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+            <!-- Left: Edit profile -->
+            <div class="lg:col-span-2">
+                <div class="rounded-3xl border border-[#E5E5E0] bg-[#FFFFFF] shadow-xs dark:border-[#2B3038] dark:bg-[#171A20]">
+
+                    <div class="border-b border-[#E5E5E0] px-6 py-5 dark:border-[#2B3038]">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] dark:bg-[#0F1115] dark:border-[#2B3038]">
+                                <svg class="h-5 w-5 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5 M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h2 class="text-lg font-bold text-[#111111] dark:text-[#F5F5F3]">
+                                    Professional Profile
+                                </h2>
+                                <p class="text-sm text-[#525252] dark:text-[#A5A8AD]">
+                                    Keep your information up to date.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="POST" class="space-y-6 p-6">
+
+                        <!-- Personal information -->
+                        <div>
+                            <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD]">
+                                Personal Information
+                            </h3>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                                <!-- Name -->
+                                <div>
+                                    <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        value="{{ profile.name or '' }}"
+                                        required
+                                        class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]"
+                                        placeholder="Your full name">
+                                </div>
+
+                                <!-- Email -->
+                                <div>
+                                    <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        value="{{ profile.email or '' }}"
+                                        required
+                                        class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]"
+                                        placeholder="counselor@example.com">
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Professional information -->
+                        <div>
+                            <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD]">
+                                Professional Information
+                            </h3>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                                <!-- Department -->
+                                <div>
+                                    <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                        Department
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="department"
+                                        value="{{ profile.department or '' }}"
+                                        class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]"
+                                        placeholder="e.g. Student Wellness">
+                                </div>
+
+                                <!-- Experience -->
+                                <div>
+                                    <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                        Experience
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="year_of_study"
+                                        value="{{ profile.year_of_study or '' }}"
+                                        class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]"
+                                        placeholder="e.g. 5 years">
+                                </div>
+
+                                <!-- Skills -->
+                                <div class="sm:col-span-2">
+                                    <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                        Skills & Expertise
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="skill"
+                                        value="{{ profile.skill or 'Counselor' }}"
+                                        class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]"
+                                        placeholder="e.g. Academic Counseling, Career Guidance">
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Bio -->
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                Professional Bio
+                            </label>
+
+                            <textarea
+                                name="bio"
+                                rows="5"
+                                class="w-full resize-none rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm leading-6 text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]"
+                                placeholder="Tell students about your experience, approach and areas of expertise...">{{ profile.bio or '' }}</textarea>
+
+                            <p class="mt-2 text-xs text-[#666666] dark:text-[#A5A8AD]">
+                                This information may be shown to students when they view your counselor profile.
+                            </p>
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="flex flex-col gap-3 border-t border-[#E5E5E0] pt-6 sm:flex-row sm:justify-end dark:border-[#2B3038]">
+
+                            <a
+                                href="{{ url_for('counselor.dashboard') }}"
+                                class="inline-flex items-center justify-center rounded-xl border border-[#E5E5E0] bg-transparent px-5 py-3 text-sm font-semibold text-[#404040] transition hover:bg-[#FAF9F6] dark:border-[#2B3038] dark:text-[#D0D2D5] dark:hover:bg-[#0F1115]">
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="inline-flex items-center justify-center rounded-xl border border-[#D6C49D] bg-[#F1E2C2] hover:bg-[#E8D6B0] px-5 py-3 text-sm font-bold text-[#111111] shadow-xs transition cursor-pointer">
+                                <svg class="mr-2 h-4 w-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Right column -->
+            <div class="space-y-6">
+
+                <!-- Profile summary -->
+                <div class="rounded-3xl border border-[#E5E5E0] bg-[#FFFFFF] p-6 shadow-xs dark:border-[#2B3038] dark:bg-[#171A20]">
+
+                    <h2 class="text-lg font-bold text-[#111111] dark:text-[#F5F5F3]">
+                        Profile Summary
+                    </h2>
+
+                    <p class="mt-1 text-sm text-[#525252] dark:text-[#A5A8AD]">
+                        How students see your professional information.
+                    </p>
+
+                    <div class="mt-6 space-y-4">
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] dark:bg-[#0F1115] dark:border-[#2B3038]">
+                                <svg class="h-5 w-5 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2 M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-[#666666] dark:text-[#A5A8AD]">Role</p>
+                                <p class="text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                    Counselor
+                                </p>
+                            </div>
+                        </div>
+
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] dark:bg-[#0F1115] dark:border-[#2B3038]">
+                                <svg class="h-5 w-5 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/>
+                                    <circle cx="12" cy="12" r="9" stroke-width="2"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-[#666666] dark:text-[#A5A8AD]">Experience</p>
+                                <p class="text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                                    {{ profile.year_of_study or 'Not specified' }}
+                                </p>
+                            </div>
+                        </div>
+
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                                <svg class="h-5 w-5 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22a10 10 0 100-20 10 10 0 000 20z"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-[#666666] dark:text-[#A5A8AD]">Status</p>
+                                <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                                    Active
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Tips -->
+                <div class="rounded-3xl border border-[#D6C49D] bg-[#F1E2C2]/30 p-6 dark:border-[#F1E2C2]/30 dark:bg-[#F1E2C2]/10">
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1E2C2] border border-[#D6C49D] text-[#111111]">
+                            <svg class="h-5 w-5 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M12 14a4 4 0 10-4-4"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 21h5M8 17h8"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#111111] dark:text-[#F5F5F3]">
+                                Profile Tip
+                            </h3>
+
+                            <p class="mt-2 text-sm leading-6 text-[#404040] dark:text-[#D0D2D5]">
+                                Keep your expertise and bio updated so students can better understand how you can support them.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

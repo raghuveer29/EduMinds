@@ -1,0 +1,422 @@
+{% extends "base.html" %}
+
+{% block title %}Complete Your Profile{% endblock %}
+
+{% block content %}
+
+<div class="min-h-[calc(100vh-80px)] px-4 py-8 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center h-14 w-14 rounded-2xl
+                        bg-brand-100 dark:bg-brand-500/15
+                        border border-brand-200 dark:border-brand-500/25
+                        text-brand-600 dark:text-brand-300 text-2xl mb-4">
+                👋
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold
+                       text-slate-900 dark:text-white">
+                Complete Your Profile
+            </h1>
+
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+                Tell us a little about yourself so EduMinds can personalize your experience.
+            </p>
+
+            <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full
+                        bg-slate-100 dark:bg-ink-800
+                        border border-slate-200 dark:border-ink-700
+                        text-xs font-medium text-slate-600 dark:text-slate-300">
+                <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+                {{ role }} Profile
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    Profile setup
+                </span>
+                <span id="completionText"
+                      class="text-xs font-semibold text-brand-600 dark:text-brand-300">
+                    0% complete
+                </span>
+            </div>
+
+            <div class="h-2 rounded-full overflow-hidden
+                        bg-slate-200 dark:bg-ink-800">
+                <div id="completionBar"
+                     class="h-full rounded-full bg-brand-500 transition-all duration-300"
+                     style="width: 0%">
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form method="POST"
+              id="profileSetupForm"
+              class="rounded-3xl
+                     bg-white dark:bg-ink-900
+                     border border-slate-200 dark:border-ink-700
+                     shadow-sm dark:shadow-none
+                     overflow-hidden">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- Personal Information -->
+            <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-ink-800">
+
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="h-10 w-10 shrink-0 rounded-xl
+                                bg-brand-100 dark:bg-brand-500/10
+                                text-brand-600 dark:text-brand-300
+                                grid place-items-center">
+                        👤
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                            Personal Information
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            Basic information about you.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+
+                    <!-- Name -->
+                    <div>
+                        <label for="name"
+                               class="block text-xs font-semibold
+                                      text-slate-700 dark:text-slate-300 mb-2">
+                            Full Name <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            value="{{ profile.get('name', '') if profile else '' }}"
+                            placeholder="Enter your full name"
+                            class="setup-input"
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email"
+                               class="block text-xs font-semibold
+                                      text-slate-700 dark:text-slate-300 mb-2">
+                            Email Address <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            value="{{ profile.get('email', '') if profile else '' }}"
+                            placeholder="you@example.com"
+                            class="setup-input"
+                        >
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Role-specific information -->
+            <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-ink-800">
+
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="h-10 w-10 shrink-0 rounded-xl
+                                bg-mint-100 dark:bg-mint-500/10
+                                text-mint-700 dark:text-mint-300
+                                grid place-items-center">
+                        {% if role == "Student" %}
+                            🎓
+                        {% elif role == "Mentor" %}
+                            🧑‍🏫
+                        {% else %}
+                            🤝
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                            {% if role == "Student" %}
+                                Academic Information
+                            {% else %}
+                                Professional Information
+                            {% endif %}
+                        </h2>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            {% if role == "Student" %}
+                                Help EduMinds understand your academic background.
+                            {% else %}
+                                Add information that helps others understand your professional background.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+
+                    <!-- Department -->
+                    <div>
+                        <label for="department"
+                               class="block text-xs font-semibold
+                                      text-slate-700 dark:text-slate-300 mb-2">
+                            {% if role == "Student" %}
+                                Department / Course
+                            {% else %}
+                                Department / Office
+                            {% endif %}
+                        </label>
+
+                        <input
+                            id="department"
+                            name="department"
+                            type="text"
+                            value="{{ profile.get('department', '') if profile else '' }}"
+                            placeholder="{% if role == 'Student' %}e.g. Computer Science{% else %}e.g. Psychology Department{% endif %}"
+                            class="setup-input"
+                        >
+                    </div>
+
+                    <!-- Year / Experience -->
+                    <div>
+                        <label for="year_of_study"
+                               class="block text-xs font-semibold
+                                      text-slate-700 dark:text-slate-300 mb-2">
+                            {% if role == "Student" %}
+                                Year of Study
+                            {% else %}
+                                Years of Experience
+                            {% endif %}
+                        </label>
+
+                        <input
+                            id="year_of_study"
+                            name="year_of_study"
+                            type="text"
+                            value="{{ profile.get('year_of_study', '') if profile else '' }}"
+                            placeholder="{% if role == 'Student' %}e.g. 3rd Year{% else %}e.g. 8 years{% endif %}"
+                            class="setup-input"
+                        >
+                    </div>
+
+                    <!-- Skills / Expertise -->
+                    <div class="sm:col-span-2">
+                        <label for="skill"
+                               class="block text-xs font-semibold
+                                      text-slate-700 dark:text-slate-300 mb-2">
+                            {% if role == "Student" %}
+                                Skills & Interests
+                            {% elif role == "Mentor" %}
+                                Expertise & Specializations
+                            {% else %}
+                                Qualifications
+                            {% endif %}
+                        </label>
+
+                        <input
+                            id="skill"
+                            name="skill"
+                            type="text"
+                            value="{{ profile.get('skill', '') if profile else '' }}"
+                            placeholder="{% if role == 'Student' %}e.g. Python, AI, Web Development{% elif role == 'Mentor' %}e.g. Python, Machine Learning, Data Science{% else %}e.g. MSc Psychology, Student Counseling{% endif %}"
+                            class="setup-input"
+                        >
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Student-only learning information -->
+            {% if role == "Student" %}
+            <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-ink-800">
+
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="h-10 w-10 shrink-0 rounded-xl
+                                bg-purple-100 dark:bg-purple-500/10
+                                text-purple-700 dark:text-purple-300
+                                grid place-items-center">
+                        🎯
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                            Learning Goal
+                        </h2>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            This helps the AI Mentor personalize your recommendations.
+                        </p>
+                    </div>
+                </div>
+
+                <textarea
+                    id="learning_goal"
+                    name="learning_goal"
+                    rows="3"
+                    placeholder="What do you want to achieve? For example: I want to improve my Python skills and prepare for placement interviews."
+                    class="setup-input resize-none"
+                ></textarea>
+
+                <p class="text-[11px] text-slate-500 dark:text-slate-500 mt-2">
+                    You can change your goals later from your profile or roadmap.
+                </p>
+            </div>
+            {% endif %}
+
+            <!-- Bio -->
+            <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-ink-800">
+
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="h-10 w-10 shrink-0 rounded-xl
+                                bg-amber-100 dark:bg-amber-500/10
+                                text-amber-700 dark:text-amber-300
+                                grid place-items-center">
+                        ✨
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                            About You
+                        </h2>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            Add a short introduction.
+                        </p>
+                    </div>
+                </div>
+
+                <textarea
+                    id="bio"
+                    name="bio"
+                    rows="4"
+                    placeholder="{% if role == 'Student' %}Tell us briefly about yourself, your interests, or what you enjoy learning...{% else %}Write a short professional biography...{% endif %}"
+                    class="setup-input resize-none"
+                >{{ profile.get('bio', '') if profile else '' }}</textarea>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-6 sm:p-8 flex flex-col sm:flex-row
+                        items-center justify-between gap-4
+                        bg-slate-50 dark:bg-ink-950/50">
+
+                <div class="flex items-center gap-2 text-xs
+                            text-slate-500 dark:text-slate-400">
+                    <span class="text-base">🔒</span>
+                    Your information is used to personalize EduMinds.
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2
+                           px-6 py-3 rounded-xl
+                           bg-brand-600 hover:bg-brand-500
+                           text-white font-semibold text-sm
+                           border border-brand-500
+                           shadow-sm hover:shadow-md
+                           transition-all duration-200">
+
+                    Complete Profile
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="text-center text-[11px] text-slate-500 dark:text-slate-500 mt-5">
+            You can update your profile information later from your Profile page.
+        </p>
+
+    </div>
+</div>
+
+<style>
+.setup-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(203 213 225);
+    background: white;
+    color: rgb(15 23 42);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.setup-input::placeholder {
+    color: rgb(148 163 184);
+}
+
+.setup-input:focus {
+    border-color: rgb(14 165 233);
+    box-shadow: 0 0 0 3px rgb(14 165 233 / 0.12);
+}
+
+.dark .setup-input {
+    border-color: rgb(51 65 85);
+    background: rgb(15 23 42);
+    color: rgb(241 245 249);
+}
+
+.dark .setup-input::placeholder {
+    color: rgb(100 116 139);
+}
+
+.dark .setup-input:focus {
+    border-color: rgb(56 189 248);
+    box-shadow: 0 0 0 3px rgb(56 189 248 / 0.12);
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("profileSetupForm");
+    const bar = document.getElementById("completionBar");
+    const text = document.getElementById("completionText");
+
+    if (!form || !bar || !text) return;
+
+    const fields = Array.from(
+        form.querySelectorAll("input:not([type='hidden']), textarea")
+    );
+
+    function updateCompletion() {
+
+        let completed = 0;
+
+        fields.forEach(field => {
+            if (field.value.trim().length > 0) {
+                completed++;
+            }
+        });
+
+        const percentage = fields.length
+            ? Math.round((completed / fields.length) * 100)
+            : 0;
+
+        bar.style.width = percentage + "%";
+        text.textContent = percentage + "% complete";
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", updateCompletion);
+    });
+
+    updateCompletion();
+});
+</script>
+
+{% endblock %}

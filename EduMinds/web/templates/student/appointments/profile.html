@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile.full_name }} - Profile{% endblock %}
+
+{% block content %}
+<div class="p-4 sm:p-6 space-y-6 animate-fade-up max-w-[1400px] mx-auto">
+    <!-- Back Navigation -->
+    <div class="mt-4">
+        <a href="{{ url_for('appointments.browse_providers', type=provider_type) }}" class="text-xs font-semibold text-brand-300 hover:text-brand-200 flex items-center gap-1.5 w-fit">
+            ← Back to {{ provider_type | capitalize }}s
+        </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 items-start">
+        <!-- Left: Provider Profile Details Card -->
+        <div class="md:col-span-1 space-y-6">
+            <div class="rounded-3xl card p-6 text-center relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 h-40 w-40 bg-brand-500/5 blur-[50px] rounded-full pointer-events-none"></div>
+                
+                <div class="h-20 w-20 bg-brand-500/10 border border-brand-500/20 text-brand-400 grid place-items-center text-4xl rounded-3xl mx-auto mb-4">
+                    {% if provider_type == 'mentor' %}👨‍🏫{% else %}🤝{% endif %}
+                </div>
+                
+                <h2 class="font-display text-xl font-bold text-slate-100">{{ profile.full_name }}</h2>
+                <p class="text-xs text-slate-400 capitalize mt-1">Human {{ provider_type }}</p>
+                <span class="text-[10px] text-slate-500 font-mono block mt-0.5">{{ profile.username }}</span>
+                
+                <hr class="border-ink-800 my-4">
+                
+                <div class="text-left space-y-3.5">
+                    {% if provider_type == 'mentor' %}
+                        <div>
+                            <span class="text-[9px] font-semibold uppercase tracking-wider text-brand-300">Expertise Areas</span>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">{{ profile.expertise_areas or 'General Academic Pacing' }}</p>
+                        </div>
+                    {% else %}
+                        <div>
+                            <span class="text-[9px] font-semibold uppercase tracking-wider text-mint-400">Qualifications</span>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">{{ profile.qualifications or 'Licensed Student Counselor' }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="rounded-3xl card p-6">
+                <h3 class="font-display font-semibold text-sm mb-2 text-slate-300">Biography</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">{{ profile.bio or 'No biography available.' }}</p>
+            </div>
+        </div>
+        
+        <!-- Right: Booking Form Scheduler Card -->
+        <div class="md:col-span-2">
+            <div class="rounded-3xl card p-6 sm:p-7 space-y-6">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-slate-100">Book an Appointment</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Select a date and choose an available time slot to request a meeting.</p>
+                </div>
+                
+                <div>
+                    <label for="bookingDate" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Select Date</label>
+                    <input type="date" id="bookingDate" class="w-full rounded-xl bg-ink-900 border border-ink-700 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand-500 text-slate-100" min="{{ current_date }}">
+                </div>
+                
+                <div class="space-y-3">
+                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Available Time Slots</span>
+                    <div id="slotsContainer" class="flex flex-wrap gap-2.5 min-h-[50px] items-center">
+                        <p class="text-xs text-slate-500">Please select a date to view available time slots.</p>
+                    </div>
+                </div>
+                
+                <div class="pt-4 border-t border-ink-800">
+                    <button id="bookBtn" class="block w-full text-center py-2.5 text-xs font-semibold rounded-xl bg-brand-600 disabled:bg-ink-800 disabled:text-slate-500 disabled:border-ink-700 hover:bg-brand-500 text-white shadow-glow disabled:shadow-none transition duration-200" disabled>
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedSlot = null;
+const providerUsername = "{{ profile.username }}";
+const providerType = "{{ provider_type }}";
+
+document.getElementById('bookingDate').addEventListener('change', async function(e) {
+    const dateStr = e.target.value;
+    const container = document.getElementById('slotsContainer');
+    const bookBtn = document.getElementById('bookBtn');
+    
+    selectedSlot = null;
+    bookBtn.disabled = true;
+    container.innerHTML = '<div class="flex items-center gap-2 text-xs text-brand-400"><div class="animate-spin h-4 w-4 border-2 border-brand-500 border-t-transparent rounded-full"></div> Loading slots...</div>';
+    
+    try {
+        const res = await fetch(`/appointments/api/slots?provider_username=${providerUsername}&date=${dateStr}`);
+        const data = await res.json();
+        
+        if (data.slots && data.slots.length > 0) {
+            container.innerHTML = '';
+            data.slots.forEach(slot => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-4 py-2 bg-ink-950/40 border border-ink-800 hover:border-ink-700 text-slate-300 rounded-xl text-xs font-semibold slot-btn transition-all duration-200';
+                btn.textContent = `${slot.start_time} - ${slot.end_time}`;
+                btn.onclick = () => {
+                    document.querySelectorAll('.slot-btn').forEach(b => {
+                        b.className = 'px-4 py-2 bg-ink-950/40 border border-ink-800 hover:border-ink-700 text-slate-300 rounded-xl text-xs font-semibold slot-btn transition-all duration-200';
+                    });
+                    btn.className = 'px-4 py-2 bg-brand-600/10 border border-brand-500/80 text-brand-300 rounded-xl text-xs font-semibold slot-btn transition-all duration-200';
+                    selectedSlot = slot;
+                    bookBtn.disabled = false;
+                };
+                container.appendChild(btn);
+            });
+        } else {
+            container.innerHTML = '<p class="text-xs text-slate-500">No available slots for this date.</p>';
+        }
+    } catch (err) {
+        container.innerHTML = '<p class="text-xs text-red-400">Error loading slots. Please refresh and try again.</p>';
+    }
+});
+
+document.getElementById('bookBtn').addEventListener('click', async function() {
+    if (!selectedSlot) return;
+    
+    const dateStr = document.getElementById('bookingDate').value;
+    
+    this.disabled = true;
+    this.innerHTML = '<span class="inline-block animate-spin h-3 w-3 border-2 border-white border-t-transparent rounded-full mr-2"></span> Booking...';
+    
+    try {
+        const res = await fetch('/appointments/api/book', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                provider_username: providerUsername,
+                provider_type: providerType,
+                date: dateStr,
+                start_time: selectedSlot.start_time,
+                end_time: selectedSlot.end_time
+            })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            alert('Appointment booked successfully!');
+            window.location.href = "{{ url_for('appointments.student_appointments') }}";
+        } else {
+            alert(data.error || 'Failed to book appointment.');
+            this.disabled = false;
+            this.textContent = 'Book Appointment';
+        }
+    } catch (err) {
+        alert('An error occurred while booking.');
+        this.disabled = false;
+        this.textContent = 'Book Appointment';
+    }
+});
+</script>
+{% endblock %}

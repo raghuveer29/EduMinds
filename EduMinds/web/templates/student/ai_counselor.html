@@ -1,0 +1,547 @@
+{% extends "base.html" %}
+{% block title %}AI Counselor – EduMinds{% endblock %}
+{% block page_title %}AI Counselor{% endblock %}
+
+{% block content %}
+<div class="flex flex-col h-full bg-[#FAF9F6] text-[#111111]">
+
+  <!-- ── 1. Page Header & Sentiment Bar ── -->
+  <div class="shrink-0 flex flex-col border-b border-[#E5E5E0] bg-[#FFFFFF] z-10 shadow-2xs">
+    <div class="px-6 py-3 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2 text-[#525252]">
+        <svg class="w-4 h-4 text-[#737373] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <span class="font-medium text-[#404040]">Confidential & supportive space. Clear chat anytime to maintain device privacy.</span>
+      </div>
+      <button onclick="confirmClearChat()" class="px-3.5 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] text-[#171717] hover:bg-[#F1E2C2] hover:border-[#D6C49D] transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-[#525252]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        Clear Chat
+      </button>
+    </div>
+    
+    <div id="sentimentBar" class="hidden px-6 py-2.5 bg-[#FEFDF9] border-t border-[#E5E5E0] flex items-center gap-4 text-xs z-20">
+      <span class="text-[#737373] font-bold uppercase tracking-wider text-[10px]">Live Sentiment</span>
+      <span class="flex items-center gap-1.5">
+        <span id="sentEmotion" class="px-2.5 py-0.5 rounded-full bg-[#F1E2C2] text-[#111111] border border-[#D6C49D] font-semibold uppercase tracking-wider text-[10px]"></span>
+      </span>
+      <span class="flex items-center gap-2 ml-2">
+        <span class="text-[#737373] text-[10px] font-bold uppercase tracking-wider">Stress Score:</span>
+        <span id="sentStress" class="font-mono font-bold text-[#111111]"></span>
+        <div class="w-20 h-2 rounded-full bg-[#E5E5E0] overflow-hidden">
+          <div id="sentStressBar" class="h-full rounded-full transition-all duration-500"></div>
+        </div>
+      </span>
+      <span id="sentCat" class="ml-auto px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider"></span>
+      <a href="{{ url_for('student.student_progress') }}" class="text-[#525252] hover:text-[#111111] transition font-medium flex items-center gap-1">
+        View Progress <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 2. Chat Log Area ── -->
+  <div id="chatLog" class="flex-1 overflow-y-auto px-4 md:px-10 py-6 space-y-4">
+    <div id="emptyState" class="text-center py-12 select-none max-w-xl mx-auto flex flex-col items-center justify-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shadow-2xs mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+      </div>
+      <h3 class="font-bold text-[#111111] text-xl tracking-tight">EduMinds AI Counselor</h3>
+      <p class="text-xs text-[#525252] mt-2 max-w-md leading-relaxed font-normal">
+        I am here to support you through academic stress, exam anxiety, time management, or personal challenges. Feel free to talk openly in a safe environment.
+      </p>
+      
+      <div class="mt-6 flex flex-wrap justify-center gap-2 max-w-md">
+        {% for prompt in ["I'm feeling overwhelmed", "I can't focus on studies", "I'm anxious about exams", "I feel lonely"] %}
+        <button onclick="quickSend('{{ prompt }}')"
+          class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] text-xs font-medium text-[#171717] hover:bg-[#F1E2C2] hover:border-[#D6C49D] transition cursor-pointer active:scale-95 shadow-2xs">
+          {{ prompt }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div id="typingIndicator" class="hidden flex justify-start animate-fade-up">
+      <div class="h-8 w-8 shrink-0 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] grid place-items-center text-xs mr-3 mt-0.5 text-[#111111] shadow-2xs">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+      </div>
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-1.5 shadow-2xs">
+        <span class="h-2 w-2 rounded-full bg-[#737373] animate-bounce" style="animation-delay:0ms"></span>
+        <span class="h-2 w-2 rounded-full bg-[#737373] animate-bounce" style="animation-delay:150ms"></span>
+        <span class="h-2 w-2 rounded-full bg-[#737373] animate-bounce" style="animation-delay:300ms"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 3. Crisis Helpline Banner ── -->
+  <div id="crisisBanner" class="hidden mx-4 md:mx-10 mb-3 rounded-xl bg-[#FFF5F5] border border-[#FEB2B2] px-5 py-4 text-xs text-[#9B2C2C] shadow-2xs">
+    <div class="flex items-start gap-3">
+      <svg class="w-5 h-5 text-[#C53030] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+      <div class="flex-1">
+        <p class="font-bold text-[#9B2C2C] mb-1">If you need immediate crisis support, please reach out to these emergency helplines:</p>
+        <p class="leading-relaxed text-[#742A2A]">iCall: <strong>9152987821</strong> · Vandrevala Foundation: <strong>1860-2662-345</strong> (24/7, free) · AASRA: <strong>9820466627</strong></p>
+      </div>
+      <button onclick="document.getElementById('crisisBanner').classList.add('hidden')" class="text-[#9B2C2C] hover:text-[#742A2A] shrink-0 font-bold">✕</button>
+    </div>
+  </div>
+
+  <!-- ── 4. Chat Input Bar ── -->
+  <div class="border-t border-[#E5E5E0] p-3 md:p-4 bg-[#FFFFFF] z-10">
+    <div class="max-w-3xl mx-auto flex items-end gap-2 bg-[#FAF9F6] border border-[#E5E5E0] rounded-2xl p-2 focus-within:ring-2 focus-within:ring-[#111111]/10 focus-within:border-[#111111] transition">
+      <textarea id="chatInput" rows="1" placeholder="Share what's on your mind…"
+        class="flex-1 bg-transparent resize-none px-3 py-2 text-sm focus:outline-none placeholder:text-[#737373] max-h-32 min-h-[38px] text-[#111111] font-normal"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
+
+      <button id="sendBtn" onclick="sendMessage()"
+        class="h-9 w-9 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] grid place-items-center text-[#111111] transition shrink-0 cursor-pointer active:scale-95 shadow-2xs">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+    <p class="text-[11px] text-[#737373] text-center mt-2 font-medium">Press Enter to send · Shift+Enter for new line · Your conversations remain private</p>
+  </div>
+</div>
+
+<!-- ══════════ Review Summary Modal ══════════ -->
+<div id="reviewSummaryModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-[#111111]/40 backdrop-blur-xs p-4">
+  <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-fade-up">
+    <!-- Header -->
+    <div class="px-6 py-4 border-b border-[#E5E5E0] flex justify-between items-center bg-[#FAF9F6]">
+      <h3 class="font-bold text-base text-[#111111]">Review Counselor Hand-off Summary</h3>
+      <button onclick="closeReviewModal()" class="text-[#737373] hover:text-[#111111] transition font-bold">✕</button>
+    </div>
+    
+    <!-- Body -->
+    <div class="p-6 space-y-4">
+      <p class="text-xs text-[#525252] font-medium">Please review or edit the AI-generated concerns summary before submitting your human counselor request.</p>
+      
+      <!-- Summary Input -->
+      <div>
+        <label class="block text-[10px] font-bold text-[#737373] uppercase tracking-wider mb-2">Concerns Summary</label>
+        <textarea id="modalSummaryText" rows="4" class="w-full bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl px-4 py-3 text-xs text-[#111111] focus:outline-none focus:border-[#111111] resize-none leading-relaxed"></textarea>
+      </div>
+      
+      <!-- metadata panels -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl p-3">
+          <label class="block text-[9px] font-bold text-[#737373] uppercase tracking-wider mb-1">Key Concerns</label>
+          <ul id="modalKeyConcerns" class="text-xs text-[#404040] list-disc list-inside space-y-1 font-medium"></ul>
+        </div>
+        <div class="bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl p-3">
+          <label class="block text-[9px] font-bold text-[#737373] uppercase tracking-wider mb-1">Stress Risk level</label>
+          <div id="modalRiskLevel" class="text-xs font-bold text-[#111111] uppercase tracking-wide"></div>
+          
+          <label class="block text-[9px] font-bold text-[#737373] uppercase tracking-wider mt-3 mb-1">Timestamp</label>
+          <div id="modalGeneratedAt" class="text-[10px] text-[#525252] truncate font-mono"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="px-6 py-4 border-t border-[#E5E5E0] bg-[#FAF9F6] flex justify-end gap-3 z-50">
+      <button onclick="closeReviewModal()" class="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] hover:bg-[#FAF9F6] text-[#171717] font-semibold transition text-xs active:scale-95 cursor-pointer">Cancel</button>
+      <button onclick="continueCounselorRequest()" class="px-4 py-2 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] text-[#111111] font-semibold transition text-xs active:scale-95 cursor-pointer">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SESSION_UUID = "{{ session.get('username','') }}" || ("anon-" + Math.random().toString(36).slice(2));
+
+  let _hasShownRecommendation = false;
+  let _currentSummaryData = null;
+  let _popupActive = false;
+
+  function scrollBottom() {
+    const log = document.getElementById('chatLog');
+    log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
+  }
+
+  function showRecommendationCard(summaryData, isCrisis = false) {
+    _currentSummaryData = summaryData;
+    const log = document.getElementById('chatLog');
+    const wrap = document.createElement('div');
+    wrap.className = 'flex animate-fade-up justify-start mb-4';
+    wrap.id = 'humanCounselorCard';
+
+    const avatarBot = `<div class="h-8 w-8 shrink-0 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] grid place-items-center text-xs mr-3 mt-0.5 text-[#111111] shadow-2xs">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+    </div>`;
+    const titleText = isCrisis ? "Immediate Support Recommended" : "Connect with a Human Counselor?";
+    
+    let descriptionHtml = '';
+    if (isCrisis) {
+      descriptionHtml = `
+        <p class="text-[#9B2C2C] mb-3 font-semibold">Additional personalized support is recommended right now. Please choose how you would like to continue.</p>
+      `;
+    } else {
+      descriptionHtml = `
+        <p class="text-[#111111] mb-2 font-semibold">Based on our conversation, you may benefit from speaking with a certified human counselor.</p>
+        <p class="text-[#525252] text-xs mb-4 leading-relaxed font-normal">This is completely optional. You can continue chatting with the AI Counselor, or if you prefer additional human guidance, you can submit a counseling request.</p>
+      `;
+    }
+
+    wrap.innerHTML = avatarBot + `
+      <div class="max-w-[85%] md:max-w-[70%] rounded-2xl px-5 py-4 text-sm leading-relaxed bg-[#FFFFFF] border ${isCrisis ? 'border-[#FEB2B2] bg-[#FFF5F5]' : 'border-[#E5E5E0]'} text-[#111111] rounded-tl-none shadow-2xs">
+        <h4 class="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2 uppercase tracking-wide">
+          ${titleText}
+        </h4>
+        ${descriptionHtml}
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="dismissRecommendationCard(this, ${isCrisis})" class="px-3.5 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#E5E5E0] text-[#171717] font-semibold transition active:scale-95 text-xs cursor-pointer border border-[#E5E5E0]">Continue with AI</button>
+          <button onclick="${isCrisis ? 'openEmergencyModal()' : 'openReviewModal()'}" class="px-3.5 py-1.5 rounded-xl ${isCrisis ? 'bg-[#9B2C2C] hover:bg-[#742A2A] text-white border border-[#742A2A]' : 'bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#D6C49D]'} font-semibold transition active:scale-95 text-xs cursor-pointer">${isCrisis ? 'Connect to Emergency Support' : 'Request Counselor'}</button>
+        </div>
+      </div>
+    `;
+
+    log.insertBefore(wrap, document.getElementById('typingIndicator'));
+    scrollBottom();
+    
+    // Lock controls
+    _popupActive = true;
+    document.getElementById('chatInput').disabled = true;
+    document.getElementById('sendBtn').disabled = true;
+    document.getElementById('chatInput').placeholder = "Select an option above to continue chat...";
+  }
+</script>
+
+<!-- Emergency Support Modal -->
+<div id="emergencyModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+  <div class="absolute inset-0 bg-[#111111]/40 backdrop-blur-xs" onclick="closeEmergencyModal()"></div>
+  <div class="relative w-full max-w-md bg-[#FFFFFF] border border-[#FEB2B2] rounded-2xl p-6 shadow-2xl animate-scale-up">
+    <div class="flex items-center gap-3 mb-4">
+      <h2 class="text-xl font-bold text-[#111111]">Emergency Support</h2>
+    </div>
+    <p class="text-[#525252] text-sm mb-6">You are about to connect to a live responder. How would you like to proceed?</p>
+    
+    <form id="emergencyForm" onsubmit="submitEmergency(event)">
+      <div class="space-y-4 mb-6">
+        <div>
+          <label class="block text-sm font-medium text-[#111111] mb-2">Identity Preference</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center p-3 border border-[#E5E5E0] rounded-xl cursor-pointer hover:bg-[#FAF9F6] transition">
+              <input type="radio" name="em_is_anonymous" value="0" class="text-[#111111] focus:ring-[#111111]" checked>
+              <span class="ml-2 text-sm text-[#111111]">As Student</span>
+            </label>
+            <label class="flex items-center p-3 border border-[#E5E5E0] rounded-xl cursor-pointer hover:bg-[#FAF9F6] transition">
+              <input type="radio" name="em_is_anonymous" value="1" class="text-[#111111] focus:ring-[#111111]">
+              <span class="ml-2 text-sm text-[#111111]">Anonymous</span>
+            </label>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-[#111111] mb-2">History Preference</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center p-3 border border-[#E5E5E0] rounded-xl cursor-pointer hover:bg-[#FAF9F6] transition">
+              <input type="radio" name="em_save_preference" value="saved" class="text-[#111111] focus:ring-[#111111]" checked>
+              <span class="ml-2 text-sm text-[#111111]">Save Session</span>
+            </label>
+            <label class="flex items-center p-3 border border-[#E5E5E0] rounded-xl cursor-pointer hover:bg-[#FAF9F6] transition">
+              <input type="radio" name="em_save_preference" value="temporary" class="text-[#111111] focus:ring-[#111111]">
+              <span class="ml-2 text-sm text-[#111111]">Temporary</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex gap-3">
+        <button type="button" onclick="closeEmergencyModal()"
+          class="flex-1 py-2.5 rounded-xl font-bold text-sm transition bg-[#FAF9F6] border border-[#E5E5E0] text-[#171717] hover:bg-[#E5E5E0]">
+          Cancel
+        </button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#9B2C2C] hover:bg-[#742A2A] text-white font-semibold transition shadow-2xs">
+          Connect Now
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function openEmergencyModal() {
+    document.getElementById('emergencyModal').classList.remove('hidden');
+    document.getElementById('emergencyModal').classList.add('flex');
+  }
+  function closeEmergencyModal() {
+    document.getElementById('emergencyModal').classList.add('hidden');
+    document.getElementById('emergencyModal').classList.remove('flex');
+  }
+  async function submitEmergency(e) {
+    e.preventDefault();
+    const isAnon = document.querySelector('input[name="em_is_anonymous"]:checked').value;
+    const savePref = document.querySelector('input[name="em_save_preference"]:checked').value;
+    
+    try {
+      const res = await fetch('/api/chat/start', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          provider_username: 'SYSTEM_EMERGENCY',
+          provider_type: 'Emergency',
+          is_anonymous: parseInt(isAnon),
+          save_preference: savePref
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = `/student/emergency_chat/${data.conversation_id}`;
+      } else {
+        alert("Failed to connect to emergency support.");
+      }
+    } catch (e) {
+      alert("Error starting emergency session.");
+    }
+  }
+
+  function openReviewModal() {
+    if (!_currentSummaryData) {
+        window.location.href = '/student/counselors';
+        return;
+    }
+    
+    document.getElementById('modalSummaryText').value = _currentSummaryData.summary || '';
+    
+    const concernsList = document.getElementById('modalKeyConcerns');
+    concernsList.innerHTML = '';
+    (_currentSummaryData.key_concerns || []).forEach(c => {
+        const li = document.createElement('li');
+        li.textContent = c;
+        concernsList.appendChild(li);
+    });
+    
+    document.getElementById('modalRiskLevel').textContent = _currentSummaryData.risk_level || 'LOW';
+    
+    let genTime = _currentSummaryData.generated_at || '';
+    if (genTime) {
+        try {
+            genTime = new Date(genTime).toLocaleString();
+        } catch(e){}
+    }
+    document.getElementById('modalGeneratedAt').textContent = genTime || 'Just now';
+    
+    document.getElementById('reviewSummaryModal').classList.remove('hidden');
+  }
+
+  function closeReviewModal() {
+    document.getElementById('reviewSummaryModal').classList.add('hidden');
+  }
+
+  function continueCounselorRequest() {
+    if (_currentSummaryData) {
+        _currentSummaryData.summary = document.getElementById('modalSummaryText').value.trim();
+        sessionStorage.setItem('pending_counselor_summary', JSON.stringify(_currentSummaryData));
+    }
+    closeReviewModal();
+    window.location.href = '/student/counselors';
+  }
+
+  function dismissRecommendationCard(btn, isCrisis = false) {
+    const card = btn.closest('#humanCounselorCard');
+    if (card) {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(10px)';
+      card.style.transition = 'all 0.3s ease';
+      setTimeout(() => card.remove(), 300);
+      
+      _popupActive = false;
+      document.getElementById('chatInput').disabled = false;
+      document.getElementById('sendBtn').disabled = false;
+      document.getElementById('chatInput').placeholder = "Share what's on your mind...";
+      document.getElementById('chatInput').focus();
+
+      if (!isCrisis) {
+        fetch('/api/ai_chat/dismiss_popup', { method: 'POST' }).catch(() => {});
+        _hasShownRecommendation = false;
+      }
+    }
+  }
+
+  function setTyping(show) {
+    document.getElementById('typingIndicator').classList.toggle('hidden', !show);
+    if (show) scrollBottom();
+  }
+
+  function updateSentiment(sent) {
+    const bar = document.getElementById('sentimentBar');
+    bar.classList.remove('hidden');
+    document.getElementById('sentEmotion').textContent = sent.emotion || 'neutral';
+    const score = (sent.distress_score != null ? sent.distress_score : (sent.stress_score || 0)) / 10;
+    document.getElementById('sentStress').textContent = score.toFixed(1) + '/10';
+    const stressBar = document.getElementById('sentStressBar');
+    stressBar.style.width = (score * 10) + '%';
+    stressBar.className = 'h-full rounded-full transition-all duration-500 ' +
+      (score >= 7 ? 'bg-[#C53030]' : score >= 4 ? 'bg-[#D69E2E]' : 'bg-[#38A169]');
+    const catEl = document.getElementById('sentCat');
+    catEl.textContent = sent.stress_category || 'LOW';
+    catEl.className = 'ml-auto px-2.5 py-0.5 rounded-full text-[10px] font-bold ' +
+      (sent.stress_category === 'HIGH'   ? 'bg-[#FFF5F5] text-[#9B2C2C] border border-[#FEB2B2]' :
+       sent.stress_category === 'MEDIUM' ? 'bg-[#FEFCBF] text-[#744210] border border-[#F6E05E]' :
+       'bg-[#F0FFF4] text-[#22543D] border border-[#9AE6B4]');
+  }
+
+  async function sendMessage() {
+    if (_popupActive) return;
+    
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    appendMsg('user', text);
+    setTyping(true);
+
+    try {
+      const res = await fetch('/api/ai_chat/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text
+        })
+      });
+      const data = await res.json();
+      setTyping(false);
+      if (data.reply) appendMsg('assistant', data.reply);
+      if (data.sentiment) updateSentiment(data.sentiment);
+      
+      if (data.crisis_severity === 3) {
+        document.getElementById('crisisBanner').classList.remove('hidden');
+      } else {
+        document.getElementById('crisisBanner').classList.add('hidden');
+      }
+      
+      if (data.crisis === true) {
+        _hasShownRecommendation = true;
+        showRecommendationCard(data.conversation_summary, true);
+      } else if (data.recommend_human_counselor) {
+        _hasShownRecommendation = true;
+        showRecommendationCard(data.conversation_summary, false);
+      } else {
+        _hasShownRecommendation = false;
+      }
+    } catch (err) {
+      setTyping(false);
+      appendMsg('assistant', 'Something went wrong. Please try again.');
+    }
+  }
+
+  function quickSend(text) {
+    if (_popupActive) return;
+    document.getElementById('chatInput').value = text;
+    sendMessage();
+  }
+
+  document.getElementById('chatInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/\n/g,'<br>');
+  }
+
+  async function loadHistory() {
+    try {
+      const res = await fetch(`/api/ai_chat/history?limit=50`);
+      const data = await res.json();
+      if (data.success && data.messages && data.messages.length > 0) {
+        document.getElementById('emptyState')?.remove();
+        data.messages.forEach(msg => {
+          appendMsg(msg.role, msg.message, true);
+        });
+        scrollBottom();
+        
+        if (data.crisis === true) {
+          _hasShownRecommendation = true;
+          showRecommendationCard(data.conversation_summary, true);
+        } else if (data.recommend_human_counselor) {
+          _hasShownRecommendation = true;
+          showRecommendationCard(data.conversation_summary, false);
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load history:", err);
+    }
+  }
+
+  function appendMsg(role, text, skipScroll = false) {
+    document.getElementById('emptyState')?.remove();
+    const log = document.getElementById('chatLog');
+    const isUser = role === 'user';
+    const wrap = document.createElement('div');
+    wrap.className = 'flex animate-fade-up ' + (isUser ? 'justify-end' : 'justify-start');
+    wrap.dataset.msgWrap = "true";
+
+    const userInitial = "{{ (session.get('username') or 'U')[0]|upper }}";
+    const avatarUser = `<div class="h-8 w-8 shrink-0 rounded-full bg-[#111111] grid place-items-center text-xs ml-3 mt-0.5 font-bold uppercase text-[#FFFFFF] shadow-2xs">${userInitial}</div>`;
+    const avatarBot  = `<div class="h-8 w-8 shrink-0 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] grid place-items-center text-xs mr-3 mt-0.5 text-[#111111] shadow-2xs">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+    </div>`;
+
+    wrap.innerHTML = (isUser ? '' : avatarBot) +
+      `<div class="max-w-[78%] md:max-w-[62%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+        isUser ? 'bg-[#F1E2C2] border border-[#D6C49D] text-[#111111] rounded-tr-none shadow-2xs font-normal' : 'bg-[#FFFFFF] border border-[#E5E5E0] text-[#111111] rounded-tl-none shadow-2xs font-normal'
+      }">${escHtml(text)}</div>` +
+      (isUser ? avatarUser : '');
+
+    log.insertBefore(wrap, document.getElementById('typingIndicator'));
+    if (!skipScroll) scrollBottom();
+  }
+
+  function confirmClearChat() {
+    if (confirm("Clear this conversation?\n\nThis will remove the visible messages. It will not delete your AI Counselor's long-term understanding of you.")) {
+      clearChat();
+    }
+  }
+
+  async function clearChat() {
+    try {
+      await fetch('/api/ai_chat/clear', { method: 'POST' });
+      
+      const log = document.getElementById('chatLog');
+      const messages = log.querySelectorAll('[data-msg-wrap="true"], #humanCounselorCard');
+      messages.forEach(m => m.remove());
+      
+      document.getElementById('sentimentBar').classList.add('hidden');
+      document.getElementById('crisisBanner').classList.add('hidden');
+      _hasShownRecommendation = false;
+
+      if (!document.getElementById('emptyState')) {
+        const emptyStateHTML = `
+          <div id="emptyState" class="text-center py-12 select-none max-w-xl mx-auto flex flex-col items-center justify-center animate-fade-up">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shadow-2xs mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-[#111111] text-xl tracking-tight">EduMinds AI Counselor</h3>
+            <p class="text-xs text-[#525252] mt-2 max-w-md leading-relaxed font-normal">I am here to support you through academic stress, exam anxiety, time management, or personal challenges. Feel free to talk openly in a safe environment.</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-2 max-w-md">
+              <button onclick="quickSend('I\\'m feeling overwhelmed')" class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] text-xs font-medium text-[#171717] hover:bg-[#F1E2C2] hover:border-[#D6C49D] transition cursor-pointer active:scale-95 shadow-2xs">I'm feeling overwhelmed</button>
+              <button onclick="quickSend('I can\\'t focus on studies')" class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] text-xs font-medium text-[#171717] hover:bg-[#F1E2C2] hover:border-[#D6C49D] transition cursor-pointer active:scale-95 shadow-2xs">I can't focus on studies</button>
+              <button onclick="quickSend('I\\'m anxious about exams')" class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] text-xs font-medium text-[#171717] hover:bg-[#F1E2C2] hover:border-[#D6C49D] transition cursor-pointer active:scale-95 shadow-2xs">I'm anxious about exams</button>
+              <button onclick="quickSend('I feel lonely')" class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] text-xs font-medium text-[#171717] hover:bg-[#F1E2C2] hover:border-[#D6C49D] transition cursor-pointer active:scale-95 shadow-2xs">I feel lonely</button>
+            </div>
+          </div>
+        `;
+        log.insertAdjacentHTML('afterbegin', emptyStateHTML);
+      }
+    } catch (err) {
+      console.error("Failed to clear chat:", err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadHistory);
+</script>
+{% endblock %}
+

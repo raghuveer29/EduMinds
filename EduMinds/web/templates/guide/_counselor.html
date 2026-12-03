@@ -1,0 +1,187 @@
+<!-- ======================================================
+     COUNSELOR USER GUIDE (Rendered strictly for Counselor role)
+     ====================================================== -->
+<div class="space-y-6">
+
+  <!-- Quick Table of Contents -->
+  <section class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-5 sm:p-6 shadow-2xs space-y-3">
+    <div class="text-[11px] font-bold uppercase tracking-wider text-[#737373]">Counselor Guide Contents</div>
+    <div class="flex flex-wrap gap-2">
+      <a href="#counselor-onboarding" class="px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] text-xs font-bold text-[#111111] transition">Approval &amp; Dashboard</a>
+      <a href="#counselor-schedule" class="px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] text-xs font-bold text-[#111111] transition">Availability &amp; Appointments</a>
+      <a href="#counselor-chat" class="px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] text-xs font-bold text-[#111111] transition">Confidential Chat &amp; Controls</a>
+      <a href="#counselor-profile-risk" class="px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] text-xs font-bold text-[#111111] transition">Profile &amp; Risk Information</a>
+    </div>
+  </section>
+
+  <!-- Approval & Dashboard -->
+  <section id="counselor-onboarding" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">1. Registration Approval &amp; Counselor Dashboard</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">How counselor accounts become active and what appears on your home workspace.</p>
+    </div>
+
+    <details open class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Account Approval &amp; Counselor Dashboard</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What it is:</strong> Your authenticated Counselor workspace showing pending requests, accepted appointments, and request totals.</div>
+          <div><strong class="text-[#111111]">Why it is available:</strong> To verify every counselor before student access is enabled and keep student sessions organized.</div>
+          <div><strong class="text-[#111111]">What it does:</strong> New Counselor accounts remain pending until approved by an Administrator. Once approved, your dashboard summarizes total, pending, and accepted counseling sessions and lists incoming student requests.</div>
+          <div><strong class="text-[#111111]">Expected benefit:</strong> Clear triage queue for incoming requests and direct launch links into active student chats.</div>
+        </div>
+        <div>
+          <strong class="text-[#111111]">How to use it step by step:</strong>
+          <ol class="list-decimal pl-5 mt-1 space-y-1">
+            <li>Register as a <strong>Counselor</strong> and wait for Administrator approval before signing in through the Counselor login page.</li>
+            <li>On your <strong>Dashboard</strong>, review summary counters and check incoming student counseling requests and scheduled bookings.</li>
+            <li>Use <strong>Set Schedule</strong> and <strong>Profile</strong> first so students can see your expertise and open booking times.</li>
+          </ol>
+        </div>
+        <div class="rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+          <strong class="text-[#111111]">What is recorded &amp; access:</strong> Approval status, request counts, and appointment status are stored and visible to you and Administrators (with student names hidden for anonymous requests).
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Availability & Appointments -->
+  <section id="counselor-schedule" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">2. Weekly Availability &amp; Appointment Requests</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">Configure recurring weekly slots and accept or reject student counseling bookings.</p>
+    </div>
+
+    <details open class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Set Weekly Availability Schedule</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What it is:</strong> A Monday-to-Sunday recurring time-slot builder.</div>
+          <div><strong class="text-[#111111]">Why it is available:</strong> Students can only request appointments during hours you explicitly publish.</div>
+          <div><strong class="text-[#111111]">What it does:</strong> Saves your recurring weekly slots and automatically filters out past or already booked slots when students view available times.</div>
+          <div><strong class="text-[#111111]">Expected benefit:</strong> Prevents double bookings and scheduling outside your working hours.</div>
+        </div>
+        <div>
+          <strong class="text-[#111111]">How to use it step by step:</strong>
+          <ol class="list-decimal pl-5 mt-1 space-y-1">
+            <li>Click <strong>Set Schedule</strong> in the sidebar.</li>
+            <li>For each day you are available, click <strong>+ Add Time Slot</strong> and set the start and end times.</li>
+            <li>Click <strong>Save Schedule</strong> to publish your slots immediately to the Human Counselor booking directory.</li>
+          </ol>
+        </div>
+        <div class="rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+          <strong class="text-[#111111]">What is recorded &amp; access:</strong> Your weekly day-and-time availability blocks are stored and displayed cleanly as open slots when students book appointments.
+        </div>
+      </div>
+    </details>
+
+    <details class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Managing Incoming Requests &amp; Appointments (Accept / Reject / Complete)</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What it is:</strong> Your appointment and request management table accessible from <strong>Appointments</strong> or the Dashboard.</div>
+          <div><strong class="text-[#111111]">Why it is available:</strong> To let you review, accept, reject, launch, or complete scheduled sessions.</div>
+          <div><strong class="text-[#111111]">What it does:</strong> Shows appointment date, time, student display (or Anonymous label), storage choice (Saved vs Temporary), and status actions; accepting or rejecting notifies the student automatically.</div>
+          <div><strong class="text-[#111111]">Expected benefit:</strong> Immediate status sync across student bookings, notifications, and Chat Hub access.</div>
+        </div>
+        <div>
+          <strong class="text-[#111111]">How to use it step by step:</strong>
+          <ol class="list-decimal pl-5 mt-1 space-y-1">
+            <li>Open <strong>Appointments</strong> in the sidebar (or review the incoming list on your Dashboard) and filter by status or date if needed.</li>
+            <li>Click <strong>Accept</strong> to approve a pending slot and unlock the session chat, or <strong>Reject</strong> to decline it.</li>
+            <li>Once accepted, click <strong>Open Chat</strong> to join the conversation, or <strong>Mark Completed</strong> when a session concludes.</li>
+          </ol>
+        </div>
+        <div class="rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+          <strong class="text-[#111111]">What is recorded &amp; access:</strong> Status updates and timestamps are visible to the student, to you, and to Admins (scheduling metadata only).
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Confidential Chat & Session Controls -->
+  <section id="counselor-chat" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">3. Encrypted Student Chat, Identity Masking &amp; Session Controls</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">How anonymous students appear, how attachments work, and what Extend vs. End Session do.</p>
+    </div>
+
+    <details open class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Encrypted Chat Hub, Anonymous Display &amp; Authorized Attachments</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What it is:</strong> A real-time one-to-one encrypted messaging workspace for your assigned students.</div>
+          <div><strong class="text-[#111111]">Why it is available:</strong> To deliver private emotional and academic guidance safely within the student's chosen confidentiality settings.</div>
+          <div><strong class="text-[#111111]">What it does:</strong> Encrypts stored messages, enforces participant-only file downloads, and masks anonymous students as <strong>Anonymous Student</strong> alongside an incognito session ID.</div>
+          <div><strong class="text-[#111111]">Expected benefit:</strong> High confidentiality for students and reliable real-time communication with file sharing.</div>
+        </div>
+        <div>
+          <strong class="text-[#111111]">How to use it step by step:</strong>
+          <ol class="list-decimal pl-5 mt-1 space-y-1">
+            <li>Click <strong>Open Chat</strong> from an accepted appointment (or click <strong>Messages</strong> in the sidebar to jump into your active session).</li>
+            <li>Check the top badges to see whether the session is <strong>Anonymous</strong> or identified, and whether it is <strong>Saved</strong> or <strong>Temporary</strong>.</li>
+            <li>Exchange messages and authorized attachments normally during the session window.</li>
+          </ol>
+        </div>
+        <div class="rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+          <strong class="text-[#111111]">What is recorded &amp; access:</strong> Chat text is encrypted at rest and restricted exclusively to you and the assigned student. Administrators cannot read these chat messages or download private attachments.
+        </div>
+      </div>
+    </details>
+
+    <details class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Extending vs. Ending a Session (Temporary Conversation Deletion)</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What they are:</strong> Counselor-only session lifecycle controls inside an active chat session.</div>
+          <div><strong class="text-[#111111]">Why they are available:</strong> To let you give a student extra time when needed (without overlapping your next booking) and cleanly close sessions when finished.</div>
+          <div><strong class="text-[#111111]">What Extend Session does:</strong> Pushes back the current session end time (while the session is actively in its scheduled window and provided you have no conflicting later booking).</div>
+          <div><strong class="text-[#111111]">What End Session does:</strong> Closes the conversation permanently. If the student selected <strong>Temporary / Don't Save</strong>, ending the session <strong>permanently deletes all stored messages</strong> from that conversation.</div>
+        </div>
+        <div class="rounded-lg bg-[#FEF2F2] border border-[#FECACA] p-3 text-[#7F1D1D]">
+          <strong>Important:</strong> For Saved sessions, clicking <strong>End Session</strong> closes new messaging while preserving history so both you and the student can review it later. For Temporary sessions, messages are deleted on End Session and cannot be recovered.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Profile & Risk Information -->
+  <section id="counselor-profile-risk" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">4. Counselor Profile &amp; Student Risk Information</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">Keep your public directory bio current and understand how student risk scoring works.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 text-xs text-[#404040] leading-relaxed">
+      <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-2">
+        <h3 class="text-sm font-bold text-[#111111]">Counselor Profile Management</h3>
+        <p>
+          Open <strong>Profile</strong> from the sidebar to update your Full Name, Email, Department, Experience, Skills &amp; Expertise, and Professional Bio. Saving updates your card shown to students when they browse Human Counselors.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-2">
+        <h3 class="text-sm font-bold text-[#111111]">Student Risk Information</h3>
+        <p>
+          The backend provides a student wellbeing risk endpoint for counselors assigned to a student, calculating a 0–100 risk summary from recent student mood check-ins and counselor-chat crisis signals. Note that the current Counselor Dashboard table displays your requests and appointments directly and <strong>does not currently render a visual risk badge</strong> on request rows.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>

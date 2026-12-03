@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block page_title %}Counselor Console{% endblock %}
+{% block content %}
+<div class="p-4 sm:p-6 space-y-6 animate-fade-up max-w-[1400px] mx-auto">
+
+  <!-- ══════════ 1. Welcome Header & Banner ══════════ -->
+  <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] px-6 py-5 rounded-2xl relative overflow-hidden shadow-sm">
+    <div class="relative">
+      <div class="text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A5A8AD] font-bold">Counselor Workspace</div>
+      <h2 class="font-display text-xl sm:text-2xl font-bold mt-0.5 tracking-tight text-[#111111] dark:text-[#F5F5F3]">Welcome Back, {{ session.get('username') }}</h2>
+      <p class="text-xs text-[#525252] dark:text-[#D0D2D5] mt-1.5 max-w-2xl leading-relaxed">
+        Manage active therapy sessions, check student mental wellness flags, and schedule upcoming appointments.
+      </p>
+    </div>
+    <div class="flex gap-2.5 shrink-0">
+      <a href="{{ url_for('appointments.provider_appointments') }}" class="px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] hover:text-[#111111] text-xs font-bold transition active:scale-95 flex items-center justify-center gap-1.5 shadow-sm">
+        <svg class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        Manage Appointments
+      </a>
+      <a href="{{ url_for('appointments.provider_schedule') }}" class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] hover:bg-[#FAF9F6] dark:hover:bg-[#2B3038] text-[#111111] dark:text-[#F5F5F3] text-xs font-bold transition active:scale-95 flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4 text-[#525252] dark:text-[#A5A8AD]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Set Availability
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. Summary Metric Cards ══════════ -->
+  <div class="grid sm:grid-cols-3 gap-4">
+    <!-- Pending Requests Metric Card -->
+    <div class="rounded-2xl bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] p-5 flex items-center justify-between shadow-sm">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#525252] dark:text-[#A5A8AD]">Pending Requests</div>
+        <div class="text-2xl font-bold font-mono text-[#111111] dark:text-[#F5F5F3] mt-1">{{ pending | length }}</div>
+        <div class="text-[10px] text-[#737373] dark:text-[#A5A8AD] mt-0.5">Awaiting decision</div>
+      </div>
+      <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] grid place-items-center shrink-0">
+        <svg class="w-5 h-5 text-[#525252] dark:text-[#D0D2D5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Today's Appointments Metric Card -->
+    <div class="rounded-2xl bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] p-5 flex items-center justify-between shadow-sm">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#525252] dark:text-[#A5A8AD]">Today's Appointments</div>
+        <div class="text-2xl font-bold font-mono text-[#111111] dark:text-[#F5F5F3] mt-1">{{ today_count }}</div>
+        <div class="text-[10px] text-[#737373] dark:text-[#A5A8AD] mt-0.5">Scheduled for today</div>
+      </div>
+      <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] grid place-items-center shrink-0">
+        <svg class="w-5 h-5 text-[#525252] dark:text-[#D0D2D5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Active Assigned Students Metric Card -->
+    <div class="rounded-2xl bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] p-5 flex items-center justify-between shadow-sm">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#525252] dark:text-[#A5A8AD]">Active Assigned Students</div>
+        <div class="text-2xl font-bold font-mono text-[#111111] dark:text-[#F5F5F3] mt-1">{{ assigned_count }}</div>
+        <div class="text-[10px] text-[#737373] dark:text-[#A5A8AD] mt-0.5">Accepted sessions</div>
+      </div>
+      <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] grid place-items-center shrink-0">
+        <svg class="w-5 h-5 text-[#525252] dark:text-[#D0D2D5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 3. Main Counselor Dashboard Grid ══════════ -->
+  <div class="grid lg:grid-cols-3 gap-6">
+    
+    <!-- Left Column: Upcoming Appointments -->
+    <div class="lg:col-span-2 space-y-6">
+      
+      <!-- Upcoming Appointments -->
+      <section class="rounded-2xl bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-5 pb-3 border-b border-[#E5E5E5] dark:border-[#2B3038]">
+          <div class="flex items-center gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#525252] dark:text-[#A5A8AD]">Upcoming Appointments</h3>
+          </div>
+        </div>
+
+        {% set upcoming_appts = [] %}
+        {% for b in booked %}
+          {% set is_today = false %}
+          {% for t in today_appts %}
+            {% if b.id == t.id %}
+              {% set is_today = true %}
+            {% endif %}
+          {% endfor %}
+          {% if not is_today %}
+            {% set _ = upcoming_appts.append(b) %}
+          {% endif %}
+        {% endfor %}
+
+        {% if upcoming_appts %}
+        <div class="grid sm:grid-cols-2 gap-4">
+          {% for b in upcoming_appts %}
+          <div class="rounded-xl bg-[#FAF9F6] dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] p-4 flex flex-col justify-between gap-4">
+            <!-- Student Header -->
+            <div class="flex items-center gap-3">
+              <div class="h-9 w-9 shrink-0 rounded-lg bg-[#E5E5E5] dark:bg-[#2B3038] border border-[#E2E2DE] dark:border-[#383E48] grid place-items-center text-xs font-bold text-[#111111] dark:text-[#F5F5F3] uppercase shadow-sm">
+                {{ (b.student_name or b.student_username)[0].upper() }}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#111111] dark:text-[#F5F5F3] truncate">
+                  {{ b.student_name or b.student_username }}
+                </div>
+                <div class="text-[10px] text-[#737373] dark:text-[#A5A8AD] font-mono font-bold mt-0.5">{{ b.appointment_date }}</div>
+              </div>
+            </div>
+
+            <!-- Time -->
+            <div class="text-[11px] text-[#404040] dark:text-[#D0D2D5] font-semibold bg-white dark:bg-[#171A20] rounded-lg px-3 py-2 border border-[#E5E5E5] dark:border-[#2B3038] flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#737373] dark:text-[#A5A8AD]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              {{ b.display_start_time or b.start_time }} - {{ b.display_end_time or b.end_time }}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-10 bg-[#FAF9F6] dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] rounded-xl flex flex-col items-center justify-center gap-2">
+          <div class="h-10 w-10 rounded-full bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] grid place-items-center text-[#737373] dark:text-[#A5A8AD] mb-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h4 class="text-sm font-bold text-[#111111] dark:text-[#F5F5F3]">No upcoming appointments</h4>
+          <p class="text-xs text-[#737373] dark:text-[#A5A8AD] max-w-sm font-medium leading-relaxed">You don't have any appointments scheduled beyond today.</p>
+        </div>
+        {% endif %}
+      </section>
+
+    </div>
+
+    <!-- Right Column: Today's Appointments & Quick Links -->
+    <div class="space-y-6">
+      
+      <!-- Today's Appointments Section -->
+      <section class="rounded-2xl bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] p-6 shadow-sm flex flex-col justify-between min-h-[320px]">
+        <div>
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#E5E5E5] dark:border-[#2B3038]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#525252] dark:text-[#A5A8AD]">Today's Appointments</h3>
+            <span class="px-2 py-0.5 rounded-full bg-[#FAF9F6] dark:bg-[#1D2128] text-[#111111] dark:text-[#F5F5F3] border border-[#E5E5E5] dark:border-[#2B3038] text-[10px] font-bold font-mono">{{ today_count }}</span>
+          </div>
+
+          {% if today_appts %}
+          <div class="space-y-3 max-h-[380px] overflow-y-auto pr-1 custom-scrollbar">
+            {% for b in today_appts %}
+            <div class="rounded-xl bg-[#FAF9F6] dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] p-4 space-y-2.5">
+              <div class="flex justify-between items-start">
+                <div class="text-xs font-bold text-[#111111] dark:text-[#F5F5F3] truncate">{{ b.student_name or b.student_username }}</div>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Booked</span>
+              </div>
+              <div class="text-[11px] text-[#525252] dark:text-[#D0D2D5] space-y-1 font-semibold">
+                <div class="flex items-center gap-2">
+                  <svg class="w-3.5 h-3.5 text-[#737373] dark:text-[#A5A8AD]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  {{ b.display_start_time or b.start_time }} - {{ b.display_end_time or b.end_time }}
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="text-center py-10 bg-[#FAF9F6] dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] rounded-xl text-[#737373] dark:text-[#A5A8AD] text-xs font-medium flex flex-col items-center justify-center gap-2">
+            <div class="h-8 w-8 rounded-full bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] grid place-items-center text-[#737373] dark:text-[#A5A8AD]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>No appointments scheduled for today.</div>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="pt-4 border-t border-[#E5E5E5] dark:border-[#2B3038] mt-4">
+          <a href="{{ url_for('appointments.provider_appointments') }}"
+             class="w-full py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#1D2128] hover:bg-[#E5E5E5] dark:hover:bg-[#2B3038] border border-[#E5E5E5] dark:border-[#2B3038] text-[#111111] dark:text-[#F5F5F3] text-xs font-bold transition flex items-center justify-center gap-1.5">
+            View All Appointments →
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+{% endblock %}
+

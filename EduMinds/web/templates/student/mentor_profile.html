@@ -1,0 +1,620 @@
+{% extends "base.html" %}
+
+{% block page_title %}AI Mentor Profile{% endblock %}
+
+{% block content %}
+
+<div class="min-h-[calc(100vh-4rem)] p-4 sm:p-6">
+
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
+
+    <div class="flex flex-col sm:flex-row sm:items-center
+                sm:justify-between gap-4">
+
+      <div>
+
+        <div class="flex items-center gap-3">
+
+          <div class="w-11 h-11 rounded-2xl
+                      bg-[#F5F5F0] border border-[#E5E5E0]
+                      flex items-center justify-center
+                      shadow-sm">
+            <svg class="w-6 h-6 text-[#111111]"
+                 fill="none"
+                 stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    d="M12 14l9-5-9-5-9 5 9 5z"/>
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+            </svg>
+          </div>
+
+          <div>
+
+            <h1 class="text-xl sm:text-2xl font-bold
+                       text-[#111111]">
+              AI Mentor Profile
+            </h1>
+
+            <p class="text-xs sm:text-sm
+                      text-[#525252] mt-1">
+              Personalize how your AI Mentor supports your learning.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <a href="{{ url_for('student.ai_mentor_home') }}"
+         class="inline-flex items-center justify-center gap-2
+                px-4 py-2.5 rounded-xl
+                bg-white hover:bg-[#FAF9F6]
+                border border-[#E5E5E0]
+                text-[#171717]
+                text-xs font-semibold
+                transition">
+
+        <svg class="w-4 h-4"
+             fill="none"
+             stroke="currentColor"
+             viewBox="0 0 24 24">
+
+          <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"/>
+
+        </svg>
+
+        Back to AI Mentor
+
+      </a>
+
+    </div>
+
+
+    <!-- =========================================================
+         INFORMATION BANNER
+    ========================================================== -->
+
+    <div class="rounded-2xl
+                bg-white
+                border border-[#E5E5E0]
+                shadow-sm
+                p-4 sm:p-5">
+
+      <div class="flex items-start gap-3">
+
+        <div class="w-9 h-9 shrink-0 rounded-xl
+                    bg-[#F5F5F0] border border-[#E5E5E0]
+                    flex items-center justify-center">
+
+          <svg class="w-4 h-4
+                      text-[#111111]"
+               fill="none"
+               stroke="currentColor"
+               viewBox="0 0 24 24">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1
+                     m1-4h.01
+                     M12 22a10 10 0 100-20
+                     10 10 0 000 20z"/>
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <h2 class="text-sm font-bold
+                     text-[#111111]">
+            Your Mentor remembers these preferences
+          </h2>
+
+          <p class="text-xs leading-relaxed
+                    text-[#525252] mt-1">
+            These details help the AI Mentor give you more relevant
+            study advice, recommendations, and career guidance.
+            You don't need to repeat them in every conversation.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         PROFILE FORM
+    ========================================================== -->
+
+    <form method="POST" class="space-y-6">
+
+
+      <!-- =======================================================
+           LEARNING PREFERENCES
+      ======================================================== -->
+
+      <section class="rounded-2xl
+                      bg-white
+                      border border-[#E5E5E0]
+                      shadow-sm overflow-hidden">
+
+        <div class="px-5 sm:px-6 py-5
+                    border-b border-[#E5E5E0]">
+
+          <div class="flex items-center gap-3">
+
+            <div class="w-9 h-9 rounded-xl
+                        bg-[#F5F5F0] border border-[#E5E5E0]
+                        flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#111111]"
+                   fill="none"
+                   stroke="currentColor"
+                   viewBox="0 0 24 24">
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.75"
+                      d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
+              </svg>
+            </div>
+
+            <div>
+
+              <h2 class="text-sm sm:text-base font-bold
+                         text-[#111111]">
+                Learning Preferences
+              </h2>
+
+              <p class="text-[11px]
+                        text-[#737373] mt-0.5">
+                Tell your Mentor how you prefer to learn.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="p-5 sm:p-6 grid sm:grid-cols-2 gap-5">
+
+
+          <!-- Learning Style -->
+
+          <div>
+
+            <label for="learning_style"
+                   class="block text-xs font-bold
+                          text-[#404040]
+                          mb-2">
+
+              Learning Style
+
+            </label>
+
+            <select
+              id="learning_style"
+              name="learning_style"
+              class="w-full rounded-xl
+                     bg-[#FAF9F6]
+                     border border-[#DCDCD6]
+                     px-4 py-3
+                     text-sm text-[#111111]
+                     focus:outline-none
+                     focus:border-[#171717]
+                     focus:ring-4 focus:ring-black/5
+                     transition cursor-pointer">
+
+              <option value="Not Set"
+                {% if memory.get('learning_style') == 'Not Set' %}
+                  selected
+                {% endif %}>
+                Not Set
+              </option>
+
+              <option value="Visual"
+                {% if memory.get('learning_style') == 'Visual' %}
+                  selected
+                {% endif %}>
+                Visual
+              </option>
+
+              <option value="Auditory"
+                {% if memory.get('learning_style') == 'Auditory' %}
+                  selected
+                {% endif %}>
+                Auditory
+              </option>
+
+              <option value="Kinesthetic"
+                {% if memory.get('learning_style') == 'Kinesthetic' %}
+                  selected
+                {% endif %}>
+                Kinesthetic
+              </option>
+
+              <option value="Reading/Writing"
+                {% if memory.get('learning_style') == 'Reading/Writing' %}
+                  selected
+                {% endif %}>
+                Reading / Writing
+              </option>
+
+            </select>
+
+            <p class="text-[10px]
+                      text-[#737373] mt-2">
+              Choose the learning method that works best for you.
+            </p>
+
+          </div>
+
+
+          <!-- Preferred Study Time -->
+
+          <div>
+
+            <label for="preferred_study_times"
+                   class="block text-xs font-bold
+                          text-[#404040]
+                          mb-2">
+
+              Preferred Study Time
+
+            </label>
+
+            <select
+              id="preferred_study_times"
+              name="preferred_study_times"
+              class="w-full rounded-xl
+                     bg-[#FAF9F6]
+                     border border-[#DCDCD6]
+                     px-4 py-3
+                     text-sm text-[#111111]
+                     focus:outline-none
+                     focus:border-[#171717]
+                     focus:ring-4 focus:ring-black/5
+                     transition cursor-pointer">
+
+              <option value="Not Set"
+                {% if memory.get('preferred_study_times') == 'Not Set' %}
+                  selected
+                {% endif %}>
+                Not Set
+              </option>
+
+              <option value="Early Morning"
+                {% if memory.get('preferred_study_times') == 'Early Morning' %}
+                  selected
+                {% endif %}>
+                Early Morning
+              </option>
+
+              <option value="Afternoons"
+                {% if memory.get('preferred_study_times') == 'Afternoons' %}
+                  selected
+                {% endif %}>
+                Afternoons
+              </option>
+
+              <option value="Late Night"
+                {% if memory.get('preferred_study_times') == 'Late Night' %}
+                  selected
+                {% endif %}>
+                Late Night
+              </option>
+
+              <option value="Weekends"
+                {% if memory.get('preferred_study_times') == 'Weekends' %}
+                  selected
+                {% endif %}>
+                Weekends
+              </option>
+
+            </select>
+
+            <p class="text-[10px]
+                      text-[#737373] mt-2">
+              Your Mentor can use this when suggesting study schedules.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =======================================================
+           SUBJECT STRENGTHS
+      ======================================================== -->
+
+      {% set strong_subjects = memory.get('strong_subjects') %}
+
+      {% if strong_subjects is string %}
+        {% set strong_subjects = [] %}
+      {% endif %}
+
+
+      {% set weak_subjects = memory.get('weak_subjects') %}
+
+      {% if weak_subjects is string %}
+        {% set weak_subjects = [] %}
+      {% endif %}
+
+
+      <section class="rounded-2xl
+                      bg-white
+                      border border-[#E5E5E0]
+                      shadow-sm overflow-hidden">
+
+        <div class="px-5 sm:px-6 py-5
+                    border-b border-[#E5E5E0]">
+
+          <div class="flex items-center gap-3">
+
+            <div class="w-9 h-9 rounded-xl
+                        bg-[#F5F5F0] border border-[#E5E5E0]
+                        flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#111111]"
+                   fill="none"
+                   stroke="currentColor"
+                   viewBox="0 0 24 24">
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.75"
+                      d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/>
+              </svg>
+            </div>
+
+            <div>
+
+              <h2 class="text-sm sm:text-base font-bold
+                         text-[#111111]">
+                Subject Strengths
+              </h2>
+
+              <p class="text-[11px]
+                        text-[#737373] mt-0.5">
+                Help your Mentor understand where you are strongest
+                and where you need more support.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+
+          <!-- Strong Subjects -->
+
+          <div>
+
+            <label for="strong_subjects"
+                   class="block text-xs font-bold
+                          text-[#404040]
+                          mb-2">
+
+              Strong Subjects
+
+            </label>
+
+            <input
+              id="strong_subjects"
+              type="text"
+              name="strong_subjects"
+              value="{{ strong_subjects|join(', ') }}"
+              placeholder="e.g. Mathematics, Physics, Programming"
+              class="w-full rounded-xl
+                     bg-[#FAF9F6]
+                     border border-[#DCDCD6]
+                     px-4 py-3
+                     text-sm
+                     text-[#111111]
+                     placeholder-[#737373]
+                     focus:outline-none
+                     focus:border-[#171717]
+                     focus:ring-4 focus:ring-black/5
+                     transition">
+
+            <p class="text-[10px]
+                      text-[#737373] mt-2">
+              Separate multiple subjects with commas.
+            </p>
+
+          </div>
+
+
+          <!-- Weak Subjects -->
+
+          <div>
+
+            <label for="weak_subjects"
+                   class="block text-xs font-bold
+                          text-[#404040]
+                          mb-2">
+
+              Subjects to Improve
+
+            </label>
+
+            <input
+              id="weak_subjects"
+              type="text"
+              name="weak_subjects"
+              value="{{ weak_subjects|join(', ') }}"
+              placeholder="e.g. Chemistry, Statistics"
+              class="w-full rounded-xl
+                     bg-[#FAF9F6]
+                     border border-[#DCDCD6]
+                     px-4 py-3
+                     text-sm
+                     text-[#111111]
+                     placeholder-[#737373]
+                     focus:outline-none
+                     focus:border-[#171717]
+                     focus:ring-4 focus:ring-black/5
+                     transition">
+
+            <p class="text-[10px]
+                      text-[#737373] mt-2">
+              Your Mentor can prioritize these areas when giving study advice.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =======================================================
+           CAREER GOAL
+      ======================================================== -->
+
+      <section class="rounded-2xl
+                      bg-white
+                      border border-[#E5E5E0]
+                      shadow-sm overflow-hidden">
+
+        <div class="px-5 sm:px-6 py-5
+                    border-b border-[#E5E5E0]">
+
+          <div class="flex items-center gap-3">
+
+            <div class="w-9 h-9 rounded-xl
+                        bg-[#F5F5F0] border border-[#E5E5E0]
+                        flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#111111]"
+                   fill="none"
+                   stroke="currentColor"
+                   viewBox="0 0 24 24">
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.75"
+                      d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v1.069m7.5 0c.976.073 1.945.174 2.904.302m-13.308 0a48.455 48.455 0 012.904-.302m0 0h7.5"/>
+              </svg>
+            </div>
+
+            <div>
+
+              <h2 class="text-sm sm:text-base font-bold
+                         text-[#111111]">
+                Career Goal
+              </h2>
+
+              <p class="text-[11px]
+                        text-[#737373] mt-0.5">
+                Give your Mentor a direction for long-term guidance.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="p-5 sm:p-6">
+
+          <label for="career_goal"
+                 class="block text-xs font-bold
+                        text-[#404040]
+                        mb-2">
+
+            What career are you working toward?
+
+          </label>
+
+          <input
+            id="career_goal"
+            type="text"
+            name="career_goal"
+            placeholder="e.g. Software Engineer, Data Scientist, UI/UX Designer"
+            class="w-full rounded-xl
+                   bg-[#FAF9F6]
+                   border border-[#DCDCD6]
+                   px-4 py-3
+                   text-sm
+                   text-[#111111]
+                   placeholder-[#737373]
+                   focus:outline-none
+                   focus:border-[#171717]
+                   focus:ring-4 focus:ring-black/5
+                   transition">
+
+          <p class="text-[10px]
+                    text-[#737373] mt-2">
+
+            This creates a long-term Career Goal for your academic planning.
+
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- =======================================================
+           SAVE
+      ======================================================== -->
+
+      <div class="flex flex-col-reverse sm:flex-row
+                  sm:items-center sm:justify-between gap-3
+                  pt-1">
+
+        <a href="{{ url_for('student.ai_mentor_home') }}"
+           class="text-center sm:text-left
+                  text-xs font-semibold
+                  text-[#525252] hover:text-[#111111]
+                  transition">
+
+          Cancel
+
+        </a>
+
+
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center gap-2
+                 px-6 py-3 rounded-xl
+                 bg-[#F1E2C2] hover:bg-[#E8D6B0]
+                 text-[#111111] text-sm font-bold
+                 border border-[#E2D2B0] shadow-sm
+                 transition cursor-pointer">
+
+          Save Profile
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

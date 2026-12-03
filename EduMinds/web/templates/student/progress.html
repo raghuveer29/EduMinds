@@ -1,0 +1,774 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Progress – EduMinds{% endblock %}
+{% block page_title %}Learning Progress{% endblock %}
+
+{% block content %}
+
+<div class="p-4 sm:p-6 space-y-6 max-w-[1400px] mx-auto min-h-screen bg-[#FAF9F6]">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       1. PAGE HEADER
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section class="rounded-2xl bg-white border border-[#E5E5E0] p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+      <div>
+        <div class="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F0] border border-[#E5E5E0] px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#404040] uppercase mb-2">
+          <svg class="w-3.5 h-3.5 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          Learning Analytics
+        </div>
+
+        <h2 class="text-2xl font-bold tracking-tight text-[#111111]">
+          Your Progress
+        </h2>
+
+        <p class="text-xs text-[#525252] mt-1">
+          Track your study activity, practice performance, and topic mastery.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="{{ url_for('student.student_revision_notes') }}" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#E2D2B0] text-[#111111] text-xs font-semibold shadow-sm transition-all group">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <div class="text-left">
+            <div class="font-bold text-[#111111]">Smart Revision Notes</div>
+            <div class="text-[10px] text-[#525252] font-normal">Revise selected study periods</div>
+          </div>
+          <svg class="w-3.5 h-3.5 text-[#111111] group-hover:translate-x-0.5 transition-transform ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       2. KPI CARDS
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+    <!-- Study Sessions -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Study Sessions
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-3xl font-extrabold text-[#111111] tracking-tight leading-none">
+          {{ summary.total_sessions }}
+        </span>
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        Total mentor sessions
+      </div>
+    </div>
+
+    <!-- Practice Attempts -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Practice Attempts
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-3xl font-extrabold text-[#111111] tracking-tight leading-none">
+          {{ summary.total_attempts }}
+        </span>
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        Questions answered
+      </div>
+    </div>
+
+    <!-- Topics Mastered -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Topics Mastered
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center text-[#166534]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-3xl font-extrabold text-[#166534] tracking-tight leading-none">
+          {{ summary.mastered }}
+        </span>
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        Score ≥ 90%
+      </div>
+    </div>
+
+    <!-- Overall Mastery -->
+    {% set overall_summary = analytics.overall_summary if analytics and analytics.overall_summary else {} %}
+    {% set mastery_pct = overall_summary.get('overall_mastery_percentage', 0) | round(0) | int %}
+
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Overall Mastery
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-3xl font-extrabold text-[#111111] tracking-tight leading-none">
+          {{ mastery_pct }}%
+        </span>
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        {% if overall_summary.get('total_topics', 0) > 0 %}
+          Across {{ overall_summary.total_topics }} topic{{ 's' if overall_summary.total_topics != 1 else '' }}
+        {% else %}
+          No topics tracked yet
+        {% endif %}
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       3. TOPIC MASTERY
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section>
+    <div class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3 flex items-center gap-2">
+      <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+      Topic Mastery
+    </div>
+
+    {% if mastery_list %}
+
+    <div class="grid lg:grid-cols-3 gap-6">
+
+      <!-- LEFT: TOPIC CARDS -->
+      <div class="lg:col-span-2 grid sm:grid-cols-2 gap-3">
+        {% for topic in mastery_list %}
+        <div class="rounded-2xl bg-white border border-[#E5E5E0] p-4 shadow-sm hover:border-[#CCCCCC] transition-all">
+          <div class="flex items-start justify-between mb-2.5">
+            <h3 class="font-bold text-sm text-[#111111] truncate pr-2" title="{{ topic.topic }}">
+              {{ topic.topic }}
+            </h3>
+
+            {% if topic.mastery_level == 'Mastered' %}
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0] shrink-0">
+                Mastered
+              </span>
+            {% elif topic.mastery_level == 'Good' %}
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F5F5F0] text-[#111111] border border-[#E5E5E0] shrink-0">
+                Good
+              </span>
+            {% elif topic.mastery_level == 'Learning' %}
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A] shrink-0">
+                Learning
+              </span>
+            {% else %}
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA] shrink-0">
+                Needs Revision
+              </span>
+            {% endif %}
+          </div>
+
+          <!-- SCORE BAR -->
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-2 rounded-full bg-[#F5F5F0] overflow-hidden border border-[#E5E5E0]">
+              {% if topic.mastery_level == 'Mastered' %}
+                <div class="h-full rounded-full bg-[#22C55E]" style="width: {{ topic.mastery_score }}%"></div>
+              {% elif topic.mastery_level == 'Good' %}
+                <div class="h-full rounded-full bg-[#111111]" style="width: {{ topic.mastery_score }}%"></div>
+              {% elif topic.mastery_level == 'Learning' %}
+                <div class="h-full rounded-full bg-[#EAB308]" style="width: {{ topic.mastery_score }}%"></div>
+              {% else %}
+                <div class="h-full rounded-full bg-[#EF4444]" style="width: {{ topic.mastery_score }}%"></div>
+              {% endif %}
+            </div>
+
+            <span class="text-xs font-mono font-bold text-[#111111] w-10 text-right">
+              {{ topic.mastery_score | round(0) | int }}%
+            </span>
+          </div>
+
+          <div class="mt-2 text-[11px] text-[#666666] font-medium">
+            {{ topic.attempt_count }} attempt{{ 's' if topic.attempt_count != 1 else '' }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- RIGHT: CHART -->
+      <div class="lg:col-span-1">
+        {% set topic_list = analytics.topic_mastery if analytics and analytics.topic_mastery else [] %}
+        {% if topic_list and topic_list | length > 0 %}
+        <div class="rounded-2xl bg-white border border-[#E5E5E0] p-4 shadow-sm h-full min-h-[280px] flex flex-col">
+          <div class="text-xs font-bold text-[#404040] uppercase tracking-wider mb-3">
+            Mastery Comparison
+          </div>
+          <div class="relative flex-1 w-full">
+            <canvas id="topicMasteryChart" data-chart="{{ (analytics.topic_mastery if analytics and analytics.topic_mastery else []) | tojson | forceescape }}"></canvas>
+          </div>
+        </div>
+        {% else %}
+        <div class="rounded-2xl bg-white border border-[#E5E5E0] p-6 text-center flex flex-col items-center justify-center h-full min-h-[200px] shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#666666] mb-2">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <p class="text-xs text-[#666666] font-medium mt-1">
+            Chart will appear after you study more topics.
+          </p>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+
+    {% else %}
+
+    <!-- EMPTY TOPIC MASTERY STATE -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+        <div class="w-12 h-12 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shrink-0">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+
+        <div class="flex-1">
+          <div class="inline-flex items-center gap-1 rounded-md bg-[#F5F5F0] border border-[#E5E5E0] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#404040]">
+            Your journey starts here
+          </div>
+          <h3 class="text-lg font-bold text-[#111111] mt-2">
+            Build your first topic mastery score
+          </h3>
+          <p class="text-xs text-[#525252] mt-1 max-w-2xl leading-relaxed">
+            Complete practice activities with your AI Mentor. Your scores will automatically appear here so you can see which topics are strong and which ones need more practice.
+          </p>
+
+          <div class="grid sm:grid-cols-3 gap-3 mt-4 max-w-2xl">
+            <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+              <div class="text-xs font-bold text-[#111111]">01 · Learn</div>
+              <div class="text-[11px] text-[#666666] mt-0.5">Study a concept</div>
+            </div>
+            <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+              <div class="text-xs font-bold text-[#111111]">02 · Practice</div>
+              <div class="text-[11px] text-[#666666] mt-0.5">Answer practice questions</div>
+            </div>
+            <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+              <div class="text-xs font-bold text-[#111111]">03 · Track</div>
+              <div class="text-[11px] text-[#666666] mt-0.5">Watch your mastery grow</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:shrink-0">
+          <a href="{{ url_for('student.ai_mentor_home') }}" class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 border border-[#E2D2B0]">
+            Start with AI Mentor
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% endif %}
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       4. RECENT PRACTICE
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section>
+    <div class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3 flex items-center gap-2">
+      <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      Recent Practice
+    </div>
+
+    {% if recent_practice %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-[#E5E5E0] text-left text-xs uppercase tracking-wider text-[#666666] bg-[#FAF9F6]">
+              <th class="px-5 py-3.5 font-bold">Topic</th>
+              <th class="px-5 py-3.5 font-bold">Practice Type</th>
+              <th class="px-5 py-3.5 font-bold">Result</th>
+              <th class="px-5 py-3.5 font-bold hidden sm:table-cell">Date</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E5E0]">
+            {% for attempt in recent_practice %}
+            <tr class="hover:bg-[#FAF9F6] transition-colors">
+              <td class="px-5 py-3.5 font-bold text-[#111111]">
+                {{ attempt.topic }}
+              </td>
+              <td class="px-5 py-3.5 text-[#525252] text-xs">
+                {{ attempt.practice_type }}
+              </td>
+              <td class="px-5 py-3.5">
+                {% if attempt.result == 'Correct' %}
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">
+                    {{ attempt.result }}
+                  </span>
+                {% elif attempt.result == 'Partially Correct' %}
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A]">
+                    {{ attempt.result }}
+                  </span>
+                {% elif attempt.result == 'Incorrect' %}
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]">
+                    {{ attempt.result }}
+                  </span>
+                {% elif attempt.result == 'Syntax Error' %}
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]">
+                    {{ attempt.result }}
+                  </span>
+                {% elif attempt.result == 'Incomplete' %}
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A]">
+                    {{ attempt.result }}
+                  </span>
+                {% else %}
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#F5F5F0] text-[#404040] border border-[#E5E5E0]">
+                    {{ attempt.result }}
+                  </span>
+                {% endif %}
+              </td>
+              <td class="px-5 py-3.5 text-[#666666] text-xs hidden sm:table-cell font-mono">
+                {{ attempt.created_at[:16] if attempt.created_at else '—' }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+        <div class="w-12 h-12 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shrink-0">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+
+        <div class="flex-1">
+          <div class="inline-flex items-center gap-1 rounded-md bg-[#F5F5F0] border border-[#E5E5E0] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#404040]">
+            Practice makes progress
+          </div>
+          <h3 class="text-lg font-bold text-[#111111] mt-2">
+            Your practice history is waiting
+          </h3>
+          <p class="text-xs text-[#525252] mt-1 max-w-2xl leading-relaxed">
+            Complete practice questions with your AI Mentor. Your results will appear here so you can review your performance and identify topics that need more attention.
+          </p>
+        </div>
+
+        <div class="lg:shrink-0">
+          <a href="{{ url_for('student.ai_mentor_home') }}" class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 border border-[#E2D2B0]">
+            Start Practicing
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       5. STUDY PLAN
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section>
+    <div class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3 flex items-center gap-2">
+      <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </svg>
+      Study Plan
+    </div>
+
+    {% if study_plan and study_plan.total_tasks > 0 %}
+
+    <!-- PROGRESS BAR -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-4 mb-4 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-[#111111] mb-2">
+        <span>Plan Progress — {{ study_plan.completed_tasks }} / {{ study_plan.total_tasks }} tasks</span>
+        <span class="text-[#111111] font-mono">{{ study_plan.completion_percentage }}%</span>
+      </div>
+
+      <div class="w-full bg-[#F5F5F0] border border-[#E5E5E0] rounded-full h-2.5 overflow-hidden">
+        <div class="h-2.5 rounded-full transition-all duration-500 ease-out bg-[#111111]" style="width: {{ study_plan.completion_percentage }}%;"></div>
+      </div>
+    </div>
+
+    {% if not study_plan.all_completed %}
+
+    <!-- FILTER TABS -->
+    <div class="flex gap-2 mb-4 overflow-x-auto hide-scrollbar">
+      <button class="study-plan-filter-tab bg-[#111111] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition border border-[#111111]" data-filter="all" onclick="filterStudyPlan('all')">
+        All Tasks
+      </button>
+      <button class="study-plan-filter-tab bg-white text-[#525252] border border-[#E5E5E0] hover:bg-[#FAF9F6] px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition" data-filter="pending" onclick="filterStudyPlan('pending')">
+        Pending
+      </button>
+      <button class="study-plan-filter-tab bg-white text-[#525252] border border-[#E5E5E0] hover:bg-[#FAF9F6] px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition" data-filter="in-progress" onclick="filterStudyPlan('in-progress')">
+        In Progress
+      </button>
+      <button class="study-plan-filter-tab bg-white text-[#525252] border border-[#E5E5E0] hover:bg-[#FAF9F6] px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition" data-filter="completed" onclick="filterStudyPlan('completed')">
+        Completed
+      </button>
+    </div>
+
+    <!-- TASK CARDS -->
+    <div id="study-plan-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for task in study_plan.tasks %}
+      <div class="study-plan-card relative overflow-hidden rounded-2xl bg-white border border-[#E5E5E0] p-5 pl-6 flex flex-col justify-between shadow-sm transition-all hover:border-[#CCCCCC] cursor-default" data-status="{{ task.status|lower|replace(' ', '-') }}">
+        <!-- PRIORITY INDICATOR -->
+        {% if task.priority == 'High' %}
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#EF4444]"></div>
+        {% elif task.priority == 'Medium' %}
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#EAB308]"></div>
+        {% else %}
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#22C55E]"></div>
+        {% endif %}
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#404040] bg-[#F5F5F0] border border-[#E5E5E0] px-2 py-0.5 rounded-md">
+              Task #{{ task.order }}
+            </span>
+
+            <div class="flex items-center gap-2">
+              {% if task.priority == 'High' %}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]">High</span>
+              {% elif task.priority == 'Medium' %}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A]">Medium</span>
+              {% else %}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">Low</span>
+              {% endif %}
+
+              {% if task.status == 'Completed' %}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">Completed</span>
+              {% elif task.status == 'In Progress' %}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F5F5F0] text-[#111111] border border-[#E5E5E0]">In Progress</span>
+              {% else %}
+                <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#FAF9F6] text-[#666666] border border-[#E5E5E0]">Pending</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <h4 class="text-base font-bold text-[#111111] tracking-tight mt-1">
+            {{ task.topic }}
+          </h4>
+
+          <p class="text-xs text-[#525252] mt-1 flex items-center gap-1.5 font-medium">
+            <span>Activity:</span>
+            <strong class="text-[#111111] font-semibold">{{ task.activity }}</strong>
+          </p>
+        </div>
+
+        <!-- TASK FOOTER -->
+        <div class="mt-4 pt-3 border-t border-[#E5E5E0] flex items-center justify-between text-xs text-[#666666]">
+          <span class="flex items-center gap-1 font-medium text-[#404040]">
+            <svg class="w-3.5 h-3.5 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ task.estimated_minutes }} min
+          </span>
+
+          {% if task.status == 'Completed' %}
+            <button disabled class="bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0] font-bold cursor-not-allowed px-3 py-1.5 rounded-xl text-xs flex items-center gap-1">
+              ✓ Done
+            </button>
+          {% else %}
+            <button onclick="markTaskComplete(this, '{{ task.topic }}', '{{ task.activity }}')" class="bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold px-3.5 py-1.5 rounded-xl text-xs transition inline-flex items-center gap-1 border border-[#E2D2B0] shadow-sm active:scale-95">
+              Mark Complete
+            </button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- EMPTY FILTER STATE -->
+    <div id="study-plan-empty-filter" class="hidden mt-4 rounded-2xl bg-white border border-[#E5E5E0] p-8 text-center flex flex-col items-center justify-center gap-2 shadow-sm">
+      <h4 id="study-plan-empty-title" class="text-sm font-bold text-[#111111]">
+        No Tasks
+      </h4>
+      <p class="text-xs text-[#666666]">
+        You're all caught up for this category.
+      </p>
+    </div>
+
+    {% else %}
+    <!-- ALL TASKS COMPLETED -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-8 text-center flex flex-col items-center justify-center shadow-sm">
+      <h3 class="text-lg font-bold text-[#111111]">
+        Study Plan Complete
+      </h3>
+      <p class="text-xs text-[#525252] mt-1 max-w-md leading-relaxed">
+        Excellent work! You have completed all {{ study_plan.completed_tasks }} tasks in your current study plan.
+      </p>
+      <a href="{{ url_for('student.ai_mentor_home') }}" class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold shadow-sm transition inline-flex items-center gap-2 mt-4 border border-[#E2D2B0]">
+        Continue Learning
+      </a>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- NO STUDY PLAN -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+        <div class="w-12 h-12 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shrink-0">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+
+        <div class="flex-1">
+          <div class="inline-flex items-center gap-1 rounded-md bg-[#F5F5F0] border border-[#E5E5E0] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#404040]">
+            Personalized learning
+          </div>
+          <h3 class="text-lg font-bold text-[#111111] mt-2">
+            Your study plan will appear here
+          </h3>
+          <p class="text-xs text-[#525252] mt-1 max-w-2xl leading-relaxed">
+            Start learning with your AI Mentor to build activity history. EduMinds can then use your learning progress to provide a personalized study plan.
+          </p>
+        </div>
+
+        <div class="lg:shrink-0">
+          <a href="{{ url_for('student.ai_mentor_home') }}" class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 border border-[#E2D2B0]">
+            Start Learning
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CHART.JS
+     ═══════════════════════════════════════════════════════════════ -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+  // ───────────────────────────────────────────────────────────────
+  // TOPIC MASTERY HORIZONTAL BAR CHART
+  // ───────────────────────────────────────────────────────────────
+
+  (function() {
+
+    const canvas = document.getElementById('topicMasteryChart');
+
+    if (!canvas || typeof Chart === 'undefined') {
+      return;
+    }
+
+    let topicData;
+
+    try {
+      topicData = JSON.parse(canvas.dataset.chart || '[]');
+    } catch (e) {
+      return;
+    }
+
+    if (!topicData || !topicData.length) {
+      return;
+    }
+
+    const chartHeight = Math.min(
+      Math.max(topicData.length * 45, 280),
+      600
+    );
+
+    const container = canvas.parentElement;
+    if (container) {
+      container.style.height = chartHeight + 'px';
+    }
+
+    const labels = topicData.map(item => item.topic);
+    const scores = topicData.map(item => item.mastery_score);
+    const levels = topicData.map(item => item.mastery_level);
+
+    const bgColors = levels.map(l =>
+      l === 'Mastered' ? '#22C55E' : l === 'Good' ? '#111111' : l === 'Learning' ? '#EAB308' : '#EF4444'
+    );
+
+    const borderColors = bgColors;
+
+    new Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Mastery Score (%)',
+          data: scores,
+          backgroundColor: bgColors,
+          borderColor: borderColors,
+          borderWidth: 1,
+          borderRadius: 4,
+          barThickness: 18
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111111',
+            titleColor: '#FFFFFF',
+            bodyColor: '#E5E5E5',
+            borderColor: '#333333',
+            borderWidth: 1,
+            padding: 10,
+            callbacks: {
+              label: function(ctx) {
+                return ` Score: ${ctx.parsed.x}% (${levels[ctx.dataIndex]})`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            grid: { color: '#E5E5E0', drawBorder: false },
+            ticks: {
+              color: '#666666',
+              font: { size: 11 },
+              callback: v => v + '%'
+            }
+          },
+          y: {
+            grid: { display: false, drawBorder: false },
+            ticks: {
+              color: '#111111',
+              font: { size: 12, weight: '600' }
+            }
+          }
+        }
+      }
+    });
+
+  })();
+
+
+  // ───────────────────────────────────────────────────────────────
+  // MARK STUDY PLAN TASK COMPLETE
+  // ───────────────────────────────────────────────────────────────
+
+  function markTaskComplete(btn, topic, activity) {
+    if (!btn || btn.disabled) return;
+
+    btn.disabled = true;
+    btn.innerHTML = 'Saving...';
+
+    fetch('{{ url_for("student.study_plan_complete") }}', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic: topic, activity: activity })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        window.location.reload();
+      } else {
+        alert('Failed to update task. Please try again.');
+        btn.disabled = false;
+        btn.innerHTML = 'Mark Complete';
+      }
+    })
+    .catch(err => {
+      console.error('Error marking task complete:', err);
+      alert('Failed to update task. Please try again.');
+      btn.disabled = false;
+      btn.innerHTML = 'Mark Complete';
+    });
+  }
+
+
+  // ───────────────────────────────────────────────────────────────
+  // STUDY PLAN FILTER TABS
+  // ───────────────────────────────────────────────────────────────
+
+  function filterStudyPlan(status) {
+    document.querySelectorAll('.study-plan-filter-tab').forEach(function(btn) {
+      if (btn.dataset.filter === status) {
+        btn.classList.add('bg-[#111111]', 'text-white', 'border-[#111111]');
+        btn.classList.remove('bg-white', 'text-[#525252]', 'border-[#E5E5E0]');
+      } else {
+        btn.classList.remove('bg-[#111111]', 'text-white', 'border-[#111111]');
+        btn.classList.add('bg-white', 'text-[#525252]', 'border-[#E5E5E0]');
+      }
+    });
+
+    var cards = document.querySelectorAll('#study-plan-cards-grid .study-plan-card');
+    var visibleCount = 0;
+
+    cards.forEach(function(card) {
+      if (status === 'all' || card.dataset.status === status) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    var emptyEl = document.getElementById('study-plan-empty-filter');
+    var titleEl = document.getElementById('study-plan-empty-title');
+
+    if (!emptyEl) return;
+
+    if (visibleCount === 0 && status !== 'all') {
+      var labels = {
+        pending: 'No Pending Tasks',
+        completed: 'No Completed Tasks',
+        'in-progress': 'No In Progress Tasks'
+      };
+
+      titleEl.textContent = labels[status] || 'No Tasks';
+      emptyEl.classList.remove('hidden');
+    } else {
+      emptyEl.classList.add('hidden');
+    }
+  }
+
+</script>
+
+{% endblock %}

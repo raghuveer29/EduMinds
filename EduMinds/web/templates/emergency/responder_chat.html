@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}Emergency Session #{{ conversation.id }} – Responder{% endblock %}
+{% block content %}
+<div class="h-[calc(100vh-5rem)] flex flex-col bg-[#FAF9F6] text-[#171717] border border-[#D6D3CC] rounded-2xl overflow-hidden mt-4 mb-6 max-w-4xl mx-auto shadow-sm relative animate-fade-up">
+
+  <!-- Header -->
+  <div class="bg-[#FFFFFF] border-b border-[#D6D3CC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[#FFF5F5] border border-[#E8C5C5] grid place-items-center shrink-0">
+        <svg class="w-5 h-5 text-[#8F1D1D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v4"/>
+          <path d="M12 16h.01"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="font-bold font-display text-[#8F1D1D] text-base tracking-tight">Emergency Session #{{ conversation.id }}</h2>
+        <div class="text-xs text-[#525252] flex items-center gap-2 flex-wrap mt-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D6D3CC] font-medium text-[#525252]">
+            <svg class="w-3.5 h-3.5 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="5"/>
+              <path d="M20 21a8 8 0 0 0-16 0"/>
+            </svg>
+            <span>Student:</span>
+            {% if conversation.is_anonymous %}
+              <strong class="font-semibold text-[#171717]">{{ conversation.anonymous_id or 'Anonymous Student' }}</strong>
+            {% else %}
+              <strong class="font-semibold text-[#171717]">{{ conversation.student_username }}</strong>
+            {% endif %}
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D6D3CC] font-medium text-[#525252]">
+            {% if conversation.save_preference == 'temporary' %}
+            <svg class="w-3.5 h-3.5 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Temporary Session</span>
+            {% else %}
+            <svg class="w-3.5 h-3.5 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            <span>Saved Session</span>
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      {% if conversation.session_ended %}
+      <span class="px-3 py-1.5 bg-[#F5F5F0] text-[#333333] rounded-xl text-xs font-semibold border border-[#D6D3CC]">Session Ended</span>
+      {% else %}
+      <button onclick="endSession()" class="px-4 py-2 bg-[#8F1D1D] hover:bg-[#771818] text-[#FFFFFF] rounded-xl text-xs font-semibold transition shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8F1D1D]/30">
+        End Session
+      </button>
+      {% endif %}
+      <a href="{{ url_for('emergency.dashboard') }}" class="px-4 py-2 bg-[#FFFFFF] hover:bg-[#FAF9F6] text-[#171717] border border-[#D6D3CC] rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-[#171717]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 19-7-7 7-7"/>
+          <path d="M19 12H5"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </div>
+
+  {% if conversation.session_ended and conversation.save_preference == 'saved' %}
+  <div class="bg-[#F5F5F0] border-b border-[#D6D3CC] px-4 py-2.5 text-xs font-medium text-[#333333] flex items-center justify-between gap-2 shrink-0">
+    <span class="inline-flex items-center gap-1.5">
+      <svg class="w-4 h-4 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+        <path d="M3 3v5h5"/>
+        <path d="M12 7v5l4 2"/>
+      </svg>
+      <span>Saved Emergency Session • {{ conversation.created_at }}</span>
+    </span>
+    <span class="px-2.5 py-0.5 bg-[#EAE8E2] border border-[#D6D3CC] text-[#171717] rounded-md font-bold text-[10px] uppercase tracking-wider">Read Only</span>
+  </div>
+  {% endif %}
+
+  <!-- Messages -->
+  <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#FAF9F6] text-[#171717]" id="chat-messages">
+    {% if messages %}
+      {% for msg in messages %}
+      {% set is_system = msg.message_type == 'system' or msg.sender_username in ['SYSTEM', 'SYSTEM_EMERGENCY'] %}
+      {% set is_self = (not is_system) and (msg.sender_username == session.get('username')) %}
+      <div class="flex {{ 'justify-end' if is_self else ('justify-center' if is_system else 'justify-start') }}"{% if msg.id is defined and msg.id is not none %} data-msg-id="{{ msg.id }}"{% endif %}>
+        <div class="max-w-[75%] rounded-2xl px-4 py-2.5 text-sm {{ 'bg-[#F1E2C2] text-[#222222] rounded-tr-sm shadow-2xs border border-[#D6D3CC]' if is_self else ('bg-[#EAE8E2] text-[#333333] border border-[#D6D3CC] mx-auto italic text-center' if is_system else 'bg-[#FFFFFF] text-[#222222] border border-[#D6D3CC] shadow-2xs rounded-tl-sm') }}">
+          {% if not is_self and not is_system %}
+          <div class="text-xs text-[#8F1D1D] font-semibold mb-1">
+            {% if conversation.is_anonymous %}{{ conversation.anonymous_id or 'Anonymous Student' }}{% else %}{{ msg.sender_username }}{% endif %}
+          </div>
+          {% endif %}
+          <div class="whitespace-pre-wrap break-words">{{ msg.content }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+    <div id="chat-empty-state" class="text-center py-12 text-[#525252] text-sm">
+      <div class="h-12 w-12 mx-auto mb-3 rounded-2xl bg-[#FFFFFF] border border-[#D6D3CC] grid place-items-center text-[#525252] shadow-2xs">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <p class="font-semibold text-[#171717]">No messages yet.</p>
+      <p class="text-[#525252] mt-1">The student may be waiting for your response.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Input -->
+  {% if not conversation.session_ended %}
+  <div class="p-4 bg-[#FFFFFF] border-t border-[#D6D3CC]">
+    <div id="send-error" class="hidden mb-2 text-xs text-[#8F1D1D] font-semibold bg-[#FFF5F5] border border-[#E8C5C5] rounded-xl px-3 py-2"></div>
+    <form id="responder-form" class="flex gap-2 items-center">
+      <textarea id="responder-message" rows="1"
+        class="flex-1 rounded-xl px-4 py-3 bg-[#FFFFFF] border border-[#D6D3CC] text-[#171717] placeholder:text-[#525252] focus:border-[#8F1D1D] focus:ring-2 focus:ring-[#8F1D1D]/15 focus:outline-none resize-none text-sm transition"
+        placeholder="Type your response... (Enter to send, Shift+Enter for new line)"
+        autocomplete="off"></textarea>
+      <button type="submit"
+        class="bg-[#8F1D1D] hover:bg-[#771818] disabled:bg-[#D6D3CC] disabled:text-[#525252] text-[#FFFFFF] font-semibold px-5 py-3 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8F1D1D]/30">
+        <span>Send</span>
+        <svg class="w-4 h-4 text-[#FFFFFF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+  const conversationId = {{ conversation.id }};
+  const sessionEnded = {{ 'true' if conversation.session_ended else 'false' }};
+  const currentUsername = "{{ session.get('username') }}";
+  const studentUsername = "{{ conversation.student_username or '' }}";
+  const isAnon = {{ 'true' if conversation.is_anonymous else 'false' }};
+  const anonId = "{{ conversation.anonymous_id or 'Anonymous Student' }}";
+
+  function appendMessage(msg) {
+    const chatContainer = document.getElementById('chat-messages');
+    const msgId = (msg.id !== undefined && msg.id !== null) ? String(msg.id) : null;
+    if (msgId && chatContainer.querySelector(`[data-msg-id="${CSS.escape(msgId)}"]`)) {
+      return;
+    }
+
+    const emptyState = document.getElementById('chat-empty-state');
+    if (emptyState) emptyState.remove();
+
+    const isSystem = (
+      msg.message_type === 'system' ||
+      msg.sender_username === 'SYSTEM' ||
+      msg.sender_username === 'SYSTEM_EMERGENCY'
+    );
+    const isSelf = !isSystem && msg.sender_username === currentUsername;
+
+    const wrapper = document.createElement('div');
+    if (msgId) wrapper.dataset.msgId = msgId;
+    wrapper.className = `flex ${isSelf ? 'justify-end' : (isSystem ? 'justify-center' : 'justify-start')}`;
+
+    const bubble = document.createElement('div');
+    bubble.className = `max-w-[75%] rounded-2xl px-4 py-2.5 text-sm ${
+      isSelf
+        ? 'bg-[#F1E2C2] text-[#222222] rounded-tr-sm shadow-2xs border border-[#D6D3CC]'
+        : (isSystem
+            ? 'bg-[#EAE8E2] text-[#333333] border border-[#D6D3CC] mx-auto italic text-center'
+            : 'bg-[#FFFFFF] text-[#222222] border border-[#D6D3CC] shadow-2xs rounded-tl-sm')
+    }`;
+
+    if (!isSelf && !isSystem) {
+      const nameEl = document.createElement('div');
+      nameEl.className = 'text-xs text-[#8F1D1D] font-semibold mb-1';
+      nameEl.textContent = isAnon
+        ? (msg.sender_name || ((msg.sender_username === studentUsername || !msg.sender_username) ? anonId : msg.sender_username))
+        : (msg.sender_username || msg.sender_name || 'Student');
+      bubble.appendChild(nameEl);
+    }
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'whitespace-pre-wrap break-words';
+    contentEl.textContent = msg.content || msg.message || '';
+    bubble.appendChild(contentEl);
+
+    wrapper.appendChild(bubble);
+    chatContainer.appendChild(wrapper);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const chatContainer = document.getElementById('chat-messages');
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+    if (!sessionEnded) {
+      const socket = io();
+      socket.on('connect', () => {
+        socket.emit('join_appointment_room', { conversation_id: conversationId });
+      });
+
+      socket.on('new_message', (data) => {
+        if (data.conversation_id == conversationId) {
+          appendMessage(data);
+        }
+      });
+
+      socket.on('error', (data) => {
+        const errEl = document.getElementById('send-error');
+        if (errEl) {
+          errEl.textContent = (data && data.message) ? data.message : 'Message could not be sent.';
+          errEl.classList.remove('hidden');
+          setTimeout(() => errEl.classList.add('hidden'), 5000);
+        }
+      });
+
+      const form = document.getElementById('responder-form');
+      const input = document.getElementById('responder-message');
+
+      function sendMessage() {
+        const text = input.value.trim();
+        if (!text) return;
+        appendMessage({ sender_username: currentUsername, content: text });
+        input.value = '';
+        input.style.height = 'auto';
+        socket.emit('send_message', {
+          conversation_id: conversationId,
+          content: text,
+          message: text,
+          message_type: 'text'
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => { e.preventDefault(); sendMessage(); });
+      }
+      if (input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+        });
+        input.addEventListener('input', () => {
+          input.style.height = 'auto';
+          input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+        });
+      }
+    }
+  });
+
+  async function endSession() {
+    if (!confirm('End this emergency session?')) return;
+    try {
+      const res = await fetch('/api/chat/end_session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ conversation_id: conversationId })
+      });
+      const data = await res.json();
+      if (data.success) window.location.href = "{{ url_for('emergency.dashboard') }}";
+      else alert(data.error || 'Error ending session');
+    } catch(e) { alert('Network error'); }
+  }
+</script>
+{% endblock %}
+

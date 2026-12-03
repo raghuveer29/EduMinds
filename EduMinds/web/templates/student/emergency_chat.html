@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Support Session{% endblock %}
+
+{% block content %}
+<div class="h-[calc(100vh-5rem)] flex flex-col bg-[#FAF9F6] text-[#171717] border border-[#D6D3CC] rounded-2xl overflow-hidden mt-4 mb-6 max-w-4xl mx-auto shadow-sm relative">
+
+  <!-- Top Banner -->
+  <div class="bg-[#FFFFFF] border-b border-[#D6D3CC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[#FFF5F5] border border-[#E8C5C5] grid place-items-center shrink-0">
+        <svg class="w-5 h-5 text-[#8F1D1D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v4"/>
+          <path d="M12 16h.01"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="font-bold font-display text-[#8F1D1D] text-base tracking-tight">Emergency Support</h2>
+        <div class="text-xs text-[#525252] flex items-center gap-2 flex-wrap mt-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D6D3CC] font-medium text-[#525252]">
+            <svg class="w-3.5 h-3.5 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="5"/>
+              <path d="M20 21a8 8 0 0 0-16 0"/>
+            </svg>
+            {% if conversation.is_anonymous %}Anonymous Mode{% else %}Student Mode{% endif %}
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D6D3CC] font-medium text-[#525252]">
+            {% if conversation.save_preference == 'temporary' %}
+            <svg class="w-3.5 h-3.5 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Temporary (not saved)</span>
+            {% else %}
+            <svg class="w-3.5 h-3.5 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            <span>Saved Session</span>
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      {% if conversation.session_ended %}
+      <span class="px-3 py-1.5 bg-[#F5F5F0] text-[#333333] rounded-xl text-xs font-semibold border border-[#D6D3CC]">
+        Session Ended
+      </span>
+      {% else %}
+      <span class="px-3 py-1.5 bg-[#ECFDF3] text-[#166534] rounded-full text-xs font-semibold border border-[#BBF7D0] inline-flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span> Live Session
+      </span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if conversation.session_ended and conversation.save_preference == 'saved' %}
+  <div class="bg-[#F5F5F0] border-b border-[#D6D3CC] px-4 py-2.5 text-xs font-medium text-[#333333] flex items-center justify-between gap-2 shrink-0">
+    <span class="inline-flex items-center gap-1.5">
+      <svg class="w-4 h-4 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+        <path d="M3 3v5h5"/>
+        <path d="M12 7v5l4 2"/>
+      </svg>
+      <span>Viewing saved emergency session • {{ conversation.created_at }}</span>
+    </span>
+    <span class="px-2.5 py-0.5 bg-[#EAE8E2] border border-[#D6D3CC] text-[#171717] rounded-md font-bold text-[10px] uppercase tracking-wider">Read Only</span>
+  </div>
+  {% endif %}
+
+  <!-- Chat History -->
+  <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#FAF9F6] text-[#171717]" id="chat-messages">
+    <div id="chat-intro" class="text-center py-8 px-4 text-[#525252] text-sm max-w-sm mx-auto">
+      <div class="w-12 h-12 rounded-2xl bg-[#FFF5F5] border border-[#E8C5C5] text-[#8F1D1D] grid place-items-center mx-auto mb-3 shadow-2xs">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <p class="mb-1.5 text-[#171717] font-semibold">You are connected to a secure emergency line.</p>
+      <p class="text-[#525252]">A responder has been notified and will be with you shortly.</p>
+    </div>
+  </div>
+
+  <!-- Chat Input -->
+  {% if not conversation.session_ended %}
+  <div class="p-4 bg-[#FFFFFF] border-t border-[#D6D3CC]">
+    <div id="send-error" class="hidden mb-2 text-xs text-[#8F1D1D] font-semibold bg-[#FFF5F5] border border-[#E8C5C5] rounded-xl px-3 py-2"></div>
+    <form id="emergency-chat-form" class="flex gap-2 items-center">
+      <textarea id="emergency-message" rows="1"
+        class="flex-1 rounded-xl px-4 py-3 bg-[#FFFFFF] border border-[#D6D3CC] text-[#171717] placeholder:text-[#525252] focus:border-[#8F1D1D] focus:ring-2 focus:ring-[#8F1D1D]/15 focus:outline-none resize-none text-sm transition"
+        placeholder="Type your message... (Enter to send, Shift+Enter for new line)"
+        autocomplete="off"></textarea>
+      <button type="submit" id="send-btn"
+        class="bg-[#8F1D1D] hover:bg-[#771818] disabled:bg-[#D6D3CC] disabled:text-[#525252] text-[#FFFFFF] px-5 py-3 rounded-xl font-semibold text-sm transition shadow-sm flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8F1D1D]/30">
+        <span>Send</span>
+        <svg class="w-4 h-4 text-[#FFFFFF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+  {% else %}
+  <div class="p-4 bg-[#F5F5F0] border-t border-[#D6D3CC] text-center">
+    <p class="text-xs text-[#333333] font-medium inline-flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-[#525252] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>This is a saved emergency session. Start a new Emergency Support session to continue the conversation.</span>
+    </p>
+  </div>
+  {% endif %}
+</div>
+
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+
+<script>
+  const conversationId = {{ conversation.id }};
+  const sessionEnded = {{ 'true' if conversation.session_ended else 'false' }};
+  const currentUsername = "{{ session.get('username') }}";
+
+  // ── Message renderer ────────────────────────────────────────────────────
+  function appendMessage(msg) {
+    const chatContainer = document.getElementById('chat-messages');
+    const msgId = (msg.id !== undefined && msg.id !== null) ? String(msg.id) : null;
+    if (msgId && chatContainer.querySelector(`[data-msg-id="${CSS.escape(msgId)}"]`)) {
+      return;
+    }
+
+    const intro = document.getElementById('chat-intro');
+    if (intro) intro.remove();
+
+    const isSelf = msg.sender_username === currentUsername;
+    const isSystem = (
+      msg.message_type === 'system' ||
+      msg.sender_username === 'SYSTEM' ||
+      msg.sender_username === 'SYSTEM_EMERGENCY'
+    );
+
+    const wrapper = document.createElement('div');
+    if (msgId) wrapper.dataset.msgId = msgId;
+    wrapper.className = `flex ${isSelf ? 'justify-end' : (isSystem ? 'justify-center' : 'justify-start')}`;
+
+    const bubble = document.createElement('div');
+    bubble.className = `max-w-[75%] rounded-2xl px-4 py-2.5 text-sm ${
+      isSelf
+        ? 'bg-[#F1E2C2] text-[#222222] border border-[#D6D3CC] rounded-tr-sm shadow-2xs'
+        : (isSystem
+            ? 'bg-[#EAE8E2] text-[#333333] border border-[#D6D3CC] mx-auto italic text-center'
+            : 'bg-[#FFFFFF] text-[#222222] border border-[#D6D3CC] rounded-tl-sm shadow-2xs')
+    }`;
+
+    if (!isSelf && !isSystem) {
+      const nameEl = document.createElement('div');
+      nameEl.className = 'text-xs text-[#8F1D1D] font-semibold mb-1';
+      nameEl.textContent = msg.sender_name || 'Responder';
+      bubble.appendChild(nameEl);
+    }
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'whitespace-pre-wrap break-words';
+    contentEl.textContent = msg.content || msg.message || '';
+    bubble.appendChild(contentEl);
+
+    wrapper.appendChild(bubble);
+    chatContainer.appendChild(wrapper);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+
+  // ── Load history ────────────────────────────────────────────────────────
+  async function loadHistory() {
+    try {
+      const res = await fetch(`/api/chat/history?conversation_id=${conversationId}&limit=100`);
+      const data = await res.json();
+      if (data.success && data.messages && data.messages.length > 0) {
+        const intro = document.getElementById('chat-intro');
+        if (intro) intro.remove();
+        data.messages.forEach(msg => appendMessage(msg));
+        const chatContainer = document.getElementById('chat-messages');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+    } catch(e) {
+      console.error('Failed to load chat history:', e);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadHistory();
+
+    if (!sessionEnded) {
+      const socket = io();
+
+      socket.on('connect', () => {
+        socket.emit('join_appointment_room', { conversation_id: conversationId });
+      });
+
+      socket.on('new_message', (data) => {
+        if (data.conversation_id == conversationId) {
+          appendMessage(data);
+        }
+      });
+
+      socket.on('error', (data) => {
+        const errEl = document.getElementById('send-error');
+        if (errEl) {
+          errEl.textContent = (data && data.message) ? data.message : 'Message could not be sent.';
+          errEl.classList.remove('hidden');
+          setTimeout(() => errEl.classList.add('hidden'), 5000);
+        }
+      });
+
+      // ── Form submit & key listener ─────────────────────────────────────
+      const form = document.getElementById('emergency-chat-form');
+      const input = document.getElementById('emergency-message');
+
+      function sendMessage() {
+        const text = input.value.trim();
+        if (!text) return;
+
+        // Clear input and reset height
+        input.value = '';
+        input.style.height = 'auto';
+
+        // Display student message immediately
+        appendMessage({ sender_username: currentUsername, content: text });
+
+        // Send via Socket.IO using exact payload structure expected by sockets/chat_events.py
+        socket.emit('send_message', {
+          conversation_id: conversationId,
+          content: text,
+          message: text,
+          message_type: 'text'
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          sendMessage();
+        });
+      }
+
+      if (input) {
+        // Enter = send, Shift+Enter = newline
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+          }
+        });
+
+        // Auto-grow textarea
+        input.addEventListener('input', () => {
+          input.style.height = 'auto';
+          input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+        });
+      }
+    }
+  });
+</script>
+{% endblock %}

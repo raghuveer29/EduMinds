@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% block page_title %}Mentor Chat{% endblock %}
+
+{% block content %}
+<div class="h-[calc(100vh-theme(spacing.16))] sm:h-[calc(100vh-100px)] max-w-7xl mx-auto flex flex-col sm:flex-row gap-4 px-4 sm:py-4 bg-[#FAF9F6] text-[#111111]">
+  
+  <!-- Left Sidebar: Sessions Workspace -->
+  <div class="w-full sm:w-80 flex flex-col gap-3 h-48 sm:h-full shrink-0 bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-4 shadow-2xs">
+    <div class="flex items-center justify-between border-b border-[#E5E5E0] pb-3">
+      <div class="flex items-center gap-2.5">
+        <div class="h-9 w-9 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shadow-2xs">
+          <svg class="w-5 h-5 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[#111111]">AI Mentor</h2>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-[#737373]">Study Sessions</p>
+        </div>
+      </div>
+      <a href="{{ url_for('student.ai_mentor_home') }}" class="text-xs font-semibold text-[#525252] hover:text-[#111111] transition flex items-center gap-1">
+        <span>Exit</span>
+        <svg class="w-3.5 h-3.5 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+      </a>
+    </div>
+    
+    <div class="flex flex-col gap-2">
+      <button onclick="startNewSession()" class="w-full py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] text-[#111111] font-semibold text-xs transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+        <svg class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        New Study Session
+      </button>
+      <div class="relative mt-1">
+        <input type="text" id="session-search" placeholder="Search study sessions..." onkeyup="filterSessions()"
+          class="w-full bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl pl-9 pr-4 py-2 text-xs text-[#111111] focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#737373]">
+        <svg class="w-4 h-4 text-[#737373] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+      </div>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto space-y-2 pr-1 mt-1 custom-scrollbar" id="sessions-list">
+      {% for s in all_sessions %}
+      <div class="session-card p-3 rounded-xl cursor-pointer border transition-all duration-200 {% if s.session_id == session_id %}bg-[#FAF9F6] border-[#111111] shadow-2xs active-session{% else %}bg-[#FFFFFF] border-[#E5E5E0] hover:bg-[#FAF9F6] hover:border-[#D6C49D]{% endif %}"
+           data-id="{{ s.session_id }}" onclick="loadSession('{{ s.session_id }}', this)">
+         <h3 class="text-xs font-bold text-[#111111] truncate session-title">{{ s.title }}</h3>
+         {% if s.subtitle %}
+         <p class="text-[10px] text-[#525252] truncate mt-0.5 session-subtitle">{{ s.subtitle }}</p>
+         {% endif %}
+         <div class="flex items-center justify-between mt-2">
+           <span class="text-[10px] text-[#737373] font-mono font-medium session-date">{{ s.updated_at[:10] if s.updated_at else '' }}</span>
+           <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#E5E5E0] text-[#525252] font-semibold session-count">{{ s.message_count }} msgs</span>
+         </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Main Chat Area -->
+  <div class="flex-1 rounded-2xl border border-[#E5E5E0] bg-[#FFFFFF] flex flex-col overflow-hidden relative h-full shadow-2xs">
+    
+    <!-- Chat log -->
+    <div id="mentor-chat-log" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 scroll-smooth custom-scrollbar bg-[#FAF9F6]">
+      <!-- Welcome Message -->
+      <div class="flex items-start gap-3" id="welcome-banner">
+        <div class="h-8 w-8 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] flex items-center justify-center text-[#111111] text-xs shrink-0 shadow-2xs">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+          </svg>
+        </div>
+        <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl rounded-tl-none px-5 py-3.5 w-full max-w-[95%] sm:max-w-[90%] shadow-2xs">
+          <p id="welcome-banner-text" class="text-xs text-[#111111] leading-relaxed font-semibold">{{ greeting | safe }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="p-4 border-t border-[#E5E5E0] bg-[#FFFFFF]">
+      <form id="mentor-chat-form" class="relative max-w-4xl mx-auto flex items-center">
+        <input type="text" id="mentor-input" autocomplete="off" placeholder="Ask about study plans, goals, or placement advice..." 
+          class="w-full bg-[#FAF9F6] border border-[#E5E5E0] focus:border-[#111111] rounded-2xl pl-5 pr-12 py-3.5 text-xs text-[#111111] focus:outline-none transition-all placeholder:text-[#737373]">
+        <button type="submit" id="mentor-send-btn" title="Send message"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-[#111111] flex items-center justify-center transition-all shadow-2xs cursor-pointer">
+          <svg class="w-4 h-4 text-[#111111]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<style>
+.mentor-markdown h1, .mentor-markdown h2, .mentor-markdown h3, .mentor-markdown h4 {
+  font-weight: 700; margin-top: 1.25em; margin-bottom: 0.5em; line-height: 1.4; color: #111111;
+}
+.mentor-markdown h1 { font-size: 1.15rem; border-bottom: 1px solid #E5E5E0; padding-bottom: 0.2em; }
+.mentor-markdown h2 { font-size: 1.05rem; }
+.mentor-markdown h3 { font-size: 0.95rem; }
+.mentor-markdown p { margin-top: 0.5em; margin-bottom: 0.5em; line-height: 1.6; color: inherit; }
+.mentor-markdown ul, .mentor-markdown ol { padding-left: 1.5em; margin-top: 0.5em; margin-bottom: 0.5em; line-height: 1.6; }
+.mentor-markdown ul { list-style-type: disc; }
+.mentor-markdown ol { list-style-type: decimal; }
+.mentor-markdown li { margin-top: 0.25em; }
+.mentor-markdown pre { 
+  background-color: #FAF9F6; border: 1px solid #E5E5E0;
+  border-radius: 0.5rem; padding: 0.85em 1em; overflow-x: auto; margin-top: 0.75em; margin-bottom: 0.75em;
+}
+.mentor-markdown code { 
+  background-color: #FAF9F6; padding: 0.2em 0.4em; 
+  border-radius: 0.25rem; font-family: ui-monospace, monospace; font-size: 0.85em; color: #111111; border: 1px solid #E5E5E0;
+}
+.mentor-markdown pre code { background-color: transparent; border: none; padding: 0; }
+.mentor-markdown table { width: 100%; border-collapse: collapse; margin-top: 0.75em; margin-bottom: 0.75em; }
+.mentor-markdown th, .mentor-markdown td { padding: 0.5em 0.75em; border: 1px solid #E5E5E0; text-align: left; }
+.mentor-markdown th { background-color: #FAF9F6; font-weight: 600; color: #111111; }
+.mentor-markdown strong { font-weight: 700; color: inherit; }
+.mentor-markdown blockquote { border-left: 3px solid #111111; padding-left: 0.75em; margin: 0.75em 0; font-style: italic; color: #525252; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  const chatLog = document.getElementById('mentor-chat-log');
+  const chatForm = document.getElementById('mentor-chat-form');
+  const inputEl = document.getElementById('mentor-input');
+  
+  let chatHistory = {{ chat_history | tojson | safe }};
+  let sessionId = "{{ session_id }}";
+
+  window.addEventListener('DOMContentLoaded', () => {
+    chatHistory.forEach(msg => {
+      appendMessage(msg.role, msg.message, false); 
+    });
+  });
+
+  function filterSessions() {
+    const query = document.getElementById('session-search').value.toLowerCase();
+    const cards = document.querySelectorAll('.session-card');
+    cards.forEach(card => {
+      const title = card.querySelector('.session-title').textContent.toLowerCase();
+      card.style.display = title.includes(query) ? '' : 'none';
+    });
+  }
+
+  async function loadSession(id, el) {
+    if (sessionId === id) return;
+    try {
+      const res = await fetch(`/api/mentor/session/${id}`);
+      const data = await res.json();
+      if (data.success) {
+        sessionId = data.session_id;
+        chatHistory = data.messages;
+        
+        while (chatLog.children.length > 1) chatLog.lastElementChild.remove();
+        
+        chatHistory.forEach(msg => appendMessage(msg.role, msg.message, false));
+        
+        document.querySelectorAll('.session-card').forEach(c => {
+          c.className = 'session-card p-3 rounded-xl cursor-pointer border transition-all duration-200 bg-[#FFFFFF] border-[#E5E5E0] hover:bg-[#FAF9F6] hover:border-[#D6C49D]';
+        });
+        el.className = 'session-card p-3 rounded-xl cursor-pointer border transition-all duration-200 bg-[#FAF9F6] border-[#111111] shadow-2xs active-session';
+
+        const bannerEl = document.getElementById('welcome-banner-text');
+        if (bannerEl) {
+          const sessionTitle = data.title && data.title !== 'New Study Session' ? data.title : null;
+          if (sessionTitle) {
+            bannerEl.innerHTML = `Continuing your study session on <strong>${sessionTitle}</strong>.`;
+          } else {
+            bannerEl.textContent = 'Welcome! What would you like to learn today?';
+          }
+        }
+      }
+    } catch(err) { console.error(err); }
+  }
+
+  async function startNewSession() {
+    if (confirm("Start a new study session? Your previous session will be automatically saved.")) {
+      try {
+        const res = await fetch('/api/mentor/session/new', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          sessionId = data.session_id;
+          chatHistory = [];
+          while (chatLog.children.length > 1) chatLog.lastElementChild.remove();
+          
+          const bannerEl = document.getElementById('welcome-banner-text');
+          if (bannerEl) {
+            bannerEl.textContent = 'Welcome! What would you like to learn today?';
+          }
+
+          document.querySelectorAll('.session-card').forEach(c => {
+            c.className = 'session-card p-3 rounded-xl cursor-pointer border transition-all duration-200 bg-[#FFFFFF] border-[#E5E5E0] hover:bg-[#FAF9F6] hover:border-[#D6C49D]';
+          });
+          
+          const list = document.getElementById('sessions-list');
+          const newCard = document.createElement('div');
+          newCard.className = 'session-card p-3 rounded-xl cursor-pointer border transition-all duration-200 bg-[#FAF9F6] border-[#111111] shadow-2xs active-session';
+          newCard.setAttribute('data-id', sessionId);
+          newCard.onclick = function() { loadSession(sessionId, this) };
+          newCard.innerHTML = `
+            <h3 class="text-xs font-bold text-[#111111] truncate session-title">New Study Session</h3>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-[10px] text-[#737373] font-mono font-medium session-date">Just now</span>
+              <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#E5E5E0] text-[#525252] font-semibold session-count">0 msgs</span>
+            </div>
+          `;
+          list.insertBefore(newCard, list.firstChild);
+        }
+      } catch (err) { console.error(err); }
+    }
+  }
+
+  function appendMessage(role, text, animate = true) {
+    const isUser = role === 'user';
+    const wrapper = document.createElement('div');
+    if (animate) {
+      wrapper.className = `flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''} opacity-0 translate-y-2 transition-all duration-300 msg-bubble-wrapper`;
+    } else {
+      wrapper.className = `flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''} msg-bubble-wrapper`;
+    }
+    
+    const avatar = document.createElement('div');
+    if (isUser) {
+      avatar.className = `h-8 w-8 rounded-xl bg-[#111111] text-[#FFFFFF] text-xs shrink-0 font-bold flex items-center justify-center shadow-2xs`;
+      avatar.textContent = 'You';
+    } else {
+      avatar.className = `h-8 w-8 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] text-[#111111] text-xs shrink-0 flex items-center justify-center shadow-2xs`;
+      avatar.innerHTML = `<svg class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>`;
+    }
+
+    const bubble = document.createElement('div');
+    bubble.className = `border px-4 py-3 max-w-[85%] sm:max-w-[78%] shadow-2xs ${isUser ? 'bg-[#F1E2C2] border-[#D6C49D] rounded-2xl rounded-tr-none text-[#111111]' : 'bg-[#FFFFFF] border-[#E5E5E0] rounded-2xl rounded-tl-none text-[#111111]'}`;
+    
+    let formattedText = typeof marked !== 'undefined' ? marked.parse(text) : text.replace(/\n/g, '<br/>');
+    bubble.innerHTML = `<div class="text-xs leading-relaxed mentor-markdown">${formattedText}</div>`;
+    
+    wrapper.appendChild(avatar);
+    wrapper.appendChild(bubble);
+    chatLog.appendChild(wrapper);
+    
+    if (animate) {
+      setTimeout(() => {
+        wrapper.classList.remove('opacity-0', 'translate-y-2');
+        chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: 'smooth' });
+      }, 50);
+    } else {
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+  }
+
+  function appendTypingIndicator() {
+    const wrapper = document.createElement('div');
+    wrapper.id = 'typing-indicator';
+    wrapper.className = `flex items-start gap-3 opacity-0 transition-opacity duration-300`;
+    
+    wrapper.innerHTML = `
+      <div class="h-8 w-8 rounded-xl bg-[#FFFFFF] border border-[#E5E5E0] text-[#111111] shrink-0 flex items-center justify-center shadow-2xs">
+        <svg class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+      </div>
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl rounded-tl-none px-4 py-3 flex gap-1.5 items-center shadow-2xs">
+        <div class="w-2 h-2 bg-[#737373] rounded-full animate-bounce"></div>
+        <div class="w-2 h-2 bg-[#737373] rounded-full animate-bounce" style="animation-delay: 0.15s"></div>
+        <div class="w-2 h-2 bg-[#737373] rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+      </div>
+    `;
+    chatLog.appendChild(wrapper);
+    setTimeout(() => wrapper.classList.remove('opacity-0'), 10);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function removeTypingIndicator() {
+    const el = document.getElementById('typing-indicator');
+    if (el) el.remove();
+  }
+
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = inputEl.value.trim();
+    if (!msg) return;
+
+    appendMessage('user', msg);
+    inputEl.value = '';
+    
+    chatHistory.push({ role: 'user', message: msg });
+    appendTypingIndicator();
+
+    try {
+      const res = await fetch('/api/mentor/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, session_id: sessionId })
+      });
+      const data = await res.json();
+      removeTypingIndicator();
+      
+      if (data.success) {
+        sessionId = data.session_id;
+        appendMessage('model', data.response);
+        chatHistory.push({ role: 'model', message: data.response });
+        
+        localStorage.setItem('eduminds_progress_update', Date.now().toString());
+        
+        let activeCard = document.querySelector('.session-card.active-session');
+        if (activeCard) {
+            if (data.title) activeCard.querySelector('.session-title').textContent = data.title;
+            if (data.message_count) activeCard.querySelector('.session-count').textContent = `${data.message_count} msgs`;
+        }
+      } else {
+        appendMessage('model', 'Sorry, I encountered an error.');
+      }
+    } catch (err) {
+      console.error(err);
+      removeTypingIndicator();
+      appendMessage('model', 'Network error. Please try again.');
+    }
+  });
+</script>
+{% endblock %}

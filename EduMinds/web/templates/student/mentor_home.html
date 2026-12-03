@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+{% block page_title %}AI Mentor Workspace{% endblock %}
+
+{% block content %}
+<div class="min-h-full bg-[#FAF9F6] text-[#111111] p-4 sm:p-6 md:p-8 space-y-6 max-w-[1400px] mx-auto animate-fade-up">
+
+  <!-- ── 1. PAGE HEADER ── -->
+  <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#F1E2C2] text-[#111111] border border-[#D6C49D] text-[10px] font-bold uppercase tracking-wider">Academic Companion</span>
+        <span class="text-xs text-[#737373] font-mono">Personalized AI Guidance</span>
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#111111]">AI Academic Mentor Workspace</h1>
+      <p class="text-xs text-[#525252] max-w-2xl leading-relaxed">
+        Your dedicated AI Mentor analyzes your study patterns, weaknesses, and academic goals to provide targeted study plans, concept breakdowns, and career readiness advice.
+      </p>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <a href="{{ url_for('student.ai_mentor_profile') }}" class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF9F6] border border-[#E5E5E0] text-xs font-semibold text-[#171717] transition flex items-center gap-1.5 cursor-pointer shadow-2xs">
+        <svg class="w-3.5 h-3.5 text-[#525252]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        Edit Profile
+      </a>
+      <a href="{{ url_for('student.ai_mentor_chat') }}" class="px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] text-xs font-semibold text-[#111111] transition flex items-center gap-2 shadow-2xs cursor-pointer">
+        <span>Chat with Mentor</span>
+        <svg class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 2. METRICS & ACADEMIC HIGHLIGHTS SUMMARY ── -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    
+    <!-- Study Streak -->
+    <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-5 shadow-2xs flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#737373] block mb-1">Study Streak</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-3xl font-bold tracking-tight text-[#111111]">{{ streak }}</span>
+          <span class="text-xs text-[#525252] font-medium">Days Active</span>
+        </div>
+      </div>
+      <div class="w-11 h-11 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+        <svg class="w-5 h-5 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Learning Style -->
+    <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-5 shadow-2xs flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#737373] block mb-1">Learning Style</span>
+        <div class="text-base font-bold text-[#111111] truncate max-w-[160px]">
+          {{ memory.get('learning_style', 'Not Specified') }}
+        </div>
+      </div>
+      <div class="w-11 h-11 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+        <svg class="w-5 h-5 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Preferred Schedule -->
+    <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-5 shadow-2xs flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#737373] block mb-1">Preferred Time</span>
+        <div class="text-base font-bold text-[#111111] truncate max-w-[160px]">
+          {{ memory.get('preferred_study_times', 'Flexible') }}
+        </div>
+      </div>
+      <div class="w-11 h-11 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+        <svg class="w-5 h-5 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Placement Score Gauge -->
+    <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-5 shadow-2xs flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#737373] block mb-1">Readiness Score</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold tracking-tight text-[#111111]">65%</span>
+          <span class="text-[11px] text-[#22543D] font-bold">On Track</span>
+        </div>
+      </div>
+      <div class="w-11 h-11 rounded-xl bg-[#F0FFF4] border border-[#9AE6B4] flex items-center justify-center text-[#22543D]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 3. MAIN WORKSPACE GRID ── -->
+  <div class="grid lg:grid-cols-3 gap-6">
+
+    <!-- LEFT COLUMN (2 COLS) -->
+    <div class="lg:col-span-2 space-y-6">
+
+      <!-- ACADEMIC PROFILE & CURRENT FOCUS -->
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-6 shadow-2xs space-y-6">
+        <div class="flex items-center justify-between border-b border-[#E5E5E0] pb-4">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l9-5-9-5-9 5 9 5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+            </svg>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-[#737373]">Academic Profile & Focus Topics</h2>
+          </div>
+          <a href="{{ url_for('student.ai_mentor_profile') }}" class="text-xs font-semibold text-[#111111] hover:underline">Manage Settings</a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl p-4">
+            <span class="text-[10px] font-bold text-[#737373] uppercase tracking-wider block mb-1">Learning Style</span>
+            <div class="text-sm font-semibold text-[#111111]">{{ memory.get('learning_style', 'Not Set') }}</div>
+            <p class="text-[11px] text-[#525252] mt-1">Adapted explanation structure & resource formats.</p>
+          </div>
+
+          <div class="bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl p-4">
+            <span class="text-[10px] font-bold text-[#737373] uppercase tracking-wider block mb-1">Preferred Time Window</span>
+            <div class="text-sm font-semibold text-[#111111]">{{ memory.get('preferred_study_times', 'Not Set') }}</div>
+            <p class="text-[11px] text-[#525252] mt-1">Optimal schedule timing for high retention.</p>
+          </div>
+        </div>
+
+        <!-- Focus Topics -->
+        <div>
+          <span class="text-[10px] font-bold text-[#737373] uppercase tracking-wider block mb-3">Current Target Topics to Master</span>
+          <div class="flex flex-wrap gap-2">
+            {% set weak_subjects = memory.get('weak_subjects', []) %}
+            {% if weak_subjects is string %}{% set weak_subjects = [weak_subjects] %}{% endif %}
+            {% set has_topics = false %}
+            {% for sub in weak_subjects %}
+              {% if sub and sub != "{}" and sub != "[]" %}
+                {% set has_topics = true %}
+                <div class="px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] text-xs font-medium text-[#111111] flex items-center gap-2 shadow-2xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>
+                  <span>{{ sub }}</span>
+                </div>
+              {% endif %}
+            {% endfor %}
+            {% if not has_topics %}
+              <div class="text-xs text-[#737373] italic py-1">No focus topics specified yet. Update your profile to add target subjects.</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Active Goal -->
+        <div class="pt-4 border-t border-[#E5E5E0]">
+          <span class="text-[10px] font-bold text-[#737373] uppercase tracking-wider block mb-2">Active Milestone / Goal</span>
+          {% if active_goal %}
+            <div class="p-4 bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl">
+              <div class="text-sm font-bold text-[#111111]">{{ active_goal.title }}</div>
+              <p class="text-xs text-[#525252] mt-1 leading-relaxed">{{ active_goal.description }}</p>
+            </div>
+          {% else %}
+            <div class="p-4 bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl text-xs text-[#737373] italic">
+              No active long-term goal defined. Set a target goal in your profile for custom progress tracking.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- TODAY'S STUDY SCHEDULE -->
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-6 shadow-2xs space-y-4">
+        <div class="flex items-center justify-between border-b border-[#E5E5E0] pb-4">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-[#737373]">Today's Study Schedule</h2>
+          </div>
+          <span class="text-xs text-[#737373]">AI Planner</span>
+        </div>
+
+        {% if plan and plan.generated_plan %}
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded bg-[#F1E2C2] text-[#111111] text-[10px] font-bold border border-[#D6C49D]">Active Schedule</span>
+                  <span class="text-xs font-bold text-[#111111]">Daily Learning Plan</span>
+                </div>
+                <p class="text-xs text-[#525252] leading-relaxed">Your custom 7-day learning schedule is generated based on your weak subjects and goal requirements.</p>
+              </div>
+              <button onclick="window.location.href='{{ url_for('student.ai_mentor_chat') }}'" class="px-3.5 py-2 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] text-xs font-semibold text-[#111111] transition shrink-0 cursor-pointer">
+                View & Regenerate Plan
+              </button>
+            </div>
+          </div>
+        {% else %}
+          <div class="text-center py-8 bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] mx-auto flex items-center justify-center text-[#111111]">
+              <svg class="w-6 h-6 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="text-xs text-[#525252] max-w-sm mx-auto font-medium">You don't have an active study schedule generated yet. Ask your AI Mentor to build a custom study routine.</div>
+            <button onclick="window.location.href='{{ url_for('student.ai_mentor_chat') }}'" class="px-4 py-2 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] text-xs font-semibold text-[#111111] transition cursor-pointer">
+              Ask Mentor to Create Plan
+            </button>
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN (1 COL) -->
+    <div class="space-y-6">
+
+      <!-- PLACEMENT READINESS CARD -->
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-6 shadow-2xs text-center space-y-4">
+        <div class="flex items-center justify-between text-left">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#737373]">Placement Readiness</span>
+          <span class="text-[10px] font-bold text-[#22543D] uppercase tracking-wide bg-[#F0FFF4] px-2 py-0.5 rounded border border-[#9AE6B4]">Good</span>
+        </div>
+
+        <div class="relative w-36 h-36 mx-auto flex items-center justify-center my-2">
+          <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+            <path class="text-[#E5E5E0]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="text-[#111111]" stroke-dasharray="65, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-3xl font-bold text-[#111111]">65%</span>
+            <span class="text-[10px] text-[#737373] font-medium uppercase tracking-wider">Readiness</span>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-sm font-semibold text-[#111111]">Academic Standing: On Track</h3>
+          <p class="text-xs text-[#525252] leading-relaxed">
+            Consistent study in focus areas increases your mock test readiness and technical interview confidence.
+          </p>
+        </div>
+
+        <button onclick="window.location.href='{{ url_for('student.ai_mentor_chat') }}'" class="w-full py-2.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] hover:border-[#D6C49D] text-xs font-semibold text-[#111111] transition cursor-pointer">
+          Get Placement Advice
+        </button>
+      </div>
+
+      <!-- MENTOR INSIGHTS & QUICK ACTIONS -->
+      <div class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-6 shadow-2xs space-y-4">
+        <div class="flex items-center gap-2 border-b border-[#E5E5E0] pb-3">
+          <svg class="w-4 h-4 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#737373]">Learning Insights</h3>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-3 bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl space-y-1">
+            <div class="font-semibold text-[#111111]">Consistent Retention</div>
+            <p class="text-[#525252] leading-relaxed">Reviewing concepts in short daily sessions improves your mastery score faster than cramming.</p>
+          </div>
+
+          <div class="p-3 bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl space-y-1">
+            <div class="font-semibold text-[#111111]">Focus Target</div>
+            <p class="text-[#525252] leading-relaxed">Ask the mentor for practice problems on your weak subjects to improve weak area ratings.</p>
+          </div>
+        </div>
+
+        <a href="{{ url_for('student.ai_mentor_chat') }}" class="block text-center w-full py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] border border-[#D6C49D] text-xs font-semibold text-[#111111] transition cursor-pointer">
+          Start Mentor Conversation
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+

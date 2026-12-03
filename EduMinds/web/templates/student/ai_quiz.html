@@ -1,0 +1,502 @@
+{% extends "base.html" %}
+{% block title %}AI Quiz – EduMinds{% endblock %}
+{% block page_title %}AI Quiz{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 animate-fade-up">
+
+  <!-- =======================================================
+       HEADER SECTION
+       ======================================================= -->
+  <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] shadow-[0_10px_30px_rgba(15,23,42,0.04)] dark:shadow-2xl p-6 relative overflow-hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#383838] text-[10px] font-mono font-bold text-[#525252] dark:text-[#D4D4D4]">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          <span>Adaptive Assessment</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#FFFFFF]">Adaptive Quiz Generator</h1>
+        <p class="text-xs sm:text-sm font-medium text-[#525252] dark:text-[#A3A3A3] max-w-2xl leading-relaxed">
+          Generate targeted multiple-choice questions from your indexed study materials to test retention and track subject mastery.
+        </p>
+      </div>
+
+      <a href="/student/ai-tutor" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#242424] hover:bg-[#F2F0EA] dark:hover:bg-[#2E2E2E] text-xs font-bold text-[#171717] dark:text-[#FFFFFF] border border-[#E2E0D8] dark:border-[#333333] transition shrink-0">
+        <svg class="h-4 w-4 text-[#737373]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+        <span>Manage Study Material</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       DAILY LEARNING READINESS (PHASE 1)
+       ======================================================= -->
+  {% set r_data = readiness if readiness else {} %}
+  {% set r_pct = r_data.get('readiness_pct', 0) %}
+  {% set r_unlocked = r_data.get('is_unlocked', false) %}
+  {% set r_target = r_data.get('target_topics', 3) %}
+  {% set r_tutor = r_data.get('tutor_topics', []) %}
+  {% set r_mentor = r_data.get('mentor_topics', []) %}
+  {% set r_tutor_pct = r_data.get('tutor_pct', 0) %}
+  {% set r_mentor_pct = r_data.get('mentor_pct', 0) %}
+  {% set r_tutor_rem = r_data.get('tutor_remaining', r_target) %}
+  {% set r_mentor_rem = r_data.get('mentor_remaining', r_target) %}
+
+  <div id="setupPanel" class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] shadow-[0_10px_30px_rgba(15,23,42,0.04)] dark:shadow-2xl p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base font-bold text-[#111111] dark:text-[#FFFFFF]">Daily Quiz Readiness</h2>
+          {% if r_unlocked %}
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">
+            Unlocked
+          </span>
+          {% else %}
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF9F6] text-[#525252] border border-[#E5E5E0]">
+            Locked
+          </span>
+          {% endif %}
+        </div>
+        <p class="text-xs text-[#525252] dark:text-[#A3A3A3]">
+          {% if r_unlocked %}
+            You have reached 100% readiness across AI Tutor and AI Mentor and are eligible for the Daily Quiz.
+          {% else %}
+            Each source (AI Tutor &amp; AI Mentor) contributes up to 50% ({{ r_target }} unique topics each). Reach 100% across both sources to unlock.
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="text-2xl font-extrabold font-mono text-[#111111] dark:text-[#FFFFFF]">{{ r_pct }}%</span>
+        {% if r_unlocked %}
+        <button type="button" id="dailyQuizActionBtn" onclick="handleDailyQuizAction()"
+          class="px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold border border-[#E2D2B0] shadow-2xs transition cursor-pointer">
+          Generate Daily Quiz
+        </button>
+        {% else %}
+        <button type="button" id="dailyQuizActionBtn" disabled
+          class="px-4 py-2.5 rounded-xl bg-[#F5F5F0] text-[#737373] text-xs font-bold border border-[#E5E5E0] cursor-not-allowed">
+          Generate Daily Quiz
+        </button>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="w-full h-2.5 rounded-full bg-[#F5F5F0] dark:bg-[#262626] border border-[#E5E5E0] dark:border-[#333333] overflow-hidden">
+      <div class="h-full rounded-full transition-all duration-500 {% if r_unlocked %}bg-[#22C55E]{% else %}bg-[#111111] dark:bg-[#F1E2C2]{% endif %}" style="width: {{ r_pct }}%"></div>
+    </div>
+
+    <div id="dailyQuizErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-semibold text-red-900"></div>
+
+    <div class="grid sm:grid-cols-2 gap-3 pt-1">
+      <div class="rounded-xl bg-[#FAF9F6] dark:bg-[#242424] border border-[#E5E5E0] dark:border-[#333333] p-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#666666]">
+            AI Tutor ({{ r_tutor | length }} / {{ r_target }} topics)
+          </span>
+          <span class="text-[11px] font-mono font-bold text-[#111111] dark:text-[#FFFFFF]">
+            {{ r_tutor_pct }}% / 50%
+          </span>
+        </div>
+        {% if r_tutor %}
+        <div class="flex flex-wrap gap-1.5">
+          {% for t in r_tutor %}
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white text-[#111111] border border-[#E5E5E0]">{{ t.normalized_topic }}</span>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-[11px] text-[#737373]">No AI Tutor topics recorded today yet ({{ r_tutor_rem }} needed for 50%).</p>
+        {% endif %}
+      </div>
+
+      <div class="rounded-xl bg-[#FAF9F6] dark:bg-[#242424] border border-[#E5E5E0] dark:border-[#333333] p-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#666666]">
+            AI Mentor ({{ r_mentor | length }} / {{ r_target }} topics)
+          </span>
+          <span class="text-[11px] font-mono font-bold text-[#111111] dark:text-[#FFFFFF]">
+            {{ r_mentor_pct }}% / 50%
+          </span>
+        </div>
+        {% if r_mentor %}
+        <div class="flex flex-wrap gap-1.5">
+          {% for m in r_mentor %}
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white text-[#111111] border border-[#E5E5E0]">{{ m.normalized_topic }}</span>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-[11px] text-[#737373]">No AI Mentor topics recorded today yet ({{ r_mentor_rem }} needed for 50%).</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       ACTIVE DAILY QUIZ WORKSPACE
+       ======================================================= -->
+  <div id="quizPanel" class="hidden space-y-5 animate-fade-up">
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 id="quizTitle" class="text-sm sm:text-base font-bold text-[#111111] dark:text-[#FFFFFF]">Daily AI Quiz (16 Questions)</h2>
+        <p id="quizProgress" class="text-[11px] font-medium text-[#737373] dark:text-[#A3A3A3]">0 / 16 answered</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="draftSaveStatus" class="text-[11px] font-medium text-[#737373]">Draft ready</span>
+        <button type="button" onclick="backToOverview()" class="px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] text-xs font-semibold text-[#111111] hover:bg-[#F5F5F0]">
+          Back
+        </button>
+      </div>
+    </div>
+
+    <div id="questionNav" class="flex flex-wrap gap-1.5"></div>
+    <div id="questionsList" class="space-y-4"></div>
+
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p class="text-xs text-[#525252]">Your answers are auto-saved as a draft. Final evaluation runs only after submission.</p>
+      <button type="button" id="submitBtn" onclick="submitDailyQuiz()"
+        class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold text-xs border border-[#E2D2B0] shadow-2xs transition cursor-pointer shrink-0">
+        Submit Daily Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       DAILY QUIZ RESULTS PANEL
+       ======================================================= -->
+  <div id="resultsPanel" class="hidden space-y-6 animate-fade-up">
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-6 space-y-5">
+      <div class="text-center space-y-2 pb-4 border-b border-[#E6E5E0]">
+        <div class="font-mono text-4xl sm:text-5xl font-bold text-[#111111] dark:text-[#FFFFFF]" id="resultScore"></div>
+        <div class="text-xs font-semibold text-[#737373]" id="resultSubtitle"></div>
+        <div class="inline-block mt-1 px-3 py-1 rounded-full text-xs font-bold" id="resultBadge"></div>
+      </div>
+
+      <div id="breakdownGrid" class="grid sm:grid-cols-2 gap-4"></div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">Topic-Wise Performance</h3>
+        <div id="topicPerformanceList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div id="revisionSuggestionsBox" class="hidden rounded-xl bg-[#FEFCE8] border border-[#FEF08A] p-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#854D0E] mb-1.5">Revision Suggestions</h3>
+        <ul id="revisionSuggestionsList" class="list-disc pl-5 text-xs text-[#854D0E] space-y-1"></ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">Question Feedback</h3>
+        <div id="feedbackList" class="space-y-3 text-left"></div>
+      </div>
+
+      <div class="pt-2 flex flex-wrap gap-3 justify-center">
+        <button type="button" onclick="backToOverview()" class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold text-xs border border-[#E2D2B0] transition">
+          Back to Overview
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =======================================================
+     SCRIPTS & API BINDINGS
+     ======================================================= -->
+<script>
+  const USERNAME = "{{ session.get('username','') }}";
+  let _dailyStatus = 'not_started';
+  let _quizDate = '';
+  let _questions = [];
+  let _answers = {};
+  let _draftTimer = null;
+
+  function draftStorageKey() {
+    return `daily_quiz_draft_${USERNAME}_${_quizDate || 'today'}`;
+  }
+
+  async function initDailyQuizStatus() {
+    try {
+      const res = await fetch('/api/daily-quiz/status');
+      const data = await res.json();
+      if (!data.success) return;
+      _dailyStatus = data.status || 'not_started';
+      _quizDate = data.quiz_date || '';
+      const btn = document.getElementById('dailyQuizActionBtn');
+      if (!btn) return;
+      if (_dailyStatus === 'completed') {
+        btn.disabled = false;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold border border-[#E2D2B0] shadow-2xs transition cursor-pointer';
+        btn.textContent = "View Today's Results";
+      } else if (_dailyStatus === 'in_progress') {
+        btn.disabled = false;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold border border-[#E2D2B0] shadow-2xs transition cursor-pointer';
+        btn.textContent = 'Resume Daily Quiz';
+      }
+    } catch (e) {
+      console.warn('Could not fetch daily quiz status:', e);
+    }
+  }
+
+  async function handleDailyQuizAction() {
+    const errEl = document.getElementById('dailyQuizErrorMsg');
+    const btn = document.getElementById('dailyQuizActionBtn');
+    errEl.classList.add('hidden');
+
+    if (_dailyStatus === 'completed') {
+      btn.disabled = true;
+      btn.textContent = 'Loading Results…';
+      try {
+        const res = await fetch('/api/daily-quiz/results');
+        const data = await res.json();
+        if (data.success && data.evaluation) {
+          showResults(data.evaluation);
+        } else {
+          errEl.textContent = data.error || 'Could not load results.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        errEl.textContent = 'Network error loading results.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "View Today's Results";
+      }
+      return;
+    }
+
+    btn.disabled = true;
+    const prevLabel = btn.textContent;
+    btn.textContent = _dailyStatus === 'in_progress' ? 'Resuming…' : 'Generating 16 Questions…';
+
+    try {
+      const res = await fetch('/api/daily-quiz/start', { method: 'POST' });
+      const data = await res.json();
+      if (!data.success) {
+        errEl.textContent = data.error || 'Could not start Daily Quiz.';
+        errEl.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+        return;
+      }
+      _quizDate = data.quiz_date || _quizDate;
+      if (data.status === 'completed' && data.evaluation) {
+        _dailyStatus = 'completed';
+        showResults(data.evaluation);
+        return;
+      }
+      _dailyStatus = 'in_progress';
+      _questions = data.questions || [];
+      _answers = Object.assign({}, data.draft_answers || {});
+      try {
+        const localRaw = localStorage.getItem(draftStorageKey());
+        if (localRaw) {
+          _answers = Object.assign({}, _answers, JSON.parse(localRaw));
+        }
+      } catch (_) {}
+      showQuiz();
+    } catch (e) {
+      errEl.textContent = 'Network error: ' + e.message;
+      errEl.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = prevLabel;
+    }
+  }
+
+  function showQuiz() {
+    document.getElementById('setupPanel').classList.add('hidden');
+    document.getElementById('resultsPanel').classList.add('hidden');
+    document.getElementById('quizPanel').classList.remove('hidden');
+
+    const list = document.getElementById('questionsList');
+    list.innerHTML = _questions.map((q, qi) => {
+      const savedVal = _answers[q.id] || '';
+      const badge = q.source === 'ai_tutor' ? 'AI Tutor' : 'AI Mentor';
+      if (q.type === 'coding') {
+        return `
+          <div id="card_${q.id}" class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="h-7 w-7 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] font-mono text-xs font-bold grid place-items-center">${qi + 1}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F5F5F0] text-[#404040] border border-[#E5E5E0]">${escHtml(badge)} · ${escHtml(q.topic)}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F1E2C2] text-[#111111] border border-[#E2D2B0]">Coding · ${escHtml(q.language || 'Python')}</span>
+            </div>
+            <p class="text-sm font-bold text-[#111111] dark:text-[#FFFFFF] leading-relaxed">${escHtml(q.question)}</p>
+            <textarea rows="6" placeholder="Write your ${escHtml(q.language || 'Python')} solution here..."
+              oninput="updateAnswer('${q.id}', this.value)"
+              class="w-full font-mono text-xs bg-[#FAF9F6] border border-[#DCDCD6] rounded-xl p-3 text-[#111111] focus:outline-none focus:border-[#111111]">${escHtml(savedVal)}</textarea>
+          </div>`;
+      }
+      return `
+        <div id="card_${q.id}" class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="h-7 w-7 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] font-mono text-xs font-bold grid place-items-center">${qi + 1}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F5F5F0] text-[#404040] border border-[#E5E5E0]">${escHtml(badge)} · ${escHtml(q.topic)}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF9F6] text-[#525252] border border-[#E5E5E0]">MCQ · ${escHtml(q.difficulty || 'Medium')}</span>
+          </div>
+          <p class="text-sm font-bold text-[#111111] dark:text-[#FFFFFF] leading-relaxed">${escHtml(q.question)}</p>
+          <div class="space-y-2">
+            ${Object.entries(q.options || {}).map(([letter, text]) => `
+              <label class="flex items-center gap-3 rounded-xl border border-[#E6E5E0] hover:border-[#171717] bg-white hover:bg-[#FAF9F6] p-3 cursor-pointer transition">
+                <input type="radio" name="q_${q.id}" value="${letter}" ${savedVal === letter ? 'checked' : ''} onchange="updateAnswer('${q.id}', '${letter}')" class="shrink-0 accent-[#171717]"/>
+                <span class="text-xs font-mono font-bold text-[#171717] shrink-0">${letter}.</span>
+                <span class="text-xs sm:text-sm font-medium text-[#171717]">${escHtml(text)}</span>
+              </label>`).join('')}
+          </div>
+        </div>`;
+    }).join('');
+
+    renderQuestionNav();
+    updateProgressText();
+  }
+
+  function renderQuestionNav() {
+    const nav = document.getElementById('questionNav');
+    nav.innerHTML = _questions.map((q, qi) => {
+      const answered = Boolean((_answers[q.id] || '').trim());
+      const cls = answered
+        ? 'bg-[#111111] text-white border-[#111111]'
+        : 'bg-white text-[#525252] border-[#E5E5E0] hover:bg-[#FAF9F6]';
+      return `<a href="#card_${q.id}" class="h-7 w-7 rounded-lg border text-[11px] font-mono font-bold grid place-items-center transition ${cls}">${qi + 1}</a>`;
+    }).join('');
+  }
+
+  function updateProgressText() {
+    const total = _questions.length || 16;
+    const answered = _questions.filter(q => Boolean((_answers[q.id] || '').trim())).length;
+    document.getElementById('quizProgress').textContent = `${answered} / ${total} answered`;
+    document.getElementById('submitBtn').textContent = answered < total
+      ? `Submit Daily Quiz (${answered}/${total} answered)`
+      : 'Submit Daily Quiz';
+  }
+
+  function updateAnswer(qid, value) {
+    _answers[qid] = value;
+    try { localStorage.setItem(draftStorageKey(), JSON.stringify(_answers)); } catch (_) {}
+    renderQuestionNav();
+    updateProgressText();
+    scheduleDraftSave();
+  }
+
+  function scheduleDraftSave() {
+    const statusEl = document.getElementById('draftSaveStatus');
+    statusEl.textContent = 'Saving draft…';
+    if (_draftTimer) clearTimeout(_draftTimer);
+    _draftTimer = setTimeout(async () => {
+      try {
+        const res = await fetch('/api/daily-quiz/draft', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answers: _answers })
+        });
+        const data = await res.json();
+        statusEl.textContent = data.success ? 'Draft saved' : 'Saved locally (retry pending)';
+      } catch (_) {
+        statusEl.textContent = 'Offline draft saved locally';
+      }
+    }, 500);
+  }
+
+  async function submitDailyQuiz() {
+    if (!confirm('Are you sure you want to submit your Daily Quiz? You cannot change answers after submission.')) {
+      return;
+    }
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Evaluating…';
+
+    try {
+      const res = await fetch('/api/daily-quiz/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answers: _answers })
+      });
+      const data = await res.json();
+      if (data.success && data.evaluation) {
+        _dailyStatus = 'completed';
+        try { localStorage.removeItem(draftStorageKey()); } catch (_) {}
+        showResults(data.evaluation);
+        initDailyQuizStatus();
+      } else {
+        alert(data.error || 'Submission failed.');
+        btn.disabled = false;
+        updateProgressText();
+      }
+    } catch (e) {
+      alert('Network error: ' + e.message);
+      btn.disabled = false;
+      updateProgressText();
+    }
+  }
+
+  function showResults(ev) {
+    document.getElementById('setupPanel').classList.add('hidden');
+    document.getElementById('quizPanel').classList.add('hidden');
+    document.getElementById('resultsPanel').classList.remove('hidden');
+
+    const pct = ev.percentage ?? 0;
+    document.getElementById('resultScore').textContent = `${ev.score} / ${ev.total} (${pct}%)`;
+    document.getElementById('resultSubtitle').textContent = 'Daily AI Quiz Completed';
+    const badge = document.getElementById('resultBadge');
+    badge.textContent = pct >= 80 ? 'Strong Performance' : pct >= 50 ? 'Good Effort' : 'Needs Revision';
+    badge.className = 'inline-block mt-1 px-3 py-1 rounded-full text-xs font-bold border ' + (
+      pct >= 80 ? 'bg-emerald-50 text-emerald-900 border-emerald-200' :
+      pct >= 50 ? 'bg-amber-50 text-amber-900 border-amber-200' :
+                  'bg-red-50 text-red-900 border-red-200'
+    );
+
+    const mcq = ev.mcq_breakdown || { correct: 0, total: 0 };
+    const cod = ev.coding_breakdown || { correct: 0, total: 0, note: '' };
+    document.getElementById('breakdownGrid').innerHTML = `
+      <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#666666]">MCQ Breakdown</div>
+        <div class="text-xl font-extrabold text-[#111111] mt-1">${mcq.correct} / ${mcq.total}</div>
+      </div>
+      <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Coding Breakdown</div>
+        <div class="text-xl font-extrabold text-[#111111] mt-1">${cod.correct} / ${cod.total}</div>
+        <p class="text-[11px] text-[#666666] mt-1">${escHtml(cod.note || 'Evaluated using AI-based rubric assessment, not live compilation or execution.')}</p>
+      </div>`;
+
+    document.getElementById('topicPerformanceList').innerHTML = (ev.topic_performance || []).map(t => `
+      <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+        <div class="text-xs font-bold text-[#111111] truncate">${escHtml(t.topic)}</div>
+        <div class="text-xs font-mono text-[#525252] mt-1">${t.correct} / ${t.total} (${t.percentage}%)</div>
+      </div>`).join('');
+
+    const revBox = document.getElementById('revisionSuggestionsBox');
+    const revList = document.getElementById('revisionSuggestionsList');
+    if (ev.revision_suggestions && ev.revision_suggestions.length) {
+      revBox.classList.remove('hidden');
+      revList.innerHTML = ev.revision_suggestions.map(s => `<li>${escHtml(s)}</li>`).join('');
+    } else {
+      revBox.classList.add('hidden');
+    }
+
+    document.getElementById('feedbackList').innerHTML = (ev.question_results || []).map((r, i) => `
+      <div class="rounded-xl border p-3.5 ${r.is_correct ? 'bg-emerald-50/50 border-emerald-200' : 'bg-red-50/50 border-red-200'}">
+        <div class="flex items-center justify-between gap-2 text-xs font-bold">
+          <span>Q${i + 1} · ${escHtml(r.topic)} (${escHtml(r.type.toUpperCase())})</span>
+          <span>${r.is_correct ? 'Correct' : 'Incorrect'}</span>
+        </div>
+        ${r.type === 'mcq'
+          ? `<p class="text-xs text-[#525252] mt-1">Your answer: <b>${escHtml(r.chosen || '—')}</b> | Correct: <b>${escHtml(r.correct_answer)}</b></p>
+             <p class="text-xs text-[#525252] mt-1">${escHtml(r.explanation || '')}</p>`
+          : `<p class="text-xs text-[#525252] mt-1">AI Rubric Feedback: ${escHtml(r.feedback || '')}</p>`}
+      </div>`).join('');
+  }
+
+  function backToOverview() {
+    document.getElementById('quizPanel').classList.add('hidden');
+    document.getElementById('resultsPanel').classList.add('hidden');
+    document.getElementById('setupPanel').classList.remove('hidden');
+  }
+
+  window.addEventListener('DOMContentLoaded', initDailyQuizStatus);
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+</script>
+{% endblock %}

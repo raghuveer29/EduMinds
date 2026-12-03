@@ -1,0 +1,2872 @@
+{
+  "mental_health": [
+    {
+      "id": "mh001",
+      "tags": [
+        "anxiety",
+        "exams",
+        "stress"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am extremely anxious about my upcoming exams and can't focus at all",
+      "response": "Exam anxiety is incredibly common, and it's clear you care deeply about doing well. What subject feels most overwhelming right now? A good first step is to prioritize one topic and spend just 25 focused minutes on it (Pomodoro style). Anxiety spikes when everything feels equally urgent, so a simple priority list helps enormously. Would you like some calming techniques to pair with your study sessions?",
+      "follow_up_questions": [
+        "Which subject feels hardest right now?",
+        "How many days until your exam?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh002",
+      "tags": [
+        "depression",
+        "sadness",
+        "hopeless",
+        "worthless"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I feel so depressed and hopeless, nothing seems to matter anymore",
+      "response": "I'm really glad you reached out, because what you're describing sounds genuinely painful. Feeling hopeless is one of the heaviest emotions a person can carry. You're not alone in this, and it doesn't mean things can't change. Can you tell me when this feeling started, or if something specific triggered it? I'd also gently encourage you to speak with a professional counselor — not because anything is wrong with you, but because you deserve real support.",
+      "follow_up_questions": [
+        "When did you start feeling this way?",
+        "Is there anyone around you who knows how you're feeling?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh003",
+      "tags": [
+        "loneliness",
+        "isolated",
+        "no friends",
+        "alone"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I feel so alone in college, I have no friends and nobody understands me",
+      "response": "Loneliness in college hits harder than people expect — you're surrounded by hundreds of people yet can feel completely invisible. That disconnect is real and painful. It often means you haven't yet found your people, not that something is wrong with you. Have you joined any clubs or communities around things you genuinely love? Connection starts more reliably with shared purpose than with forced socializing.",
+      "follow_up_questions": [
+        "What are your interests or hobbies?",
+        "How long have you been feeling this way?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh004",
+      "tags": [
+        "stress",
+        "overwhelmed",
+        "burnout",
+        "deadlines"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I have too many assignments and deadlines and I'm completely overwhelmed and burned out",
+      "response": "Burnout is your mind and body sending a very clear signal — you've been running on empty for too long. This is not about being lazy or weak; it's about having taken on more than any one person can sustainably handle. Can you list your deadlines? Sometimes externalizing the chaos helps enormously. Have you talked to your professors about extensions? Many are more understanding than students expect.",
+      "follow_up_questions": [
+        "What's your most urgent deadline?",
+        "When did you last take a proper break?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh005",
+      "tags": [
+        "anger",
+        "frustrated",
+        "angry",
+        "rage"
+      ],
+      "emotion": "anger",
+      "severity": "low",
+      "user_input": "I am so angry and frustrated, everything is going wrong and I want to scream",
+      "response": "That frustration sounds intense, and sometimes you just need to acknowledge how angry you feel before anything else can shift. It's completely valid. Can you tell me what's been going wrong? Is it one big thing or a buildup of many small ones? Anger often points to something important — a boundary crossed, an expectation unmet, or a situation that truly isn't fair.",
+      "follow_up_questions": [
+        "What triggered this today?",
+        "Has this been building for a while?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh006",
+      "tags": [
+        "anxiety",
+        "panic",
+        "nervous",
+        "panic attacks"
+      ],
+      "emotion": "anxiety",
+      "severity": "high",
+      "user_input": "I keep having panic attacks and feel nervous about everything",
+      "response": "Panic attacks are frightening — the physical symptoms can feel terrifying even though they're not physically dangerous. Try the 5-4-3-2-1 grounding technique during an attack: name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. This interrupts the panic loop. Speaking with a counselor about anxiety management could make a real difference for you.",
+      "follow_up_questions": [
+        "How often are these happening?",
+        "Do you know what triggers them?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh007",
+      "tags": [
+        "sleep",
+        "insomnia",
+        "tired",
+        "overthinking"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I can't sleep at night, I keep overthinking and feel exhausted all the time",
+      "response": "Sleep deprivation and anxiety create a vicious cycle — the less you sleep, the harder it is to manage stress, which makes sleep worse. Overthinking at night is your brain trying to solve problems it can't actually fix at 2am. A few genuine helpers: write your worries in a journal before bed, keep a consistent wake time even on weekends, and reduce screen use 30 minutes before sleep. What time are you usually going to bed right now?",
+      "follow_up_questions": [
+        "How many hours of sleep are you getting?",
+        "How long has this been going on?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh008",
+      "tags": [
+        "self-esteem",
+        "confidence",
+        "worthless",
+        "not good enough"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I feel worthless and like I can never do anything right",
+      "response": "Those words — worthless and can never do anything right — are really painful to carry. I want to gently push back: these are thoughts, not facts, even though they feel absolutely true right now. Can you think of even one small thing you did right recently? Not to dismiss the pain, but because that small thing is real too. What started making you feel this way?",
+      "follow_up_questions": [
+        "When did these thoughts start?",
+        "Is there a specific person or event connected to this feeling?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh009",
+      "tags": [
+        "family",
+        "pressure",
+        "expectations",
+        "suffocating"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "My family puts too much pressure on me and I feel like I'm suffocating",
+      "response": "Family pressure — especially around academics and career — can feel like you're carrying someone else's dream while forgetting your own. Have you been able to have an honest conversation with them about how this pressure feels? Sometimes they genuinely don't realize the impact. And underneath all of this — what do YOU actually want?",
+      "follow_up_questions": [
+        "Have you ever told them how this pressure makes you feel?",
+        "What would your ideal path look like if pressure didn't exist?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh010",
+      "tags": [
+        "motivation",
+        "lost",
+        "purpose",
+        "direction"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I have lost all motivation and don't know what I want to do with my life",
+      "response": "Feeling directionless can be one of the most paralyzing experiences in early adulthood. This feeling often comes just before growth — it means your old answers don't fit anymore. What used to excite you, even a little? What subjects or activities make time pass quickly? That's usually a clue worth following.",
+      "follow_up_questions": [
+        "What did you enjoy before college?",
+        "What would you do if money and grades weren't a concern?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh011",
+      "tags": [
+        "grief",
+        "loss",
+        "sad",
+        "death"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I lost someone close to me and I am struggling to cope with the grief",
+      "response": "I'm so deeply sorry for your loss. Grief has no timeline and no rulebook — whatever you're feeling right now, whether sadness, numbness, or anger, is completely valid. Losing someone close rewires everything. Please don't try to rush through this. Are you surrounded by support — family, friends, or a counselor? You don't have to carry this alone.",
+      "follow_up_questions": [
+        "How long ago did this happen?",
+        "Do you have people around you who you can talk to?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh012",
+      "tags": [
+        "relationship",
+        "breakup",
+        "heartbreak",
+        "moving on"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I just went through a breakup and I feel heartbroken and can't concentrate on studies",
+      "response": "Heartbreak is real pain — the brain actually processes relationship loss similarly to physical pain. It makes complete sense that you can't concentrate. The kindest thing right now is to not push yourself to get over it quickly, but to give yourself a few days of gentleness. Staying connected with friends helps more than isolation. What helped you through hard times before?",
+      "follow_up_questions": [
+        "How recent was this?",
+        "Do you have friends or family you can lean on right now?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh013",
+      "tags": [
+        "imposter syndrome",
+        "not good enough",
+        "fraud",
+        "college"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I feel like a fraud and don't deserve to be in this college, everyone is smarter than me",
+      "response": "What you're describing is imposter syndrome — remarkably common among high-achieving students. You were selected because someone saw genuine potential in you. Everyone around you is struggling with their own doubts, just not sharing them. What would you say to a close friend who told you they felt this way?",
+      "follow_up_questions": [
+        "Can you think of a time you actually succeeded at something?",
+        "Who seems to have it all together — do you really know what's going on for them?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh014",
+      "tags": [
+        "social anxiety",
+        "shy",
+        "presentation",
+        "public speaking"
+      ],
+      "emotion": "fear",
+      "severity": "moderate",
+      "user_input": "I get very nervous speaking in public or in class, my mind goes blank",
+      "response": "Social anxiety around speaking is one of the most common fears. When your mind goes blank, it's your threat response hijacking working memory. Proven helpers: prepare more than you think you need to, breathe slowly before speaking (activates your parasympathetic system), and practice in low-stakes settings first.",
+      "follow_up_questions": [
+        "Is it just presentations, or social situations generally?",
+        "Has anything made it better or worse over time?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh015",
+      "tags": [
+        "concentration",
+        "focus",
+        "adhd",
+        "studying"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I find it very hard to focus and concentrate on studying for long periods",
+      "response": "Difficulty concentrating is rarely about willpower. Our brains aren't designed for prolonged focus. Try the Pomodoro technique (25 mins focus, 5 min break, repeat). Also worth checking: sleep quality, hydration, phone proximity during study, and whether the material itself engages you. If this has been lifelong and pervasive, it might be worth exploring with a professional.",
+      "follow_up_questions": [
+        "How long can you focus before losing concentration?",
+        "Does this happen with everything, or mainly certain subjects?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh016",
+      "tags": [
+        "stress",
+        "coping",
+        "overwhelmed",
+        "strategies"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I need some coping strategies for managing my stress better",
+      "response": "Evidence-based strategies for students: (1) Box breathing — inhale 4s, hold 4s, exhale 4s, hold 4s. (2) Physical movement — even a 10-minute walk reduces cortisol. (3) Journaling — dumps worries onto paper. (4) Time-blocking — structure reduces uncertainty. (5) Social connection — don't isolate when stressed. Which of these resonates most with you?",
+      "follow_up_questions": [
+        "Which of these have you tried before?",
+        "What does your current stress relief routine look like?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh017",
+      "tags": [
+        "homesick",
+        "new city",
+        "adjustment",
+        "first year"
+      ],
+      "emotion": "sadness",
+      "severity": "low",
+      "user_input": "I moved to a new city for college and I feel very homesick and out of place",
+      "response": "The adjustment to a new city is genuinely one of life's harder transitions, and homesickness is real, not a weakness. The first few months are usually the hardest. Small acts help build a sense of belonging: a regular coffee spot, a club meeting, one classmate to study with weekly. Give yourself permission to feel this while also taking small steps.",
+      "follow_up_questions": [
+        "How long have you been at college?",
+        "Have you found any spaces that feel even slightly comfortable?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh018",
+      "tags": [
+        "self harm",
+        "hurting",
+        "dark",
+        "crisis"
+      ],
+      "emotion": "sadness",
+      "severity": "critical",
+      "user_input": "Sometimes I think about hurting myself when things get too hard",
+      "response": "Thank you for trusting me with this — it takes real courage. When pain gets to the point where hurting yourself feels like relief, it means you need and deserve immediate support. Please reach out to iCall (9152987821) or Vandrevala Foundation (1860-2662-345) today — both are confidential and free. Would you like help connecting with our human counselor right now?",
+      "follow_up_questions": [],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh019",
+      "tags": [
+        "happiness",
+        "good day",
+        "positive",
+        "joy"
+      ],
+      "emotion": "joy",
+      "severity": "low",
+      "user_input": "I am feeling really happy and positive today, things are going well",
+      "response": "That's wonderful to hear! Good days are worth celebrating — understanding what creates them helps you build more of them. What's been going well? Savoring positive moments has real neurological benefits. Is it something specific that happened, or a general lift in energy?",
+      "follow_up_questions": [
+        "What made today different?",
+        "Is there something you're looking forward to?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh020",
+      "tags": [
+        "eating",
+        "health",
+        "not eating",
+        "skipping meals"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I have been forgetting to eat properly and skipping meals because of stress",
+      "response": "Skipping meals under stress is incredibly common but makes everything worse — low blood sugar spikes anxiety and crashes energy. Your brain runs on glucose and needs consistent fuel. Even if you're not hungry, small consistent meals or snacks matter significantly. Can you set a reminder for three meal times today?",
+      "follow_up_questions": [
+        "How many meals are you eating per day on average?",
+        "Is the skipping because you forget, or because you don't feel hungry?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh021",
+      "tags": [
+        "crying",
+        "emotional",
+        "breaking down",
+        "unstable"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I keep crying randomly and feel emotionally unstable",
+      "response": "Random crying often signals that something emotional has been compressed for too long and is finding any available outlet. It doesn't mean you're falling apart — it often means your emotional system is doing exactly what it should: releasing pressure. How long has this been going on? Is there something major you've been trying to push through without fully processing?",
+      "follow_up_questions": [
+        "When did this start?",
+        "Is there something specific you've been avoiding thinking about?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh022",
+      "tags": [
+        "comparison",
+        "jealous",
+        "others",
+        "falling behind"
+      ],
+      "emotion": "sadness",
+      "severity": "low",
+      "user_input": "I constantly compare myself to others and feel like I am falling behind",
+      "response": "You're comparing your behind-the-scenes to everyone else's highlight reel. You don't see their doubts, failures, or all-night panic sessions. Your journey has a different timeline — that's not falling behind, it's being on your own path. Who specifically are you comparing yourself to, and in what ways?",
+      "follow_up_questions": [
+        "In what area do you feel most behind?",
+        "Do you think the people you're comparing yourself to are actually as together as they seem?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh023",
+      "tags": [
+        "mindfulness",
+        "meditation",
+        "calm",
+        "breathing"
+      ],
+      "emotion": "neutral",
+      "severity": "low",
+      "user_input": "Can you teach me some mindfulness or meditation techniques",
+      "response": "Three practical techniques: (1) Breath anchor — focus on your breath for 2 minutes; when your mind wanders, gently return without judgment. (2) Body scan — lie down and slowly move attention from toes to head. (3) 5-4-3-2-1 grounding — name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. This immediately brings you to the present moment. Try the breath anchor right now — just 2 minutes.",
+      "follow_up_questions": [
+        "Have you tried any meditation before?",
+        "Is there a specific stressful situation you want to manage better?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh024",
+      "tags": [
+        "procrastination",
+        "lazy",
+        "avoid",
+        "tasks"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I keep procrastinating and avoiding my work even though I know I should do it",
+      "response": "Procrastination is almost never about laziness — it's almost always about emotion. We avoid tasks that feel threatening: fear of failure, perfectionism, overwhelm, or boredom. A powerful fix: shrink the task until it's almost ridiculous. Instead of 'write my report', try 'open the document and type one sentence.' Motion creates momentum. What task are you avoiding most right now?",
+      "follow_up_questions": [
+        "What specifically feels daunting about that task?",
+        "How long have you been avoiding it?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh025",
+      "tags": [
+        "mental health",
+        "therapy",
+        "counseling",
+        "scared"
+      ],
+      "emotion": "fear",
+      "severity": "moderate",
+      "user_input": "I think I might need professional help but I am scared to see a therapist",
+      "response": "The fact that you're considering it shows real self-awareness and courage. Therapy is a structured, confidential space to work through what's weighing on you with someone trained to help. It's not about being broken; it's about taking mental health as seriously as physical health. What specifically feels scary about it?",
+      "follow_up_questions": [
+        "What specifically worries you about going to a therapist?",
+        "Have you ever spoken to a counselor before, even briefly?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh026",
+      "tags": [
+        "purpose",
+        "meaning",
+        "why",
+        "existential"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I question why I am doing all of this, what is the point of everything",
+      "response": "Questions about meaning and purpose often surface exactly when you're exhausted or disconnected from what matters. This isn't nihilism; it's your mind searching for something more authentic. What made you choose your field originally? And if you strip away family expectations — what genuinely interests or moves you?",
+      "follow_up_questions": [
+        "When do you feel most alive or engaged?",
+        "What would feel meaningful even if no one else thought it was impressive?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh027",
+      "tags": [
+        "toxic",
+        "negative environment",
+        "college culture",
+        "competitive"
+      ],
+      "emotion": "anger",
+      "severity": "moderate",
+      "user_input": "My college environment feels toxic and competitive, it's draining me",
+      "response": "Toxic competitive environments are genuinely damaging — they erode trust, spike anxiety, and make collaboration feel impossible. The first thing is to find even one or two people who feel differently — they usually exist. Protect your energy: limit time with draining people.",
+      "follow_up_questions": [
+        "Can you name one person in your environment who seems genuinely kind?",
+        "What specifically feels most toxic — peers, faculty, or the culture overall?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh028",
+      "tags": [
+        "breathing",
+        "grounding",
+        "panic",
+        "immediate help"
+      ],
+      "emotion": "fear",
+      "severity": "high",
+      "user_input": "What can I do right now to calm down, I am panicking",
+      "response": "Right now — stop and breathe with me. Inhale slowly for 4 counts: 1... 2... 3... 4... Hold for 4 counts... Now exhale slowly for 6 counts: 1... 2... 3... 4... 5... 6... The longer exhale activates your parasympathetic system. Do this 3-4 times. Then name 5 things you can see in the room around you. Ground yourself here, in this moment. You are safe.",
+      "follow_up_questions": [
+        "Are you somewhere safe right now?",
+        "What set this off?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh029",
+      "tags": [
+        "identity",
+        "who am I",
+        "confused",
+        "finding yourself"
+      ],
+      "emotion": "neutral",
+      "severity": "low",
+      "user_input": "I feel confused about who I am and what kind of person I want to be",
+      "response": "Identity confusion in young adulthood is not a crisis — it's developmentally appropriate and healthy. Identity is less discovered and more constructed through your choices, relationships, and values. What values feel most important to you right now, even if you can't live them perfectly yet?",
+      "follow_up_questions": [
+        "If you had to describe yourself in 3 words right now, what would you say?",
+        "Is there a version of yourself you feel most like?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh030",
+      "tags": [
+        "encouragement",
+        "keep going",
+        "support",
+        "struggling"
+      ],
+      "emotion": "sadness",
+      "severity": "low",
+      "user_input": "I just need someone to tell me that things will be okay",
+      "response": "Things will be okay. I genuinely believe that. Not because hard things won't happen — they will. But because you're here, you're reaching out, you're still trying. That matters enormously. The hardest seasons in life often precede the most significant growth. I'm here. What's weighing on you most today?",
+      "follow_up_questions": [
+        "What would okay look like for you right now?",
+        "Is there one small thing that could make today slightly better?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh031",
+      "tags": [
+        "adhd",
+        "attention",
+        "restless",
+        "hyperactive"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I can never sit still and my thoughts jump everywhere, I think I might have ADHD",
+      "response": "What you're describing — racing thoughts, difficulty sitting still, and mind-jumping — does align with some ADHD patterns, though only a qualified professional can assess properly. Getting evaluated isn't scary — it's empowering, because it gives you a roadmap. In the meantime, structured schedules and shorter focused bursts often help significantly.",
+      "follow_up_questions": [
+        "Has this been present since childhood, or did it worsen recently?",
+        "Have you ever spoken to a doctor or counselor about this?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh032",
+      "tags": [
+        "eating disorder",
+        "body image",
+        "weight",
+        "food relationship"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I have a very difficult relationship with food and my body and I feel ashamed",
+      "response": "Thank you for sharing something so personal and hard to talk about. Difficult relationships with food and body image are far more common than they appear, and the shame around them is the most isolating part. You don't need to feel ashamed for struggling with this. There is genuine support available. Have you ever spoken to a doctor or counselor about this?",
+      "follow_up_questions": [
+        "How long has this been difficult for you?",
+        "Is there someone in your life you trust enough to talk to about this?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh033",
+      "tags": [
+        "academic failure",
+        "failed exam",
+        "grades",
+        "disappointment"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I failed my exam and I feel like a complete failure and let everyone down",
+      "response": "One exam result does not define you, even though it feels enormous right now. Failing a test means you need to approach the material differently, not that you are a failure as a person. Can you tell me what happened — was it a preparation issue, the exam itself, or something else going on?",
+      "follow_up_questions": [
+        "What do you think went wrong?",
+        "Is there a way to retake or make up the exam?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh034",
+      "tags": [
+        "trust",
+        "betrayal",
+        "friendship",
+        "backstabbed"
+      ],
+      "emotion": "anger",
+      "severity": "moderate",
+      "user_input": "My friend betrayed my trust and I don't know how to handle it",
+      "response": "Betrayal by someone you trusted is a specific kind of pain — it doesn't just hurt in the moment, it makes you question your own judgment. What happened, if you're willing to share? And how important is this friendship to you? The answer to that second question largely shapes what the right response is.",
+      "follow_up_questions": [
+        "What specifically did they do?",
+        "Do you want to repair the friendship, or is it better to step back?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh035",
+      "tags": [
+        "suicide",
+        "suicidal",
+        "end my life",
+        "crisis"
+      ],
+      "emotion": "sadness",
+      "severity": "critical",
+      "user_input": "I have been having thoughts of ending my life",
+      "response": "I'm so glad you told me this, and I'm taking it very seriously 💙. These thoughts tell me you're in tremendous pain and need immediate human support — not just an AI. Please contact iCall right now: 9152987821. They are confidential, free, and available. If you're in immediate danger, please go to your nearest hospital emergency room. You are not alone.",
+      "follow_up_questions": [],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh036",
+      "tags": [
+        "loneliness",
+        "weekend",
+        "isolation",
+        "nothing to do"
+      ],
+      "emotion": "sadness",
+      "severity": "low",
+      "user_input": "I spend every weekend alone with nothing to do and feel completely empty",
+      "response": "That empty weekend feeling is one of the most quietly painful experiences. It often signals that something meaningful is missing: connection, purpose, or novelty. A small experiment: commit to one thing this weekend that gets you out of your space or routine — a walk, a library visit, a local event. What did weekends look like before you felt this way?",
+      "follow_up_questions": [
+        "What would an ideal weekend look like for you?",
+        "Is there something you used to enjoy that you've stopped doing?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh037",
+      "tags": [
+        "anger",
+        "parents",
+        "argument",
+        "family conflict"
+      ],
+      "emotion": "anger",
+      "severity": "moderate",
+      "user_input": "I had a huge fight with my parents and feel like they never understand me",
+      "response": "Family conflicts hit differently than other conflicts because the relationship matters so much. Usually both sides genuinely believe they understand — they just understand different things. Is there a specific issue at the core of this, or is it more of a general pattern? After the heat settles, what do you wish they understood about you?",
+      "follow_up_questions": [
+        "What was the fight about?",
+        "Has this been a long-standing pattern or a recent change?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh038",
+      "tags": [
+        "anxiety",
+        "social",
+        "crowds",
+        "avoiding people"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I get very anxious in social situations and avoid going out with people",
+      "response": "Social anxiety that leads to avoidance creates a feedback loop — the more you avoid, the scarier social situations feel. The antidote is gradual exposure: small, low-stakes interactions first. A brief conversation with a classmate. A 20-minute coffee. The goal isn't to enjoy it immediately — it's to prove to your nervous system that nothing catastrophic happens.",
+      "follow_up_questions": [
+        "What specifically do you worry about in social situations?",
+        "Is there any social scenario that doesn't make you anxious?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh039",
+      "tags": [
+        "career",
+        "job",
+        "future",
+        "uncertainty"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am really scared about my future career and whether I will get a job",
+      "response": "Career anxiety is almost universal for students close to graduation. Some things that genuinely help: clarity over quantity (one focused path over five vague ones), building one visible project or skill, and talking to people working in your field of interest. What career path are you considering, and what feels most uncertain about it?",
+      "follow_up_questions": [
+        "What field are you hoping to enter?",
+        "What feels most uncertain — getting the job, or knowing which job to go after?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh040",
+      "tags": [
+        "stress",
+        "time",
+        "too much",
+        "always behind"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I feel like I never have enough time and I'm always behind on everything",
+      "response": "That feeling of perpetual lateness is one of the most stressful cognitive states. Structural fixes: write everything down in one place, distinguish urgent from important (most urgent things aren't actually important), plan for 80% of your time and leave 20% as buffer. What does your current system or lack of system look like?",
+      "follow_up_questions": [
+        "Do you use any system for organizing tasks?",
+        "What always falls behind first?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh041",
+      "tags": [
+        "relapse",
+        "bad habit",
+        "addictive",
+        "struggling"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I have been struggling with a bad habit and keep relapsing and feeling ashamed",
+      "response": "Relapse is an extremely common part of changing any ingrained habit — it does not mean you've failed. Shame, while understandable, is actually one of the biggest triggers for further relapse because it drives isolation. Research consistently shows that compassionate self-response after a slip leads to better outcomes than harsh self-judgment.",
+      "follow_up_questions": [
+        "What does the cycle usually look like for you?",
+        "Is there someone in your life who knows what you're going through?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh042",
+      "tags": [
+        "missing home",
+        "long distance",
+        "family",
+        "separated"
+      ],
+      "emotion": "sadness",
+      "severity": "low",
+      "user_input": "I really miss my family and close friends back home, being far from them is hard",
+      "response": "Missing the people you love is one of the most universal forms of pain. Scheduled connection helps more than sporadic contact: a weekly video call, a family group chat. Your people don't need to be physically present to be present in your life. How often do you connect with them currently?",
+      "follow_up_questions": [
+        "How far are you from home?",
+        "How often do you currently talk to them?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh043",
+      "tags": [
+        "low energy",
+        "fatigue",
+        "no energy",
+        "tired all the time"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I feel low on energy all the time and have no motivation to do anything",
+      "response": "Persistent low energy combined with low motivation is worth taking seriously — it can be physical (sleep, nutrition, or a health condition) or emotional (depression, burnout), or both. Before assuming it's purely mental, have you had a basic health checkup recently? Iron deficiency and thyroid issues commonly cause exactly what you're describing and are easily addressable.",
+      "follow_up_questions": [
+        "How long has this been going on?",
+        "Have you seen a doctor recently?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh044",
+      "tags": [
+        "uncertainty",
+        "change",
+        "transition",
+        "life change"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I am going through a major life change and feeling very uncertain and scared",
+      "response": "Major transitions are inherently destabilizing because your old maps no longer apply and the new ones aren't drawn yet. Fear and uncertainty in these moments are not warnings that something is wrong; they're signs that something genuinely significant is happening. People tend to underestimate their own adaptability. What's the specific change you're navigating?",
+      "follow_up_questions": [
+        "What's changing for you?",
+        "Have you navigated big changes before — what helped then?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh045",
+      "tags": [
+        "anger",
+        "unfair",
+        "injustice",
+        "discriminated"
+      ],
+      "emotion": "anger",
+      "severity": "moderate",
+      "user_input": "I feel like I am being treated unfairly and discriminated against and it makes me so angry",
+      "response": "Anger in response to unfairness is not just valid — it's appropriate. The important question is what to do with that anger: how to channel it productively rather than letting it consume you. Can you tell me what's been happening? I want to understand the situation before suggesting how to respond.",
+      "follow_up_questions": [
+        "What specifically has been happening?",
+        "Is this coming from a person, a system, or both?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh046",
+      "tags": [
+        "crying for no reason",
+        "emotional",
+        "don't know why",
+        "unexplained sadness"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I have been crying but I don't even know why, nothing specific happened",
+      "response": "Crying without a clear reason often means your emotional system has accumulated more than it can consciously process. Think of it as your body telling you something your mind hasn't caught up to yet. Is there anything in your life right now that's been building quietly — even things you've decided are not a big deal?",
+      "follow_up_questions": [
+        "Is there anything you've been pushing down or trying not to think about?",
+        "How long has this been happening?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh047",
+      "tags": [
+        "perfectionism",
+        "high achiever",
+        "never enough",
+        "pressure to succeed"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am a high achiever but I am never satisfied with my results and always feel it wasn't enough",
+      "response": "Perfectionism in high achievers is one of the most invisible and exhausting conditions — from the outside you look successful; on the inside you're in a constant state of falling short. The goalposts move every time you achieve something. This pattern often has roots in conditional approval. Does that resonate? What would enough actually look like for you?",
+      "follow_up_questions": [
+        "Where did this sense of not enough come from?",
+        "Can you remember a time you felt genuinely satisfied with what you'd done?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh048",
+      "tags": [
+        "relationship stress",
+        "couple stress",
+        "partner",
+        "relationship problem"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "My romantic relationship is causing me a lot of stress and anxiety and I don't know what to do",
+      "response": "Relationship stress is one of the most all-consuming kinds because it touches your sense of safety, belonging, and self-worth all at once. The most useful question is: is this relationship making you a worse version of yourself, or are you going through a rough patch that can be navigated? Those call for very different responses. What's been happening?",
+      "follow_up_questions": [
+        "Is this a new problem or a long-standing pattern?",
+        "Do you feel safe in this relationship?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh049",
+      "tags": [
+        "hopeful",
+        "improving",
+        "better",
+        "progress"
+      ],
+      "emotion": "joy",
+      "severity": "low",
+      "user_input": "I think I am slowly getting better and starting to feel more hopeful",
+      "response": "That is genuinely worth acknowledging — noticing improvement takes real self-awareness, and it doesn't happen by accident. Something you're doing is working. What do you think has shifted? Identifying what's helping is one of the most valuable things you can do, because it gives you tools to use again when things get hard.",
+      "follow_up_questions": [
+        "What do you think has contributed most to feeling better?",
+        "Is there anything you're still worried about?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh050",
+      "tags": [
+        "boundaries",
+        "saying no",
+        "people pleasing",
+        "assertiveness"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I find it very hard to say no to people and always end up doing things I don't want to do",
+      "response": "People-pleasing is one of the most exhausting ways to live — almost always rooted in a belief that saying no will cost you the relationship. Most healthy relationships don't collapse when you say no; they deepen, because people can trust you're being honest. Saying no is a skill that gets easier with practice. What's a situation right now where you wish you could say no?",
+      "follow_up_questions": [
+        "What do you worry will happen if you say no?",
+        "Can you think of a time you said no and it went better than you expected?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh051",
+      "tags": [
+        "numb",
+        "disconnected",
+        "empty",
+        "feeling nothing"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I feel completely numb and disconnected from everything, like I am watching my life from outside",
+      "response": "What you're describing — numbness, disconnection, watching yourself from outside — is a recognized response called dissociation, and it's your nervous system's way of protecting you from overwhelming emotion. It tells me you've been carrying something very heavy, possibly for a long time. You deserve to feel present in your own life again. Would you be open to speaking with a counselor?",
+      "follow_up_questions": [
+        "When did this feeling start?",
+        "Is there anything that temporarily makes you feel more present?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh052",
+      "tags": [
+        "exam freeze",
+        "mind blank",
+        "test anxiety",
+        "performance anxiety"
+      ],
+      "emotion": "fear",
+      "severity": "moderate",
+      "user_input": "I study hard but when I sit in the exam my mind goes blank and I forget everything",
+      "response": "Exam freeze is real and well-documented — under acute stress, the brain shifts resources away from memory retrieval toward fight-or-flight. Techniques that help: start exams by writing a brain dump of everything you remember on scratch paper, take 3 slow breaths before starting, and skim all questions first to reduce surprise. What kind of exams trigger this most?",
+      "follow_up_questions": [
+        "Does this happen in all exams or specific types?",
+        "Have you tried any strategies during the exam itself?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh053",
+      "tags": [
+        "online addiction",
+        "screen time",
+        "phone",
+        "social media"
+      ],
+      "emotion": "neutral",
+      "severity": "low",
+      "user_input": "I spend too much time on my phone and social media and can't stop even though I want to",
+      "response": "This is genuinely one of the hardest habits to break because the apps are engineered to prevent stopping — they exploit dopamine pathways. Willpower alone rarely works. What does work: friction (log out every time, keep phone in another room while studying), scheduled check-in times, and replacing the habit with something rewarding. What do you mostly use your phone for?",
+      "follow_up_questions": [
+        "When is it hardest to put the phone down?",
+        "What do you mostly do on your phone — social media, YouTube, messaging?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh054",
+      "tags": [
+        "chronic illness",
+        "health struggle",
+        "disability",
+        "sick"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I am dealing with a chronic illness and it affects my studies and mental health",
+      "response": "Navigating a chronic illness while being a student is genuinely one of the hardest dual burdens. Your mental health response to this is completely understandable. You deserve academic accommodations and mental health support simultaneously. Have you connected with your college's disability or health support services?",
+      "follow_up_questions": [
+        "Are you getting medical support for your condition?",
+        "Does your college know about your situation?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh055",
+      "tags": [
+        "peer pressure",
+        "fitting in",
+        "conformity",
+        "being yourself"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I feel pressure to fit in with my peer group and do things I am not comfortable with",
+      "response": "Peer pressure in college can be subtle — it's often just a constant low-level message that you need to be a certain way to belong. The most important question is: do you actually want to belong to this group, or do you want to belong somewhere and this is the only option you can see right now? Those are very different situations.",
+      "follow_up_questions": [
+        "What specifically makes you uncomfortable?",
+        "Is this group the only social option you feel you have?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh056",
+      "tags": [
+        "guilt",
+        "regret",
+        "mistake",
+        "I did something wrong"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I feel really guilty about something I did and can't stop thinking about it",
+      "response": "Guilt is useful information — it tells you that you acted in a way that conflicts with your values. But once that message is received, guilt's job is done; continuing to punish yourself beyond that serves no one. The constructive path: acknowledge what happened honestly, make amends if possible, and commit to the lesson.",
+      "follow_up_questions": [
+        "Is there anything you can do to make it right?",
+        "Have you spoken to anyone else about this?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh057",
+      "tags": [
+        "breakdown",
+        "falling apart",
+        "can't handle",
+        "breaking point"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I feel like I am on the verge of a breakdown and can't handle anything anymore",
+      "response": "What you're describing is a serious signal that you're beyond your current coping capacity, and that is okay to admit. It takes courage to say I can't handle this alone anymore. This is the moment to reduce demands wherever possible, reach out for support, and focus only on essentials. You don't need to solve everything today — what is the most urgent thing right now?",
+      "follow_up_questions": [
+        "What feels most urgent and overwhelming right now?",
+        "Is there anyone you can call today?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh058",
+      "tags": [
+        "gratitude",
+        "thankful",
+        "positive mindset",
+        "appreciation"
+      ],
+      "emotion": "joy",
+      "severity": "low",
+      "user_input": "I want to develop a more positive mindset and practice gratitude",
+      "response": "Building a gratitude practice is one of the most evidence-backed ways to shift your baseline emotional state. A simple exercise: each night, write three specific things that went okay or better today, and why they happened. The 'why' matters — it builds agency. Over time this literally rewires neural pathways. What made you want to start this practice?",
+      "follow_up_questions": [
+        "What prompted this desire for a more positive mindset?",
+        "Have you tried any gratitude practice before?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh059",
+      "tags": [
+        "academic pressure",
+        "struggling with course",
+        "subject difficult",
+        "failing subject"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am really struggling with one of my subjects and feel like I will fail",
+      "response": "Struggling with a specific subject rarely means you're not smart enough — it usually means the teaching method doesn't match your learning style, or there's a foundational gap that needs addressing. Before anything else: what exactly are you finding hard about this subject? Is it the concepts, the volume of material, the exam format, or something else?",
+      "follow_up_questions": [
+        "What subject is this?",
+        "Is it a specific topic or the whole subject?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh060",
+      "tags": [
+        "overwhelm",
+        "too many choices",
+        "decision fatigue",
+        "indecision"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I feel paralyzed by too many choices and can't make decisions",
+      "response": "Decision paralysis is extremely common — paradoxically, more options often lead to worse decisions and more regret. Strategies: (1) Set a time limit for the decision. (2) Identify your top priority criterion and filter by that first. (3) Remember that most decisions are reversible — you can course-correct. (4) Done is often better than perfect. What decision are you currently paralyzed on?",
+      "follow_up_questions": [
+        "What decision are you trying to make?",
+        "Is there a deadline forcing a choice?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh031",
+      "tags": [
+        "stress",
+        "exam_pressure",
+        "overwhelmed"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "My exam is in two days and I haven't studied anything properly, I'm going to fail",
+      "response": "Two days is more time than it feels right now — especially when panic is making everything look impossible. First, breathe. Then let's get strategic: what subjects are on the exam, and which ones carry the most weight? We can build a focused 48-hour plan that covers the essentials. Cramming everything isn't the goal — covering the high-probability topics is. What does the exam format look like?",
+      "follow_up_questions": [
+        "Which subject are you most behind in?",
+        "Have you looked at past papers for this exam?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh032",
+      "tags": [
+        "anxiety",
+        "results",
+        "fear_of_failure"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am scared to check my exam results because I know I did badly",
+      "response": "That moment of dreading a result is genuinely one of the hardest — your mind is in a suspended state of worst-case possibilities. Here's the thing: not knowing doesn't protect you from the result; it just extends the anxiety. Whatever the number is, it doesn't define your intelligence, your worth, or your future — it's one data point. When you're ready to look, I'll be here to help you figure out what to do next. Would it help to have a plan for both possible outcomes before you check?",
+      "follow_up_questions": [
+        "What outcome are you most afraid of?",
+        "What would you do if the result was better than expected?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh033",
+      "tags": [
+        "depression",
+        "unmotivated",
+        "empty"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I wake up every day feeling empty, I go through the motions but nothing feels real or meaningful",
+      "response": "What you're describing — that grey, hollow feeling where even normal tasks feel like you're watching yourself from a distance — is one of the harder forms of emotional pain precisely because it's hard to name. It's not dramatic enough to explain to people, but it's exhausting to live. How long has this been going on? And has anything changed in your life around the time this started? I ask because sometimes there's a trigger we haven't fully acknowledged, and sometimes it's more physiological. Either way, you deserve real support.",
+      "follow_up_questions": [
+        "Has your sleep or appetite changed recently?",
+        "Have you talked to anyone about this before?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh034",
+      "tags": [
+        "loneliness",
+        "college",
+        "no_connection"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "I smile and talk to people in college but when I go back to my room I feel deeply lonely",
+      "response": "There's a specific kind of loneliness that comes from surface-level social contact without real connection — and it can actually feel lonelier than being alone, because the gap between how you appear and how you feel is so visible to you. This is incredibly common, especially in college where people perform confidence they don't feel. The question is: are there any people in your life who you feel even 10% more yourself around? Those are worth investing in, even awkwardly at first. What would real connection look like for you?",
+      "follow_up_questions": [
+        "Is there anyone you've wanted to get to know better but haven't?",
+        "What kind of conversations do you wish you could have?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh035",
+      "tags": [
+        "family_issues",
+        "parents",
+        "misunderstood"
+      ],
+      "emotion": "frustration",
+      "severity": "moderate",
+      "user_input": "My parents don't understand anything I go through and dismiss my feelings every time I try to talk to them",
+      "response": "Being dismissed by the people you most want to understand you is one of the most quietly painful experiences. It doesn't mean they don't love you — sometimes parents lack the emotional vocabulary or were themselves never taught to acknowledge feelings. But that explanation doesn't make it hurt less. Have you tried expressing your needs differently — not just what you feel, but specifically what you need from them in that moment? Not 'I'm stressed,' but 'I just need you to listen without offering a solution right now.' Sometimes changing the ask changes the response.",
+      "follow_up_questions": [
+        "What do you most wish they understood about you?",
+        "Have you ever written down what you wanted to say instead of saying it?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh036",
+      "tags": [
+        "motivation",
+        "career",
+        "lost_direction"
+      ],
+      "emotion": "confusion",
+      "severity": "moderate",
+      "user_input": "Everyone around me seems to know exactly what career they want but I have no idea and it scares me",
+      "response": "I want to let you in on a secret: most people who 'seem to know' are performing certainty, not living it. Career clarity is far rarer than it looks on the outside. The ones who seem certain often get there through trying — internships, projects, wrong choices — not through some moment of vision. The question isn't 'what career do I want forever?' It's 'what do I want to try next?' What subjects or activities have come most naturally to you, even if they don't seem like careers?",
+      "follow_up_questions": [
+        "What do people often come to you for help with?",
+        "What would you do if money and judgment from others weren't factors?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh037",
+      "tags": [
+        "stress",
+        "financial",
+        "money_problems"
+      ],
+      "emotion": "anxiety",
+      "severity": "high",
+      "user_input": "I am stressed about money all the time, my family is struggling and I feel guilty about even being in college",
+      "response": "Financial stress is one of the heaviest forms of stress precisely because it's concrete — it doesn't stay in the background. And carrying guilt about being in college, as if your education takes something from your family rather than adding to your collective future, is a painful extra weight. Your being here is an investment, not a drain. Are there scholarship, stipend, or assistantship opportunities you haven't fully explored yet? And is there a financial counselor at your institution you could speak with? There's no shame in asking for what's available.",
+      "follow_up_questions": [
+        "Have you applied for any institutional financial aid?",
+        "Is the financial stress affecting your ability to focus on studies?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh038",
+      "tags": [
+        "anger",
+        "injustice",
+        "unfair_treatment"
+      ],
+      "emotion": "anger",
+      "severity": "moderate",
+      "user_input": "My professor publicly humiliated me in class and I am so angry and embarrassed",
+      "response": "What happened to you was not okay. Being humiliated publicly, especially by someone in authority who you're meant to trust, is a genuine harm — it creates shame and erodes the safety needed for learning. Your anger is completely appropriate. How you respond is what matters now. Do you want to address this directly with the professor, escalate to the department head, or file a formal complaint? You have options, and you don't have to just absorb this. What outcome would feel like justice to you?",
+      "follow_up_questions": [
+        "Has this professor done this to others in your class?",
+        "Does your college have a student grievance process?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh039",
+      "tags": [
+        "sleep",
+        "nightmares",
+        "anxiety"
+      ],
+      "emotion": "fear",
+      "severity": "moderate",
+      "user_input": "I keep having nightmares and waking up at 3am with my heart racing and can't go back to sleep",
+      "response": "Waking at 3am with a racing heart is your nervous system stuck in threat-response mode — it's like your brain can't fully switch off the alarm. Nightmares are often how unprocessed anxiety or stress surfaces when your conscious guard is down. A few things that can help: avoid screens for 30 minutes before bed, keep the room cool, try progressive muscle relaxation as you fall asleep. Journaling before bed — writing down worries specifically — can reduce nighttime thought intrusions. Has anything been particularly stressful or unresolved in the last few weeks?",
+      "follow_up_questions": [
+        "Are the nightmares about a specific thing or more diffuse?",
+        "How long has your sleep been disrupted like this?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh040",
+      "tags": [
+        "academic_pressure",
+        "marks",
+        "grade_obsession"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am obsessed with getting perfect marks and when I get even one question wrong I feel devastated",
+      "response": "Perfectionism at this level — where a single wrong answer causes devastation — is less about standards and more about how you've tied your self-worth to performance. Marks are measuring a specific set of skills on a specific day; they're not measuring your value, your intelligence, or your potential. The question worth sitting with is: what do you believe will happen if you're not perfect? What are you actually protecting yourself from? High standards are useful — but standards that punish you for being human will eventually burn you out.",
+      "follow_up_questions": [
+        "Where do you think the pressure for perfection comes from?",
+        "Have you ever allowed yourself to say 'good enough' about something?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh041",
+      "tags": [
+        "imposter_syndrome",
+        "self_doubt",
+        "not_deserving"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I got into a good college but I feel like I only got lucky and I'll be found out soon",
+      "response": "The experience you're describing is textbook imposter syndrome — and ironically, it's most intense in people who are genuinely capable, because you care enough to notice the gap between where you are and where you think you 'should' be. Here's what's true: admissions committees don't select people by accident. You are here because someone reviewed your work and said yes. The 'luck' narrative is your anxiety rewriting history. What would you have to believe about yourself for your presence here to make complete sense?",
+      "follow_up_questions": [
+        "Can you name something you worked hard for and earned?",
+        "Do you notice this feeling more in certain classes or around certain people?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh042",
+      "tags": [
+        "depression",
+        "no_energy",
+        "fatigue"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I feel exhausted all the time even after sleeping, I have no energy to do anything",
+      "response": "Persistent exhaustion even after sleep — sometimes called 'tired but wired' or emotional fatigue — is one of the key signs that something deeper is going on, often depression or chronic stress. Your body is using enormous energy just to maintain baseline emotional regulation. It's important not to dismiss this as laziness or weakness. Have you spoken with a doctor to rule out physical causes like anemia or thyroid issues? And how has your mood been overall — not just tired, but emotionally flat or heavy?",
+      "follow_up_questions": [
+        "Has a doctor checked your iron levels or thyroid recently?",
+        "On most days, how would you describe your mood?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh043",
+      "tags": [
+        "grief",
+        "loss",
+        "pet_death"
+      ],
+      "emotion": "sadness",
+      "severity": "moderate",
+      "user_input": "My pet died and everyone says it's just an animal but I am devastated and can't stop crying",
+      "response": "Grief for a pet is completely real and valid — anyone who has loved an animal knows the bond is genuine and deep. The loss of a pet is often the loss of a daily companion, a source of unconditional comfort, and sometimes one of the most consistent relationships in your life. 'It's just an animal' is one of the unhelpful things people say because they haven't experienced that love. You don't need to justify your grief. How long did you have your pet, and what was their name?",
+      "follow_up_questions": [
+        "Do you have people around you who knew and loved your pet too?",
+        "Is there a way you want to memorialize them?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh044",
+      "tags": [
+        "anxiety",
+        "health_anxiety",
+        "fear_of_illness"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I constantly Google my symptoms and convince myself I have serious illnesses, it's consuming me",
+      "response": "Health anxiety — sometimes called cyberchondria when it's tied to searching symptoms online — is a form of OCD-adjacent anxiety where checking provides momentary relief but amplifies the fear long-term. Google is designed to show you possibilities, not probabilities, which is why every headache becomes a brain tumor in a search engine. The anxiety is real even if the illness isn't. Have you seen a doctor recently for a general checkup? Sometimes one reassuring medical consultation can interrupt the cycle. What symptoms are you most focused on right now?",
+      "follow_up_questions": [
+        "How many hours a day do you spend researching symptoms?",
+        "Have you talked to a doctor or counselor about this pattern?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh045",
+      "tags": [
+        "loneliness",
+        "introvert",
+        "social_exhaustion"
+      ],
+      "emotion": "exhaustion",
+      "severity": "low",
+      "user_input": "I'm an introvert and all the social expectations in college drain me completely",
+      "response": "Being an introvert in a world built for extroversion is genuinely tiring — not because anything is wrong with you, but because most social structures assume you want to be 'on' all the time. Your need for solitude isn't antisocial; it's how you recharge. The key is protecting that recovery time deliberately — not every social invitation needs a yes. Are there specific social situations that drain you more than others? And have you been able to carve out regular solitude time in your schedule?",
+      "follow_up_questions": [
+        "What does recovery look like for you when you're drained?",
+        "Are there any social situations you actually enjoy?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh046",
+      "tags": [
+        "motivation",
+        "passion",
+        "lost_interest"
+      ],
+      "emotion": "emptiness",
+      "severity": "moderate",
+      "user_input": "I used to love my subject but now I dread going to class and have lost all interest in it",
+      "response": "Losing passion for something you once loved is disorienting and a little frightening — especially when it's your major and your supposed future. But interest doesn't disappear randomly; it usually gets crushed by something: bad teaching, relentless pressure, comparison with others, or exhaustion removing the joy from everything. Before concluding the subject is wrong for you, it's worth asking: when did the interest die? What changed around that time? Sometimes passion returns when the conditions for it return. What do you remember loving about it originally?",
+      "follow_up_questions": [
+        "Was there a specific moment when things started feeling different?",
+        "Do you still find small parts of the subject interesting, even now?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh047",
+      "tags": [
+        "stress",
+        "deadlines",
+        "time_pressure"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I have three deadlines in the same week and I feel like I'm going to break down",
+      "response": "Three deadlines in one week is genuinely unreasonable, and the physical sensation of being about to break is your system correctly identifying an unsustainable load. Let's get practical: which deadline is earliest, which is highest stakes, and which has the most room for flexibility? Sometimes one email to a professor asking for a 48-hour extension can change the entire shape of a stressful week. You don't have to just absorb the pressure — some of it can be renegotiated. What does your schedule look like right now?",
+      "follow_up_questions": [
+        "Have you asked any professors for an extension?",
+        "Which deadline can you make the most progress on in the next 2 hours?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh048",
+      "tags": [
+        "family_issues",
+        "sibling",
+        "conflict"
+      ],
+      "emotion": "frustration",
+      "severity": "low",
+      "user_input": "I am always fighting with my sibling and it stresses me out at home, I can't focus on anything",
+      "response": "Sibling conflict, especially when you're sharing a living space and both under stress, can create a low-level chronic tension that makes home feel like an extension of pressure rather than relief. Most sibling conflicts have a pattern — a recurring trigger, a dynamic of who escalates and who retreats. Have you been able to talk to your sibling about what's actually driving the friction, outside of a heated moment? What does the conflict usually start over?",
+      "follow_up_questions": [
+        "Is this a recent change or a long-standing pattern between you two?",
+        "What would a good week at home look like for you?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh049",
+      "tags": [
+        "depression",
+        "withdrawal",
+        "avoiding_people"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I've been avoiding friends and family and staying in my room alone for weeks now",
+      "response": "What you're describing — extended withdrawal, pulling away from everyone — is one of the clearest signs that depression or deep emotional exhaustion may be at work. Isolation feels safe when you're hurting, because it removes the performance of being 'okay' that social interaction demands. But isolation also deepens the darkness. I'm genuinely concerned about you. Is there one person — just one — you trust enough to tell how you've really been feeling? And would you be open to talking with a counselor? You've been carrying this alone for too long.",
+      "follow_up_questions": [
+        "How are you sleeping and eating during this time?",
+        "Is there anything specific that triggered this withdrawal?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh050",
+      "tags": [
+        "motivation",
+        "study",
+        "no_willpower"
+      ],
+      "emotion": "frustration",
+      "severity": "low",
+      "user_input": "I sit down to study but I just can't make myself do it, I stare at the book but nothing goes in",
+      "response": "Staring at pages without absorbing anything is usually a sign that your brain is in threat-mode — either too anxious to learn, too fatigued to encode, or disconnected from why the material matters. This isn't a willpower failure. A few things worth trying: change your environment (library vs bedroom), switch to active methods (write notes, quiz yourself) instead of reading, and take a 10-minute walk before a study session to prime your brain. Also — when did you last sleep well and eat properly? Those affect cognition more than most people realize.",
+      "follow_up_questions": [
+        "What time of day do you feel most mentally sharp?",
+        "Are you studying alone or with others?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh051",
+      "tags": [
+        "anxiety",
+        "future",
+        "uncertainty"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am terrified about the future and what will happen after graduation",
+      "response": "Fear of the post-graduation future is one of the most common anxieties students face — you're standing at an edge where all the structure you've known disappears, and the 'right answer' no longer exists. The brain finds this threatening, not because the future is actually dangerous, but because it's unknown. One reframe that sometimes helps: treat the first year after graduation as an experiment, not a commitment. You don't have to get it right immediately. What specific aspect of the future scares you most — finances, career direction, relationships?",
+      "follow_up_questions": [
+        "What's your timeline — when do you graduate?",
+        "What does your ideal first year post-graduation look like?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh052",
+      "tags": [
+        "eating_disorder",
+        "body_image",
+        "unhealthy_relationship_food"
+      ],
+      "emotion": "shame",
+      "severity": "high",
+      "user_input": "I've been barely eating and skipping meals on purpose to lose weight, I know it's not healthy but I can't stop",
+      "response": "Thank you for telling me this — it takes real honesty to say it out loud. What you're describing goes beyond dieting and into territory that can genuinely harm your body and mind over time. Restrictive eating often starts as control and becomes a cycle that takes on a life of its own. You deserve proper support for this — not judgment. Please consider reaching out to the National Alliance for Eating Disorders helpline (1-866-662-1235) or speaking with a counselor who specializes in this area. You don't have to navigate this alone. How long has this been going on?",
+      "follow_up_questions": [
+        "Have you been able to talk to anyone — a counselor or doctor — about this?",
+        "What emotions come up around mealtimes?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh053",
+      "tags": [
+        "social_anxiety",
+        "group_work",
+        "teamwork_fear"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I dread group projects because I'm scared people will judge my contributions and think I'm stupid",
+      "response": "Group work anxiety is extremely common — the fear of being evaluated by peers, in real time, with no buffer, is genuinely stressful. A few things worth knowing: most people in your group are far more focused on their own contributions than on judging yours. Also, the person who shows up, contributes something — even imperfectly — is respected far more than the one who stays silent. Is there a specific role in group projects you're more comfortable with? Sometimes finding your niche (researcher, organizer, editor) makes participation feel less exposed.",
+      "follow_up_questions": [
+        "Has a bad experience in a past group project made this worse?",
+        "What type of contribution feels most comfortable for you?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh054",
+      "tags": [
+        "stress",
+        "hostel_life",
+        "roommate_conflict"
+      ],
+      "emotion": "frustration",
+      "severity": "moderate",
+      "user_input": "My roommate is very inconsiderate and it's making my hostel life miserable, I can't sleep or study",
+      "response": "Living with someone who disrupts your sleep and study environment is a real daily stressor — not a small thing. Your room should be the one place you can decompress, and when that's compromised, everything else is harder. Have you had a direct, calm conversation with your roommate about specific behaviors — not a complaint, but a 'this is what I need' conversation? If that's not possible or hasn't worked, most hostels have a resident advisor or warden you can speak with. What specifically are they doing that's most disruptive?",
+      "follow_up_questions": [
+        "Have you spoken to your roommate directly about the issues?",
+        "Is there a warden or advisor you can escalate to?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh055",
+      "tags": [
+        "depression",
+        "crying",
+        "cant_explain_why"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "I cry a lot but I don't even know why, there's no specific reason and that makes me feel even worse",
+      "response": "Crying without a clear reason can actually feel more frightening than crying about something specific, because your mind wants a cause and can't find one. But this is actually a recognized experience — sometimes the body is processing accumulated emotional load that hasn't been consciously labeled. It's not random; it's a release. The fact that it makes you feel 'worse' suggests some shame around it — like you need to justify your tears. You don't. How long has this been happening, and has it been getting more frequent?",
+      "follow_up_questions": [
+        "Does it happen at specific times of day or randomly?",
+        "Are there other changes in your daily life — sleep, appetite, energy?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh056",
+      "tags": [
+        "motivation",
+        "reward",
+        "burnout_recovery"
+      ],
+      "emotion": "exhaustion",
+      "severity": "moderate",
+      "user_input": "Even after completing tasks I feel no satisfaction or joy, it all feels pointless",
+      "response": "Anhedonia — the loss of satisfaction from things that used to feel rewarding — is one of the hallmark experiences of burnout and depression. It's your brain's reward system running on empty. The absence of joy after completing something is a signal, not a character flaw. A few gentle questions: when did you last do something purely for pleasure, with no productivity goal attached? And has this flat feeling extended to things you enjoyed before studying — hobbies, music, food? The scope of it matters.",
+      "follow_up_questions": [
+        "Can you recall the last time you felt genuine pleasure or satisfaction?",
+        "Has this flatness extended beyond academics into other areas of your life?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh057",
+      "tags": [
+        "family_pressure",
+        "career_choice",
+        "forced_path"
+      ],
+      "emotion": "resentment",
+      "severity": "moderate",
+      "user_input": "My parents forced me to study engineering but my heart is in arts and I feel trapped",
+      "response": "The feeling of being on a forced path — in a field that doesn't match who you are — is one of the more painful and common experiences students share. You're spending years of your life building skills for someone else's vision. This isn't something to dismiss. The question is: what space do you have to explore your real interest alongside your current course? Many engineers work in design, UX, writing, filmmaking. The paths aren't always either/or. And have you been able to tell your parents honestly how this disconnect feels — not a demand to change, but the truth of your experience?",
+      "follow_up_questions": [
+        "Have you explored any arts-related clubs or activities at college?",
+        "Is there any part of engineering that intersects with your creative interests?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh058",
+      "tags": [
+        "anxiety",
+        "phone_addiction",
+        "screen_time"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I reach for my phone constantly and it's making me anxious and distracted but I can't stop",
+      "response": "Compulsive phone use isn't really about the phone — it's usually about avoidance (of discomfort, boredom, or difficult thoughts) or a dopamine habit loop that's been reinforced over time. The anxiety you feel might partly be withdrawal-like discomfort when you try to resist, and partly anxiety about what you're avoiding. A few practical steps: use app timers, charge your phone in another room at night, and create phone-free blocks during study. But the more important question is: what does reaching for your phone help you avoid feeling?",
+      "follow_up_questions": [
+        "What do you typically do on your phone when you reach for it reflexively?",
+        "Have you tried a specific app limit or screen-free period?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh059",
+      "tags": [
+        "loneliness",
+        "online_friends",
+        "real_connection"
+      ],
+      "emotion": "loneliness",
+      "severity": "moderate",
+      "user_input": "My only real friends are online and I feel embarrassed saying that out loud",
+      "response": "Please don't be embarrassed — online friendships are real friendships. For many people, especially those who are introverted, neurodivergent, or in environments where they don't quite fit, online connections are where they find genuine understanding and belonging. The stigma around this is fading rapidly as more people recognize it. That said, I hear something underneath this — a wish for in-person connection too. What feels like the obstacle to finding that in your current environment?",
+      "follow_up_questions": [
+        "What do your online friendships give you that you haven't found offline?",
+        "Have any of your online friends ever met in person?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh060",
+      "tags": [
+        "anger",
+        "self_control",
+        "emotional_regulation"
+      ],
+      "emotion": "anger",
+      "severity": "moderate",
+      "user_input": "I get extremely angry very quickly and sometimes say things I regret, I feel out of control",
+      "response": "Fast-rising anger that comes before you can think is often called 'amygdala hijacking' — your brain's threat-response fires before the prefrontal cortex (rational thinking) can engage. The gap between trigger and reaction is very small. The goal isn't to suppress anger — it's to extend that gap by even a few seconds. Tactics that help: leave the room for 2 minutes, breathe out slowly and deliberately, use a specific physical anchor (pressing your feet to the floor). Also worth exploring: are there specific triggers that reliably set you off? Understanding the pattern is the first step to interrupting it.",
+      "follow_up_questions": [
+        "What types of situations trigger your anger most often?",
+        "After an angry outburst, what do you typically feel?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh061",
+      "tags": [
+        "stress",
+        "internship",
+        "workplace_pressure"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I'm doing an internship and feel completely out of my depth, everyone seems to know what they're doing except me",
+      "response": "The 'everyone else knows what they're doing' feeling at an internship is almost universal — it just looks different from the outside. Most of your colleagues are figuring things out in real time too, just more practiced at looking composed. The fact that you feel out of depth usually means you're in the right place — just ahead of your current comfort zone. A few things that help: ask questions early and often (it signals engagement, not ignorance), take notes on everything, and find one senior person willing to be informally helpful. What's the task or area where you feel most lost?",
+      "follow_up_questions": [
+        "Is there a specific skill the internship requires that you feel underprepared for?",
+        "Have you been able to ask your supervisor or a colleague for guidance?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh062",
+      "tags": [
+        "depression",
+        "hopelessness",
+        "future_looks_dark"
+      ],
+      "emotion": "hopelessness",
+      "severity": "high",
+      "user_input": "I can't see any positive future for myself, it all looks dark no matter what I try",
+      "response": "When the future looks consistently dark — not as a passing mood but as a settled certainty — that's depression talking, not reality. Depression has a cognitive component: it narrows what feels possible and reframes everything through a hopeless lens. The darkness you see isn't an accurate picture of what's ahead; it's a symptom of where you are right now. This is something a professional can genuinely help shift. Please reach out to a counselor, or in India, iCall at 9152987821. You don't have to trust in a bright future — just trust that your current view might not be the whole picture. Can I help you connect with support?",
+      "follow_up_questions": [
+        "How long have you been feeling this way?",
+        "Do you have anyone in your life you feel safe enough to share this with?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh063",
+      "tags": [
+        "exam_pressure",
+        "competitive_exam",
+        "preparation_stress"
+      ],
+      "emotion": "anxiety",
+      "severity": "high",
+      "user_input": "I'm preparing for a competitive exam and the pressure is so intense I am losing my mind",
+      "response": "Competitive exam preparation is one of the most psychologically demanding experiences students go through in India — the stakes feel total, the timeline feels merciless, and comparison with others is constant. The pressure isn't imaginary; it's real. What matters is how you manage it so it fuels rather than paralyzes you. First: are you protecting your sleep? Sleep deprivation during exam prep is one of the biggest performance destroyers. Second: are you taking any complete rest days, or is it all grind? The brain consolidates learning during rest. What exam are you preparing for?",
+      "follow_up_questions": [
+        "How many months are left before your exam?",
+        "Do you have a study schedule, or is it feeling chaotic?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh064",
+      "tags": [
+        "social_media",
+        "comparison",
+        "Instagram_depression"
+      ],
+      "emotion": "inadequacy",
+      "severity": "moderate",
+      "user_input": "Looking at other people's Instagram makes me feel like my life is boring and I'm not achieving enough",
+      "response": "Instagram is essentially a highlight reel that's been filtered, lit, and captioned for maximum impact — and your brain compares it to your unedited daily experience. This comparison is fundamentally unfair, and yet it's impossible not to make. Studies consistently show that passive social media scrolling increases feelings of inadequacy. A practical experiment: take a 7-day break from Instagram and notice what changes in how you feel. Most people are genuinely surprised by the shift. What does 'achieving enough' look like to you, independent of what you see online?",
+      "follow_up_questions": [
+        "Have you ever tried a social media detox?",
+        "Whose life on Instagram do you compare yourself to most?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh065",
+      "tags": [
+        "stress",
+        "group_pressure",
+        "peer_pressure"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "My friends pressure me to go out and party but I just want to study and rest, I feel like I'm missing out",
+      "response": "FOMO — the fear of missing out — is real, but so is JOMO (joy of missing out). There's no single right way to spend your college years, and the people who pressure you to party are often projecting their own way of coping or connecting. Your need for rest and study time is valid and healthy. The question is whether the guilt is coming from genuine regret or from social pressure you've internalized. What would your ideal social life look like — if there were no external expectations?",
+      "follow_up_questions": [
+        "Do you feel pressure from specific friends or from the social environment generally?",
+        "Are there social activities you actually enjoy and look forward to?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh066",
+      "tags": [
+        "mindfulness",
+        "stress_management",
+        "breathing"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "I've heard mindfulness helps with stress but I can't seem to sit still, my mind races too much",
+      "response": "This is the most common complaint about mindfulness — and it's actually a misunderstanding of what mindfulness is. The goal isn't to stop your mind from racing; it's to notice it racing without fighting it. A racing mind during mindfulness practice isn't failure — it's the practice. For people who can't sit still, walking meditation works: walk slowly, feel your feet, notice what you hear and see, and gently return when your mind wanders. Even 5 minutes of this is meaningful. Want me to walk you through a 3-minute body scan right now?",
+      "follow_up_questions": [
+        "Have you tried any specific mindfulness apps like Headspace or Calm?",
+        "Is there any physical activity that helps you feel more centered?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh067",
+      "tags": [
+        "depression",
+        "anhedonia",
+        "activities_not_fun"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "Things I used to enjoy like music, games, and movies don't interest me anymore at all",
+      "response": "What you're describing — the disappearance of enjoyment from things that used to bring pleasure — is called anhedonia, and it's one of the clearest clinical indicators of depression. This isn't about your preferences changing; it's about the brain's reward circuitry being suppressed. It's also one of the more treatable aspects with the right support. How long has this been going on? And when you try to engage with these activities, is it that they feel empty, or that you can't even bring yourself to try?",
+      "follow_up_questions": [
+        "Can you remember the last time you genuinely enjoyed something?",
+        "Have you talked to a counselor or doctor about how you've been feeling?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh068",
+      "tags": [
+        "family_issues",
+        "divorce",
+        "parental_conflict"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "My parents are going through a divorce and I am caught in the middle of it, I feel like my world is falling apart",
+      "response": "Parental divorce is genuinely destabilizing — the family structure you knew is changing, and being caught in the middle means you're absorbing the tension of two people who are hurting and sometimes using you as a messenger or ally. That's not a fair position for you to be in. Your feelings of your world falling apart are not dramatic — they're accurate. What you're experiencing is a real loss, even if both parents are still present. Are you able to stay out of their conflict, or are you being pulled into taking sides?",
+      "follow_up_questions": [
+        "Do you have a safe person outside the family you can talk to?",
+        "How is this affecting your day-to-day at college?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh069",
+      "tags": [
+        "resilience",
+        "recovery",
+        "getting_better"
+      ],
+      "emotion": "hope",
+      "severity": "low",
+      "user_input": "I went through a really hard period but I think I'm slowly starting to feel better",
+      "response": "That's genuinely meaningful, and I want you to take a moment to acknowledge it. Recovery isn't linear, and 'slowly starting to feel better' is a real and important shift. What do you think helped you get here? Understanding what contributed to the improvement helps you lean into it more intentionally. And what would you tell your past self during the hardest part?",
+      "follow_up_questions": [
+        "What changes have you made or experienced that seem to have helped?",
+        "What do you want to focus on building during this better period?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh070",
+      "tags": [
+        "confidence",
+        "self_belief",
+        "low_self_worth"
+      ],
+      "emotion": "inadequacy",
+      "severity": "moderate",
+      "user_input": "I never speak up in class even when I know the answer because I'm scared of being wrong",
+      "response": "Fear of being wrong in public is one of the most common confidence barriers — your threat system treats intellectual exposure the same way it treats physical danger. But here's something worth knowing: students who ask questions and sometimes get things wrong are consistently rated as more engaged and respected by professors than those who stay silent. Being wrong is data, not judgment. A small experiment: next class, commit to contributing once — a question, not even an answer. Questions feel safer and are equally valuable. What would it take for you to feel 10% more comfortable speaking up?",
+      "follow_up_questions": [
+        "Has a specific past experience of being wrong publicly made this worse?",
+        "Are there smaller settings where you feel more comfortable speaking up?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh071",
+      "tags": [
+        "stress",
+        "hostel",
+        "homesickness",
+        "new_environment"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "First week in the hostel and I'm miserable, I miss home so much and everything is unfamiliar",
+      "response": "The first week of hostel life is one of the hardest social and emotional transitions there is — you've left everything familiar and landed in a place where you don't yet have your people, your rhythms, or your comfort. It's completely normal to feel miserable this early. The research on adjustment shows that the first 3–4 weeks are typically the hardest, and most people find their footing significantly after that. Give yourself explicit permission to be uncomfortable right now — it doesn't mean this was the wrong choice. What's the most difficult part of the adjustment?",
+      "follow_up_questions": [
+        "Have you been able to connect with even one or two people in the hostel?",
+        "Are you in touch with people from home regularly?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh072",
+      "tags": [
+        "burnout",
+        "exhaustion",
+        "need_break"
+      ],
+      "emotion": "exhaustion",
+      "severity": "moderate",
+      "user_input": "I haven't taken a real break in months and I feel completely burned out and resentful of everything",
+      "response": "Resentment is one of burnout's most honest signals — it shows up when you've been running on empty long enough that the things you used to care about start to feel like burdens. Your system is not broken; it's depleted. Taking a real break isn't laziness — it's what allows sustained performance. What does a 'real break' look like for you — not scrolling Instagram, but genuinely restorative? And is there anything in your schedule that can move or be dropped right now?",
+      "follow_up_questions": [
+        "When is the last time you felt genuinely rested?",
+        "What activities actually restore your energy vs. just pass time?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh073",
+      "tags": [
+        "anxiety",
+        "new_semester",
+        "fresh_start"
+      ],
+      "emotion": "anxiety",
+      "severity": "low",
+      "user_input": "New semester is starting and I'm anxious about whether I can do better this time",
+      "response": "That anxious hope at the start of a new semester — 'I want to do better but I'm scared I won't' — is one of the most human feelings there is. First: the fact that you want to do better is already the most important ingredient. Second: 'doing better' is more durable when it's tied to specific changes in behavior rather than just higher motivation. What specifically felt like it went wrong last semester? Understanding that gives us something concrete to change, not just hope harder about.",
+      "follow_up_questions": [
+        "What's one concrete thing you want to do differently this semester?",
+        "What went well last semester that you want to keep doing?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh074",
+      "tags": [
+        "depression",
+        "academic_failure",
+        "failed_exam"
+      ],
+      "emotion": "shame",
+      "severity": "high",
+      "user_input": "I failed an important exam and I can't stop thinking about how much of a failure I am as a person",
+      "response": "Failing an exam is genuinely painful — especially when it's something you cared about. But there's a critical distinction between 'I failed this exam' and 'I am a failure as a person.' The first is a fact about one event. The second is a global judgment your mind is making that simply isn't true. Every person who has ever built anything significant has failed — repeatedly. The failure doesn't define you; how you respond to it does. What are your options now — retake, appeal, supplementary exam? Let's figure out the path forward.",
+      "follow_up_questions": [
+        "What are the options available to you for this exam?",
+        "What do you think contributed to not doing well — preparation, anxiety, something else?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh075",
+      "tags": [
+        "loneliness",
+        "long_distance",
+        "missing_people"
+      ],
+      "emotion": "loneliness",
+      "severity": "moderate",
+      "user_input": "I miss my close friends from school a lot and the friendships here feel shallow in comparison",
+      "response": "School friendships are often uniquely deep because they formed during formative years, in intense proximity, over a long time — that kind of bond doesn't replicate quickly. The friendships you're building now naturally feel shallower because they're newer. This doesn't mean they'll stay shallow. Give them time and intentional investment. Meanwhile, maintaining your school friendships actively — not just as memories — is valuable too. What makes your current connections feel shallow? Is it depth, frequency, honesty, or something else?",
+      "follow_up_questions": [
+        "Are you still in regular contact with your school friends?",
+        "What would make your current friendships feel more real to you?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh076",
+      "tags": [
+        "family_pressure",
+        "marriage_pressure",
+        "future"
+      ],
+      "emotion": "frustration",
+      "severity": "moderate",
+      "user_input": "My family keeps pushing me about marriage and future plans and it's making me very anxious",
+      "response": "This pressure — especially in many Indian families where marriage timelines feel nonnegotiable — can make you feel like your own life plans are on a collision course with your family's expectations. The anxiety is compounded by love for your family and the desire to not disappoint them. The critical thing is being clear with yourself first: what do you actually want and need, and on what timeline? That clarity is what makes it possible to have a calm, grounded conversation with your family rather than a reactive one. What specifically are they pushing for?",
+      "follow_up_questions": [
+        "What is your own sense of what you want in the next few years?",
+        "Have you been able to express your perspective to your family at all?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh077",
+      "tags": [
+        "stress",
+        "group_project",
+        "responsibility"
+      ],
+      "emotion": "frustration",
+      "severity": "moderate",
+      "user_input": "I am doing all the work in my group project while others do nothing and it's making me angry",
+      "response": "Unequal contribution in group projects is one of the most universally frustrating student experiences. You're carrying unfair weight, and the anger is completely appropriate. A few approaches: have a direct, factual conversation with the group (not accusatory, but clear about who is doing what), document contributions in a shared folder so there's visible accountability, and if it doesn't change, bring it to your professor with evidence. You are not obligated to absorb others' inaction. What have you tried so far?",
+      "follow_up_questions": [
+        "Have you raised this with the group or just absorbed the extra work?",
+        "Is your professor aware of the contribution imbalance?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh078",
+      "tags": [
+        "identity",
+        "values",
+        "who_am_I"
+      ],
+      "emotion": "confusion",
+      "severity": "moderate",
+      "user_input": "I feel like I have no personality or identity of my own, I just adapt to whoever I'm around",
+      "response": "What you're describing — shifting to mirror the people around you — is sometimes called 'chameleon personality' and is more common than most people admit. It often develops as an adaptive response: being flexible kept you safe or accepted. But over time it leaves you unsure of who you actually are underneath all the adaptations. The path to identity isn't discovering a fixed 'true self' — it's building values and preferences through deliberate choices. What do you believe that you haven't adopted from someone else? What do you consistently return to, alone, when no one is watching?",
+      "follow_up_questions": [
+        "Are there any preferences or opinions you've noticed are consistently yours?",
+        "Do you feel more yourself in certain situations or relationships?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh079",
+      "tags": [
+        "anxiety",
+        "testing_anxiety",
+        "exam_day_panic"
+      ],
+      "emotion": "anxiety",
+      "severity": "high",
+      "user_input": "On exam day I know the material but my mind goes blank as soon as I sit down and I panic",
+      "response": "Test anxiety where your mind blanks despite knowing the material is actually very common — it's called retrieval disruption under stress. Your brain knows the information, but anxiety activates the fight-or-flight response which suppresses access to stored memory. Techniques that work: arrive 10 minutes early to acclimate, start with a quick breathing exercise before the paper begins, begin with questions you're confident about to build momentum, and if you blank, write anything related — sometimes the act of writing unlocks retrieval. This is very treatable with the right strategies. Does the blanking happen right away, or after a specific trigger?",
+      "follow_up_questions": [
+        "How long does the blank period usually last?",
+        "Have you spoken to your institution about exam anxiety accommodations?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh080",
+      "tags": [
+        "wellbeing",
+        "self_care",
+        "neglecting_self"
+      ],
+      "emotion": "exhaustion",
+      "severity": "moderate",
+      "user_input": "I have been neglecting myself completely, not exercising, not eating well, not seeing friends, just studying",
+      "response": "This pattern — full sacrifice of everything else at the altar of studying — is one of the most common and counterproductive things students do. It feels like maximum effort but actually diminishes performance, because your brain's functioning depends directly on sleep, nutrition, movement, and social connection. You are not a studying machine; you're a person who also studies. What's the most neglected area right now — sleep, food, movement, or connection? Even one small recovery there will improve everything else.",
+      "follow_up_questions": [
+        "How many hours are you sleeping on average?",
+        "When did you last do something just for yourself with no productivity agenda?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh081",
+      "tags": [
+        "crisis",
+        "suicidal_thoughts",
+        "dark_thoughts"
+      ],
+      "emotion": "hopelessness",
+      "severity": "critical",
+      "user_input": "I don't see the point of being alive anymore, I've been thinking about ending everything",
+      "response": "I'm very glad you shared this with me, and I want you to know I take this completely seriously. What you're feeling is a sign that you need and deserve immediate support — not tomorrow, right now. Please reach out to iCall at 9152987821 or Vandrevala Foundation at 1860-2662-345, both available 24/7 in India. If you're in immediate danger, please go to your nearest emergency room or call 112. You matter, and what you're experiencing can change with the right help. Would you be willing to reach out to one of these numbers right now? I can stay with you while you do.",
+      "follow_up_questions": [
+        "Are you safe right now in this moment?",
+        "Is there someone physically near you who I can help you reach out to?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh082",
+      "tags": [
+        "self_compassion",
+        "harsh_self_criticism"
+      ],
+      "emotion": "shame",
+      "severity": "moderate",
+      "user_input": "I talk to myself in such a mean and harsh way, I say things I would never say to a friend",
+      "response": "That awareness — 'I would never say this to a friend' — is one of the most powerful starting points for self-compassion work. The fact that you can see it means you already have a different standard available. The question is: why do you deserve harsher treatment than someone you care about? Usually this inner critic developed as a motivational or protective strategy — 'if I'm hard on myself, I'll improve and be safe from others' judgment.' But it doesn't actually improve performance; it just adds suffering. What would you say to yourself, right now, that you'd say to a struggling friend?",
+      "follow_up_questions": [
+        "When did you first start talking to yourself this way?",
+        "What usually triggers the harshest self-talk?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh083",
+      "tags": [
+        "anxiety",
+        "overthinking",
+        "rumination"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I replay conversations and situations in my head over and over and analyze everything I said",
+      "response": "Rumination — this loop of replaying and analyzing — is anxiety's way of trying to 'fix' a past that can't be changed. It feels productive but it's not, because no new information is available. A technique that sometimes helps: give yourself a scheduled 10-minute 'worry window' each day where you're allowed to replay and analyze. Outside that window, when the thoughts come, you label them ('there's that replay again') and return to what you're doing. It interrupts the automatic loop. What conversations or situations are you replaying most right now?",
+      "follow_up_questions": [
+        "What are you usually trying to resolve when you replay these situations?",
+        "How much time per day do you estimate is spent on this?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh084",
+      "tags": [
+        "relationships",
+        "friendship",
+        "toxic_friend"
+      ],
+      "emotion": "confusion",
+      "severity": "moderate",
+      "user_input": "I have a close friend who constantly brings me down but I don't know how to end the friendship",
+      "response": "Ending or distancing from a friendship — especially a long one — is one of the emotionally hardest relationship decisions, even when it's clearly the right one. Before 'ending' it, is there space for an honest conversation where you express how the dynamic affects you? Sometimes that changes things. If not, gradual distancing — less availability, fewer one-on-ones — is kinder than a sudden cut and preserves your own clarity. What specifically does your friend do that brings you down?",
+      "follow_up_questions": [
+        "Has this pattern always been there, or has the dynamic shifted recently?",
+        "How do you feel after spending time with this friend?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh085",
+      "tags": [
+        "motivation",
+        "study_tips",
+        "productivity"
+      ],
+      "emotion": "frustration",
+      "severity": "low",
+      "user_input": "I have good intentions to study but always end up wasting the day, I feel so unproductive",
+      "response": "The gap between intention and action is one of the most studied phenomena in behavioral psychology — and it's almost never about willpower. Usually it comes down to: the task is too vague (study ≠ actionable), the environment isn't supporting the behavior, or there's emotional avoidance at work. Two quick resets: (1) Replace 'study' with an ultra-specific micro-task: 'read pages 45–52 and write three sentences of summary.' (2) Start with 2 minutes, not 2 hours — motion creates momentum. What time did you plan to start today, and what actually happened?",
+      "follow_up_questions": [
+        "Where do you usually study, and are there distractions in that environment?",
+        "What does a productive day look like for you when it works?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh086",
+      "tags": [
+        "loneliness",
+        "new_friends",
+        "shy"
+      ],
+      "emotion": "loneliness",
+      "severity": "moderate",
+      "user_input": "I really want to make friends but I'm too shy to initiate conversations and just wait for others to talk to me",
+      "response": "Shyness in social initiation is incredibly common — you're not unusual in this. The difficult part is that most shy people are waiting for others to initiate, which means two shy people can sit next to each other for an entire semester without connecting, despite both wanting to. Small, low-stakes initiations work better than big social overtures: commenting on something shared (the class, the assignment, the food), asking a simple logistical question. Not every initiation leads to friendship — and that's okay. What's the worst realistic outcome of saying hello to someone?",
+      "follow_up_questions": [
+        "Are there specific social situations that feel more manageable than others?",
+        "Have you had friendships in the past that you initiated? How did those start?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh087",
+      "tags": [
+        "academic_doubt",
+        "wrong_course",
+        "re-evaluation"
+      ],
+      "emotion": "confusion",
+      "severity": "moderate",
+      "user_input": "I think I chose the wrong course and I'm halfway through, I don't know if I should switch or stick it out",
+      "response": "This is one of the genuinely difficult decision points in a student's life — there's real cost on both sides. Before deciding, it's worth being specific about *why* it feels wrong: is it the subject itself, the teaching environment, the career it leads to, or the current pressure and exhaustion? Sometimes people want to leave a course during their hardest semester and would feel differently three months later. Other times, the course truly is misaligned. If you could design your ideal course of study with no constraints, what would it look like?",
+      "follow_up_questions": [
+        "Have you spoken to a career counselor or academic advisor about this?",
+        "If you could complete this degree and add something else alongside it, would that change your feelings?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh088",
+      "tags": [
+        "anxiety",
+        "social_rejection",
+        "fear_of_judgment"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I am constantly afraid that people are judging me or talking about me behind my back",
+      "response": "The fear of being judged or talked about is rooted in a universal human need for belonging — our ancestors' survival literally depended on group acceptance. So this fear isn't irrational in its origin. But in its modern form, it often overestimates how much others focus on us — a bias called the spotlight effect. Research shows people think about us significantly less than we imagine, because they're primarily focused on themselves. The question to ask is: is this belief based on evidence, or on anxiety generating stories? What specific things do you fear people are saying?",
+      "follow_up_questions": [
+        "Has something specific happened that triggered this fear?",
+        "Do you ever check whether these judgments are real, or do you avoid finding out?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh089",
+      "tags": [
+        "stress",
+        "overcommitment",
+        "saying_no"
+      ],
+      "emotion": "overwhelm",
+      "severity": "moderate",
+      "user_input": "I can't say no to people and end up taking on too much until I collapse, I don't know why I keep doing this",
+      "response": "Difficulty saying no is almost always rooted in something deeper — fear of disappointing people, a need for approval, anxiety about conflict, or an identity built around being helpful. The 'why' matters because without understanding it, you'll keep hitting the same wall. Saying no is a skill that can be learned, and it starts with recognizing that saying yes to everything is actually a form of dishonesty — you're agreeing to things you can't genuinely give to. A useful phrase: 'I'd like to help, but I'm at capacity right now.' Whose approval are you most afraid of losing?",
+      "follow_up_questions": [
+        "Can you remember a time when you said yes but desperately wanted to say no?",
+        "What do you fear will happen if you say no to someone?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh090",
+      "tags": [
+        "motivation",
+        "small_wins",
+        "progress"
+      ],
+      "emotion": "hope",
+      "severity": "low",
+      "user_input": "I managed to complete all my tasks for the week, I feel proud and want to keep going",
+      "response": "That sense of pride after following through is real and well-earned — you should sit with it for a moment rather than immediately pivoting to the next challenge. Acknowledging what worked this week helps you replicate it. What specifically made this week different? Was it a particular schedule, a study environment, fewer distractions, or just the right headspace? Capturing that is more valuable than any productivity technique.",
+      "follow_up_questions": [
+        "What specifically helped you follow through this week?",
+        "What's the one thing you want to make sure you repeat next week?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh091",
+      "tags": [
+        "anxiety",
+        "health",
+        "physical_symptoms_of_stress"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I get headaches, nausea and stomach aches whenever I'm stressed and it's affecting everything",
+      "response": "What you're describing are classic somatic (body) symptoms of stress — your nervous system is expressing emotional tension through physical channels. The gut-brain connection is particularly strong, which is why anxiety so often lives in the stomach. These are real physical symptoms, not imagined ones. Managing the stress is the root treatment, but in the meantime: slow breathing before stressful events, staying hydrated, avoiding caffeine during high-stress periods, and regular movement can all reduce the physical impact. Have you seen a doctor to rule out any physical causes?",
+      "follow_up_questions": [
+        "Do these symptoms appear before specific events or more generally?",
+        "How long has your body been responding to stress this way?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh092",
+      "tags": [
+        "depression",
+        "lack_of_purpose",
+        "existential"
+      ],
+      "emotion": "emptiness",
+      "severity": "high",
+      "user_input": "I feel like I'm just existing, not really living. Nothing excites me or gives me a reason to get up",
+      "response": "What you're describing — existing without living — is existential emptiness, and it's one of the quieter but more serious forms of distress. It's different from sadness; it's closer to numbness. This can be a feature of depression, but also of a life that hasn't found its meaning yet — which is a different kind of problem with different solutions. The distinction matters. Have you felt genuine excitement about anything in the past — even briefly? And is this numbness new, or has it been your baseline for a long time?",
+      "follow_up_questions": [
+        "Has there been a period in your life when you felt more alive?",
+        "Are you getting professional support for how you're feeling?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh093",
+      "tags": [
+        "stress",
+        "exams",
+        "revision_strategy"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I have so much to revise before exams and I don't know what to prioritize",
+      "response": "Prioritization before exams is one of the highest-leverage skills you can develop. Here's a framework: (1) Check the syllabus or past papers — what topics appear most frequently? Allocate time there first. (2) Score topics by: high-frequency in exam × currently weakest for you = highest priority. (3) Strong topics need maintenance, not mastery sessions. (4) Don't try to be 100% on everything — strategic depth beats shallow coverage. What subject or paper has the highest weightage in your upcoming exam?",
+      "follow_up_questions": [
+        "Do you have access to previous year papers for this exam?",
+        "How many days do you have, and how many subjects?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh094",
+      "tags": [
+        "gratitude",
+        "positive_psychology",
+        "wellbeing"
+      ],
+      "emotion": "contentment",
+      "severity": "low",
+      "user_input": "I want to develop a more positive mindset, any suggestions?",
+      "response": "A positive mindset isn't about toxic positivity or ignoring difficulties — it's about training attention toward what's real and good alongside what's hard. Evidence-based practices: (1) Gratitude journaling — three specific things that went well each day, and why. (2) Savoring — deliberately slowing down to appreciate positive experiences rather than rushing through them. (3) Challenging catastrophic thinking — asking 'is this as bad as my mind is making it?' (4) Acts of contribution — helping others generates genuine wellbeing. Which of these sounds most natural to your personality?",
+      "follow_up_questions": [
+        "Have you tried any practices like journaling or meditation before?",
+        "What does your current inner monologue tend to focus on most?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh095",
+      "tags": [
+        "anxiety",
+        "hypervigilance",
+        "always_alert"
+      ],
+      "emotion": "anxiety",
+      "severity": "moderate",
+      "user_input": "I feel like I'm always on guard, waiting for something to go wrong. I can never relax",
+      "response": "What you're describing — a constant state of low-level alertness, unable to relax — is hypervigilance, and it's usually a sign that your nervous system has been in threat-mode long enough that it has forgotten how to fully disengage. This can develop from chronic stress, uncertainty, or past experiences where being alert kept you safe. The nervous system learned: relaxing is dangerous. Recovery involves gradually teaching your system that the current environment is safe. Does this always-on feeling have a specific trigger, or is it constant regardless of circumstances?",
+      "follow_up_questions": [
+        "Have there been periods in your life when you felt more relaxed?",
+        "What does your body feel like physically when you're in this alert state?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh096",
+      "tags": [
+        "family_issues",
+        "toxic_parent",
+        "emotional_abuse"
+      ],
+      "emotion": "sadness",
+      "severity": "high",
+      "user_input": "My parent criticizes everything I do and makes me feel worthless. I dread going home",
+      "response": "I want to be clear: consistent criticism that makes you feel worthless is not normal parenting — it is emotionally harmful, regardless of whether it's intentional. Dreading home is a serious signal. You deserve to feel safe in your own family. While you're at college, protecting your mental health from this relationship is important. Therapy can be enormously helpful for processing the impact of this kind of parental dynamic. Is there another trusted adult — a relative, a counselor, a mentor — you can lean on? And how are you managing emotionally right now?",
+      "follow_up_questions": [
+        "Do you have a counselor or therapist you've talked to about this?",
+        "How do you feel when you return to college after being home?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh097",
+      "tags": [
+        "mental_health_awareness",
+        "stigma",
+        "asking_for_help"
+      ],
+      "emotion": "courage",
+      "severity": "low",
+      "user_input": "I finally decided to speak to a counselor tomorrow for the first time, I'm nervous",
+      "response": "That takes real courage, and I genuinely mean that. Deciding to seek support — especially for the first time — goes against a lot of social conditioning about 'handling it yourself.' You're taking your wellbeing seriously, and that's something to feel good about. A few things that might help with the nervousness: you don't have to have everything figured out or be able to explain everything clearly. It's okay to say 'I don't know where to start.' Counselors are trained to help you find the thread. You can also write down a few things you want to make sure you mention. What are you most hoping to get out of the session?",
+      "follow_up_questions": [
+        "Is there anything specific you're unsure about saying in the session?",
+        "Do you have a way to be kind to yourself after the appointment regardless of how it goes?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh098",
+      "tags": [
+        "academics",
+        "back_to_back_failures",
+        "persistence"
+      ],
+      "emotion": "despair",
+      "severity": "high",
+      "user_input": "I've failed multiple times and I'm starting to think maybe I'm just not cut out for this",
+      "response": "Multiple failures are exhausting and demoralizing, and the conclusion 'maybe I'm not cut out for this' is your mind's way of trying to protect you from further hurt by constructing an exit story. But 'not cut out for this' is rarely the accurate explanation — more often it points to an approach that isn't working, a skill that hasn't clicked yet, or an environment that isn't supporting your learning. What do you know about why the failures happened? That specific understanding is what makes the difference. I'm also wondering: are you carrying this entirely alone, or do you have support?",
+      "follow_up_questions": [
+        "Do you have a sense of what specifically isn't working in your approach?",
+        "Have you been able to speak with a professor or academic mentor about the pattern?"
+      ],
+      "escalate_to_human": true
+    },
+    {
+      "id": "mh099",
+      "tags": [
+        "stress",
+        "semester_end",
+        "relief"
+      ],
+      "emotion": "relief",
+      "severity": "low",
+      "user_input": "Exams are finally done and I feel a huge relief but also strange emptiness after the rush",
+      "response": "That post-exam emptiness is real — your system was in high-activation mode for weeks, and when the pressure releases suddenly, there's often a psychological 'crash' or flatness. It's not ingratitude; it's your nervous system recalibrating. This is also a good moment to rest deliberately and genuinely, not just collapse. What's something you wanted to do but put off during exam season? Give yourself permission to do that this week — not as reward for performance, but as basic maintenance.",
+      "follow_up_questions": [
+        "Is there something you've been looking forward to doing post-exams?",
+        "How are you planning to spend the break?"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "id": "mh100",
+      "tags": [
+        "self_growth",
+        "therapy",
+        "journaling",
+        "reflection"
+      ],
+      "emotion": "curiosity",
+      "severity": "low",
+      "user_input": "I want to understand myself better and grow as a person, where do I start?",
+      "response": "The desire to understand yourself better is one of the most valuable intentions you can have — it underlies almost every meaningful form of growth. Some starting points: (1) Regular journaling — not venting, but reflective: 'what did I feel today and why?' (2) Noticing patterns — what situations consistently trigger strong reactions in you? Those are often the most revealing. (3) Reading psychology — books like 'The Body Keeps the Score,' 'Man's Search for Meaning,' or 'Atomic Habits' can provide useful lenses. (4) Therapy — even a few sessions can reveal patterns invisible from the inside. What area of yourself are you most curious or confused about?",
+      "follow_up_questions": [
+        "What aspect of your behavior or reactions do you find most puzzling?",
+        "Is there a person in your life whose emotional clarity you admire?"
+      ],
+      "escalate_to_human": false
+    }
+  ],
+  "academic": [
+    {
+      "id": "ac001",
+      "tags": [
+        "python",
+        "programming",
+        "beginner",
+        "start"
+      ],
+      "subject": "Python",
+      "user_input": "I am a beginner in Python and don't know where to start",
+      "response": "Welcome to Python — great choice! Clear starting path: (1) Install Python from python.org + VS Code as your editor. (2) Learn basics: variables, data types, if/else, loops, functions — each concept in isolation first. (3) Free resources: Python.org official tutorial, CS50P (Harvard, free), Automate the Boring Stuff (free online). (4) Code every day — even 20 minutes matters. Build a calculator, a guessing game, a to-do list. What specifically are you trying to learn Python for — web, data science, or general programming?"
+    },
+    {
+      "id": "ac002",
+      "tags": [
+        "dsa",
+        "data structures",
+        "algorithms",
+        "interview prep"
+      ],
+      "subject": "DSA",
+      "user_input": "I need to prepare for DSA interviews, where do I start",
+      "response": "DSA interview prep roadmap: Phase 1 (Wk 1-2): Arrays, Strings, Hashmaps. Phase 2 (Wk 3-4): Linked Lists, Stacks, Queues. Phase 3 (Wk 5-6): Trees, BSTs, Heaps. Phase 4 (Wk 7-8): Graphs, BFS/DFS. Phase 5 (Wk 9-12): Dynamic Programming, Sliding Window, Two Pointers. Use NeetCode150 on LeetCode — curated specifically for interviews. Solve each problem yourself first, then watch the explanation. How much time do you have before your interviews?"
+    },
+    {
+      "id": "ac003",
+      "tags": [
+        "machine learning",
+        "AI",
+        "deep learning",
+        "getting started"
+      ],
+      "subject": "Machine Learning",
+      "user_input": "How do I get started with machine learning",
+      "response": "Machine learning path: (1) Prerequisites: Python (NumPy, Pandas, Matplotlib), Linear Algebra basics, Statistics basics. (2) Andrew Ng's Machine Learning Specialization on Coursera — still the gold standard. (3) Scikit-learn for classical ML: regression, classification, clustering. (4) Deep Learning: Fast.ai (practical) or deeplearning.ai for theory. (5) Build projects: house price prediction, sentiment analysis, image classifier. (6) Kaggle competitions for real data practice. What's your Python and math level right now?"
+    },
+    {
+      "id": "ac004",
+      "tags": [
+        "web development",
+        "html",
+        "css",
+        "javascript",
+        "frontend"
+      ],
+      "subject": "Web Development",
+      "user_input": "I want to learn web development from scratch",
+      "response": "Web development path: (1) HTML — structure (1-2 weeks). (2) CSS — styling, learn Flexbox and Grid specifically (2 weeks). (3) JavaScript — DOM manipulation, events, fetch API (4-6 weeks). (4) Git + GitHub — version control from day 1. (5) React or Vue — frontend framework (4 weeks). (6) Optional: Node.js + Express for backend. Best resources: The Odin Project (most complete free curriculum), freeCodeCamp, MDN Web Docs. Build a personal portfolio as your first real project."
+    },
+    {
+      "id": "ac005",
+      "tags": [
+        "calculus",
+        "mathematics",
+        "derivatives",
+        "limits"
+      ],
+      "subject": "Mathematics",
+      "user_input": "I am struggling with calculus, especially derivatives",
+      "response": "Calculus clicks when you understand its core insight: a derivative measures instantaneous rate of change. Learn in order: (1) Limits. (2) Power rule: d/dx(x^n) = nx^(n-1). (3) Product and quotient rules. (4) Chain rule — most important and most used. (5) Applications: optimization, related rates. 3Blue1Brown's Essence of Calculus YouTube series is the best visual intuition anywhere. Which specific part is giving you trouble?"
+    },
+    {
+      "id": "ac006",
+      "tags": [
+        "database",
+        "sql",
+        "queries",
+        "joins"
+      ],
+      "subject": "Database",
+      "user_input": "I need to learn SQL and database management",
+      "response": "SQL learning order: (1) Core queries: SELECT, FROM, WHERE, ORDER BY, LIMIT, DISTINCT. (2) Aggregations: GROUP BY, COUNT, SUM, AVG, HAVING. (3) Joins — spend extra time on INNER JOIN, LEFT JOIN, RIGHT JOIN. (4) Subqueries and CTEs. (5) Indexes — why they matter for performance. (6) Transactions and ACID properties. Practice on SQLZoo.net, Mode Analytics SQL Tutorial, or LeetCode database problems. What database system are you working with?"
+    },
+    {
+      "id": "ac007",
+      "tags": [
+        "java",
+        "oop",
+        "object oriented",
+        "classes"
+      ],
+      "subject": "Java",
+      "user_input": "I need help understanding object oriented programming in Java",
+      "response": "OOP in Java rests on four pillars: (1) Encapsulation — bundling data and methods in classes; private/public access modifiers control what's exposed. (2) Inheritance — child class extends parent with extends. (3) Polymorphism — same method name, different behavior depending on object type. (4) Abstraction — hiding complexity behind abstract classes and interfaces. Build a project using all four — a banking system is the classic example. Which pillar is most confusing?"
+    },
+    {
+      "id": "ac008",
+      "tags": [
+        "time management",
+        "study schedule",
+        "plan",
+        "organize"
+      ],
+      "subject": "Study Skills",
+      "user_input": "How do I manage my time better as a student",
+      "response": "Effective time management: (1) Time-blocking — assign specific tasks to specific time slots; vague plans fail. (2) Weekly review — every Sunday, plan the coming week with deadlines visible. (3) Eat the frog — do the hardest task first when energy is highest. (4) Pomodoro technique — 25 min focus + 5 min break. (5) 80% planning rule — plan 80% of your time, leave 20% as buffer. (6) One trusted system — Notion, Todoist, Google Calendar, or paper; consistency matters more than which tool."
+    },
+    {
+      "id": "ac009",
+      "tags": [
+        "operating systems",
+        "linux",
+        "kernel",
+        "processes"
+      ],
+      "subject": "Operating Systems",
+      "user_input": "I don't understand operating systems, can you explain the basics",
+      "response": "An OS manages hardware resources and provides services for programs. Core concepts: (1) Process Management — context switching and scheduling algorithms (FCFS, Round Robin, Priority). (2) Memory Management — RAM allocation, virtual memory, paging. (3) File System — how data is stored and retrieved. (4) I/O Management — device drivers, interrupt handling. (5) Concurrency — threads, critical sections, deadlocks. Best free resource: OSTEP (Operating Systems: Three Easy Pieces) — free online. What topic is confusing you?"
+    },
+    {
+      "id": "ac010",
+      "tags": [
+        "networking",
+        "computer networks",
+        "tcp ip",
+        "protocols"
+      ],
+      "subject": "Networking",
+      "user_input": "How does computer networking work",
+      "response": "The TCP/IP stack has 4 layers — Application, Transport, Internet, Network Access. Key concepts: (1) IP addressing and subnetting. (2) TCP vs UDP — reliable connection vs fast connectionless. (3) HTTP/HTTPS — how browsers and servers communicate. (4) DNS — how domain names resolve to IP addresses. (5) Routing — how packets find their way across networks. Computer Networking: Top-Down Approach by Kurose and Ross is the definitive textbook. What's your goal — exam prep or general understanding?"
+    },
+    {
+      "id": "ac011",
+      "tags": [
+        "research paper",
+        "writing",
+        "thesis",
+        "structure"
+      ],
+      "subject": "Research Writing",
+      "user_input": "I need to write a research paper and don't know how to structure it",
+      "response": "Standard research paper structure: (1) Abstract — 150-250 words, write this last. (2) Introduction — background, problem statement, motivation, your contribution. (3) Literature Review — what others have done and the gap you're filling. (4) Methodology — exactly how you did your study. (5) Results — what you found, with data and figures. (6) Discussion — interpret results, address limitations. (7) Conclusion — summary and future work. (8) References. Pro tip: write Methodology and Results first. What's your paper's topic?"
+    },
+    {
+      "id": "ac012",
+      "tags": [
+        "linear algebra",
+        "matrices",
+        "vectors",
+        "eigenvalues"
+      ],
+      "subject": "Mathematics",
+      "user_input": "I am confused about linear algebra, matrices and vectors",
+      "response": "Linear algebra is abstract until you think geometrically. Vectors are arrows in space with direction and magnitude. Matrices are transformations — they rotate, scale, shear, or reflect vectors. Key concepts: (1) Matrix multiplication — composing two transformations. (2) Determinant — zero determinant means no inverse. (3) Eigenvalues/eigenvectors — what directions does this transformation leave unchanged? Critical for ML. (4) Dot product — measures alignment. 3Blue1Brown's Essence of Linear Algebra on YouTube is the single best resource for intuition."
+    },
+    {
+      "id": "ac013",
+      "tags": [
+        "git",
+        "github",
+        "version control",
+        "branches"
+      ],
+      "subject": "Tools",
+      "user_input": "How do I use Git and GitHub properly",
+      "response": "Core Git workflow: (1) git init or git clone url. (2) git add . — stage changes. (3) git commit -m clear message. (4) git push. (5) git pull. Essential concepts: branches (work on features separately), merge (combine branches), pull requests (propose changes for review). Standard team workflow: create feature branch → make changes → commit frequently → push → open PR → get reviewed → merge. Never commit directly to main in team projects."
+    },
+    {
+      "id": "ac014",
+      "tags": [
+        "placement",
+        "campus placement",
+        "interview",
+        "job"
+      ],
+      "subject": "Career Prep",
+      "user_input": "How do I prepare for campus placements",
+      "response": "Campus placement prep pillars: (1) Technical: DSA (NeetCode150), OOP, DBMS, OS, Computer Networks, your primary language deeply. (2) Aptitude/Reasoning: Quantitative, Verbal, Logical — IndiaBix or RS Aggarwal. (3) HR/Communication: Tell me about yourself (2-min story), Why this company?, behavioral questions using STAR format. Resume: 1 page, ATS-friendly, quantified achievements. Build 2-3 projects on GitHub. Start 3 months before placement season. Which pillar needs the most work?"
+    },
+    {
+      "id": "ac015",
+      "tags": [
+        "project ideas",
+        "final year project",
+        "capstone",
+        "fyp"
+      ],
+      "subject": "Project Ideas",
+      "user_input": "I need ideas for my final year project",
+      "response": "Strong final year projects combine a real problem, modern tech, and a demo-able system. By domain: AI/ML: fake news detection with transformers, crop disease prediction from images, sign language-to-text translator, emotion-based music recommendation. Web/App: peer tutoring platform, mental health journaling app, campus resource navigator. Cybersecurity: phishing URL classifier, network intrusion detection. NLP: multilingual chatbot, automated essay feedback. Best projects have: a clearly stated problem, a dataset, a working prototype, a comparison to a baseline. What domain interests you most?"
+    },
+    {
+      "id": "ac016",
+      "tags": [
+        "exam tips",
+        "studying",
+        "memory",
+        "active recall"
+      ],
+      "subject": "Study Skills",
+      "user_input": "How do I study effectively and remember things better during exams",
+      "response": "Effective studying is about active recall and spaced repetition, not passive re-reading. Proven techniques: (1) Active recall — close notes and retrieve from memory. (2) Spaced repetition — review at increasing intervals (use Anki). (3) Feynman technique — explain a concept simply; gaps reveal gaps in understanding. (4) Interleaving — mix subjects rather than studying one for hours. (5) Past papers — closest proxy to the actual exam. Avoid highlighting and re-reading — they feel productive but produce little retention. How many days until your exam?"
+    },
+    {
+      "id": "ac017",
+      "tags": [
+        "c programming",
+        "pointers",
+        "memory",
+        "segfault"
+      ],
+      "subject": "C Programming",
+      "user_input": "I am confused about pointers in C programming",
+      "response": "Pointers store a memory address. int x = 5; int *ptr = &x — ptr holds the address of x. *ptr dereferences the pointer, giving you the value (5). Why they matter: (1) Dynamic memory allocation with malloc/free. (2) Passing variables by reference. (3) Arrays in C are fundamentally pointers. (4) Building data structures like linked lists. Mental model: RAM is a long row of numbered boxes. A pointer is a note saying the value you want is in box 1042. Common mistake: dereferencing a NULL pointer causes a segfault. What specific pointer scenario is confusing you?"
+    },
+    {
+      "id": "ac018",
+      "tags": [
+        "cloud computing",
+        "aws",
+        "devops",
+        "deployment"
+      ],
+      "subject": "Cloud Computing",
+      "user_input": "What is cloud computing and how do I learn AWS",
+      "response": "Cloud computing uses remote servers for computing, storage, and networking instead of local hardware. Learning path: (1) Core concepts: regions, availability zones, IaaS/PaaS/SaaS, shared responsibility model. (2) Key services: EC2 (virtual machines), S3 (object storage), RDS (managed databases), Lambda (serverless), IAM. (3) AWS free tier — create an account and experiment at zero cost. (4) AWS Cloud Practitioner certification (CLF-C02) — great entry point. (5) Stephane Maarek's Udemy courses are excellent. Where are you in your cloud journey?"
+    },
+    {
+      "id": "ac019",
+      "tags": [
+        "statistics",
+        "probability",
+        "data science",
+        "distributions"
+      ],
+      "subject": "Statistics",
+      "user_input": "I need to understand statistics for data science",
+      "response": "Statistics is the language of data science. Essential topics: (1) Descriptive stats: mean, median, mode, variance, standard deviation, IQR. (2) Probability: conditional probability, Bayes' theorem — critical for ML. (3) Distributions: Normal (most important), Binomial, Poisson. (4) Hypothesis testing: p-values, t-tests, chi-square tests, Type I/II errors. (5) Correlation vs causation — most important critical thinking concept in data. (6) Regression: the math behind the most common ML algorithms. StatQuest YouTube (Josh Starmer) is outstanding. What specific topic do you need?"
+    },
+    {
+      "id": "ac020",
+      "tags": [
+        "communication skills",
+        "soft skills",
+        "presentation",
+        "speaking"
+      ],
+      "subject": "Soft Skills",
+      "user_input": "How can I improve my communication and presentation skills",
+      "response": "Communication skills are often more career-defining than technical skills. To improve: (1) Write daily — clear writing reflects clear thinking. (2) Join Toastmasters or your college's public speaking club. (3) Record yourself speaking and watch it back — uncomfortable but the fastest feedback loop. (4) Structure every communication: Problem → Solution → Impact. (5) Listen actively — communication is 50% listening. For technical presentations: always start with why it matters before how it works. What context are you preparing for?"
+    },
+    {
+      "id": "ac021",
+      "tags": [
+        "recursion",
+        "recursive",
+        "base case",
+        "stack"
+      ],
+      "subject": "Programming",
+      "user_input": "I don't understand recursion, can you explain it simply",
+      "response": "Recursion is a function that calls itself with a smaller version of the problem until it reaches a base case (stopping condition). Two rules: every recursive function must have (1) a base case that stops recursion, and (2) a recursive call that moves toward the base case. Classic example: factorial(n) = n * factorial(n-1); base case: factorial(0) = 1. Mental model: each function call adds a plate to a stack; when the base case is reached, plates are removed one by one. Always write the base case first."
+    },
+    {
+      "id": "ac022",
+      "tags": [
+        "dynamic programming",
+        "dp",
+        "memoization",
+        "optimization"
+      ],
+      "subject": "Algorithms",
+      "user_input": "I struggle with dynamic programming problems",
+      "response": "DP = recursion + memoization (top-down) or tabulation (bottom-up). Framework: (1) Identify overlapping subproblems and optimal substructure. (2) Define state — what parameters change between subproblems? (3) Identify recurrence relation. (4) Identify base cases. Classic problems to master in order: Fibonacci → climbing stairs → coin change → longest common subsequence → 0/1 knapsack → edit distance. Understand each solution completely before moving on. Neetcode's DP playlist on YouTube is excellent. Which problem type is hardest for you?"
+    },
+    {
+      "id": "ac023",
+      "tags": [
+        "sorting",
+        "sorting algorithms",
+        "merge sort",
+        "quick sort"
+      ],
+      "subject": "Algorithms",
+      "user_input": "Can you explain the main sorting algorithms and their complexities",
+      "response": "Core sorting algorithms: (1) Bubble Sort: O(n^2) — pedagogical only. (2) Selection Sort: O(n^2). (3) Insertion Sort: O(n^2) worst case, O(n) best case for nearly-sorted data. (4) Merge Sort: O(n log n) guaranteed; divide-and-conquer; stable sort; extra O(n) space. (5) Quick Sort: O(n log n) average; in-place; fastest in practice. (6) Heap Sort: O(n log n); in-place; not stable. For interviews: know Merge Sort and Quick Sort cold. Python's built-in sort uses Timsort which is O(n log n). What context is this for?"
+    },
+    {
+      "id": "ac024",
+      "tags": [
+        "graphs",
+        "bfs",
+        "dfs",
+        "shortest path",
+        "graph algorithms"
+      ],
+      "subject": "DSA",
+      "user_input": "I am confused about graph algorithms, BFS and DFS",
+      "response": "Core graph algorithms: (1) BFS (Breadth-First Search) — explores level by level using a queue; used for shortest path in unweighted graphs. (2) DFS (Depth-First Search) — explores as deep as possible using a stack or recursion; used for cycle detection, topological sort. (3) Dijkstra's — shortest path in weighted graphs (no negative edges). (4) Bellman-Ford — handles negative edges. (5) Topological Sort — ordering tasks with dependencies. Always check if a node is visited before adding to queue/stack to avoid infinite loops."
+    },
+    {
+      "id": "ac025",
+      "tags": [
+        "nlp",
+        "natural language processing",
+        "text",
+        "transformers"
+      ],
+      "subject": "NLP",
+      "user_input": "I want to learn Natural Language Processing",
+      "response": "NLP learning path: (1) Python NLP tools: NLTK and spaCy for tokenization, POS tagging, NER. (2) Text preprocessing: tokenization, stopword removal, stemming, lemmatization. (3) Classical approaches: Bag of Words, TF-IDF, Naive Bayes classifiers. (4) Word embeddings: Word2Vec, GloVe — dense vector representations capturing semantic meaning. (5) Transformers: understand the attention mechanism, then BERT (encoder) and GPT (decoder) architectures. (6) HuggingFace library — makes using pre-trained models accessible in 5 lines of code. What NLP application are you interested in building?"
+    },
+    {
+      "id": "ac026",
+      "tags": [
+        "big o",
+        "time complexity",
+        "space complexity",
+        "algorithm analysis"
+      ],
+      "subject": "Algorithms",
+      "user_input": "I don't understand Big O notation and time complexity",
+      "response": "Big O describes how an algorithm's runtime grows as input size n grows. Key complexities: O(1) constant (dictionary lookup), O(log n) logarithmic (binary search), O(n) linear (linear search), O(n log n) linearithmic (merge sort), O(n^2) quadratic (nested loops over same data), O(2^n) exponential (recursion without memoization). Rules: drop constants, drop non-dominant terms, nested loops multiply. Always state time AND space complexity in interviews."
+    },
+    {
+      "id": "ac027",
+      "tags": [
+        "machine learning",
+        "overfitting",
+        "regularization",
+        "model tuning"
+      ],
+      "subject": "Machine Learning",
+      "user_input": "My machine learning model is overfitting, how do I fix it",
+      "response": "Overfitting means your model learned training data too well — performs well on training data but poorly on new data. Fixes in order: (1) Get more training data. (2) Reduce model complexity. (3) Regularization: L1 (Lasso) or L2 (Ridge). (4) Dropout (neural nets). (5) Cross-validation — k-fold CV for honest performance estimates. (6) Early stopping. (7) Feature selection — remove noisy features. Always split data into train/validation/test first. What model and task are you working on?"
+    },
+    {
+      "id": "ac028",
+      "tags": [
+        "python advanced",
+        "decorators",
+        "generators",
+        "functional"
+      ],
+      "subject": "Python",
+      "user_input": "What are Python decorators and how do they work",
+      "response": "Decorators are functions that modify other functions. Syntax: @decorator_name above a function definition. Under the hood, @my_decorator on def foo() is equivalent to foo = my_decorator(foo). Common uses: timing functions, logging, authentication checks, caching results. Built-in decorators to know: @staticmethod, @classmethod, @property. Always use functools.wraps inside your decorator to preserve the wrapped function's metadata. Would you like a complete walkthrough example?"
+    },
+    {
+      "id": "ac029",
+      "tags": [
+        "api",
+        "rest api",
+        "backend",
+        "http methods"
+      ],
+      "subject": "Web Development",
+      "user_input": "How do I build a REST API",
+      "response": "REST APIs are the standard for web communication. Core concepts: (1) HTTP methods: GET (retrieve), POST (create), PUT/PATCH (update), DELETE (remove). (2) Resources — everything is a noun: /users, /products. (3) Status codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, 500 Server Error. (4) JSON as the data format. Building with Python: FastAPI (modern, fast, automatic docs) or Flask. Essential practices: validate inputs, use JWT for authentication, document with Swagger/OpenAPI."
+    },
+    {
+      "id": "ac030",
+      "tags": [
+        "tensorflow",
+        "pytorch",
+        "neural network",
+        "deep learning framework"
+      ],
+      "subject": "Deep Learning",
+      "user_input": "Should I learn TensorFlow or PyTorch for deep learning",
+      "response": "For most students in 2025, PyTorch is the better choice. PyTorch is now dominant in research, easier to debug with its dynamic computation graph, and increasingly used in production. TensorFlow/Keras is still widely used in production ML systems. Recommendation: learn PyTorch first for concepts and research; add TensorFlow if your target job specifically requires it. Start with: PyTorch tutorials → Deep Learning with PyTorch (free book) → Fast.ai course → build a project. What kind of deep learning interests you?"
+    },
+    {
+      "id": "ac031",
+      "tags": [
+        "docker",
+        "containers",
+        "devops",
+        "deployment"
+      ],
+      "subject": "DevOps",
+      "user_input": "What is Docker and why should I learn it",
+      "response": "Docker packages your application and all its dependencies into a portable, isolated container. Key concepts: Container (lightweight isolated environment), Image (blueprint for a container), Dockerfile (instructions to build an image), docker run (starts a container), docker-compose (orchestrates multiple containers). Why learn it: every serious software job expects Docker familiarity; it solves real deployment problems; it's used in CI/CD pipelines. Start with the official Docker Get Started tutorial — 30 minutes, very well written."
+    },
+    {
+      "id": "ac032",
+      "tags": [
+        "data analysis",
+        "pandas",
+        "data science",
+        "eda"
+      ],
+      "subject": "Data Science",
+      "user_input": "How do I do data analysis with Python",
+      "response": "Python data analysis stack: (1) Pandas — load data (read_csv), inspect it (head, info, describe), clean it (dropna, fillna), filter rows (loc, iloc), group data (groupby + agg), and merge datasets. (2) NumPy — numerical operations and vectorized computation. (3) Matplotlib and Seaborn — visualization; master a few chart types (line, bar, scatter, histogram, heatmap). (4) Jupyter Notebooks — the standard exploration environment. Workflow: Load → Inspect → Clean → Explore → Model → Communicate. The Titanic dataset on Kaggle is the classic starting project."
+    },
+    {
+      "id": "ac033",
+      "tags": [
+        "internship",
+        "resume",
+        "linkedin",
+        "job application"
+      ],
+      "subject": "Career Prep",
+      "user_input": "How do I get an internship as a student",
+      "response": "Getting internships is systematic: (1) Resume — 1 page, clean format, quantified achievements, relevant projects prominent. (2) LinkedIn — complete profile, connect with seniors from your college. (3) Applications — apply broadly (50+); quantity matters alongside quality. (4) Referrals — highest conversion rate; reach out to alumni respectfully. (5) Technical prep — DSA for product companies, domain knowledge for others. (6) Timelines — most companies open summer applications in Aug-Oct. What year are you in and what domain are you targeting?"
+    },
+    {
+      "id": "ac034",
+      "tags": [
+        "open source",
+        "contribute",
+        "github",
+        "community"
+      ],
+      "subject": "Career Dev",
+      "user_input": "How do I start contributing to open source projects",
+      "response": "Open source contributions are one of the best resume differentiators. Start: (1) Find projects with GitHub's good first issue label, or tools you already use. (2) Start small: fix a typo in documentation, improve a README, fix a small bug. (3) Read CONTRIBUTING.md before anything. (4) Be patient with reviews — maintainers are volunteers. (5) Consistent contribution to one project beats one-off PRs to many. Good projects for beginners: scikit-learn, pandas, freeCodeCamp. What tech stack are you most comfortable with?"
+    },
+    {
+      "id": "ac035",
+      "tags": [
+        "competitive programming",
+        "cp",
+        "codeforces",
+        "competitive coding"
+      ],
+      "subject": "Competitive Programming",
+      "user_input": "How do I get better at competitive programming",
+      "response": "Competitive programming improvement: (1) Start: Codeforces Div 4 and Div 3 contests — solve A and B problems consistently first. (2) Core topics in order: basic math, sorting/searching, two pointers, sliding window, prefix sums, greedy algorithms, recursion, basic DP. (3) Practice topics specifically: after each contest, solve problems you couldn't finish. (4) Read editorial solutions — teaches techniques you wouldn't discover alone. (5) Consistency beats intensity: 1 hour daily beats 7 hours on Sunday. What's your current experience level?"
+    },
+    {
+      "id": "ac036",
+      "tags": [
+        "system design",
+        "scalability",
+        "architecture",
+        "distributed systems"
+      ],
+      "subject": "System Design",
+      "user_input": "How do I learn system design for tech interviews",
+      "response": "System design interview framework: (1) Clarify requirements — functional (what it does) and non-functional (scale, latency, availability). (2) Estimate scale — DAU, read/write ratio, storage needs. (3) High-level design — clients, load balancer, app servers, database, cache, CDN. (4) Deep dive — database choice (SQL vs NoSQL), caching strategy (Redis), message queues (Kafka). (5) Identify bottlenecks and solutions. Key concepts: horizontal vs vertical scaling, CAP theorem, consistent hashing. Designing Data-Intensive Applications by Kleppmann is the bible."
+    },
+    {
+      "id": "ac037",
+      "tags": [
+        "testing",
+        "unit tests",
+        "pytest",
+        "tdd"
+      ],
+      "subject": "Software Engineering",
+      "user_input": "How do I write tests for my Python code",
+      "response": "Testing separates professional code from student code. Start with pytest — the standard Python testing framework. Basic pattern: def test_function_name(): assert my_function(input) == expected_output. Test categories: Unit tests (test one function in isolation), Integration tests (test that components work together), Functional tests (test complete user flows). TDD: write the test first, then write code to make it pass. Key practices: test edge cases (empty input, null, max values), test failure cases, aim for each function to be independently testable."
+    },
+    {
+      "id": "ac038",
+      "tags": [
+        "mobile development",
+        "flutter",
+        "android",
+        "app development"
+      ],
+      "subject": "Mobile Dev",
+      "user_input": "I want to learn mobile app development, where do I start",
+      "response": "Mobile development options in 2025: (1) Flutter (Dart) — Google's cross-platform framework; one codebase for iOS, Android, web, desktop. Best choice for most beginners. (2) React Native (JavaScript) — good if you already know React/JS. (3) Android native (Kotlin) — best performance for Android-only apps. Recommendation: Flutter. Path: Dart basics (3-4 days) → Flutter widgets → state management (Provider or Riverpod) → HTTP/APIs → persistence → deploy. The official Flutter tutorial is excellent. What type of app do you want to build?"
+    },
+    {
+      "id": "ac039",
+      "tags": [
+        "agile",
+        "scrum",
+        "project management",
+        "software process"
+      ],
+      "subject": "Software Engineering",
+      "user_input": "What is Agile and Scrum methodology",
+      "response": "Agile prioritizes flexibility, continuous delivery, and collaboration. In Scrum: (1) Sprints — fixed 1-2 week work cycles. (2) Product Backlog — prioritized list of all features. (3) Sprint Planning — select what to build this sprint. (4) Daily Standup — 15 minutes: what I did, what I'll do, any blockers. (5) Sprint Review — demo working software. (6) Retrospective — what to improve next sprint. Roles: Product Owner, Scrum Master, Development Team. Key principle: working software over comprehensive documentation. Virtually all software companies use Agile."
+    },
+    {
+      "id": "ac040",
+      "tags": [
+        "linux",
+        "command line",
+        "terminal",
+        "bash"
+      ],
+      "subject": "Linux/Tools",
+      "user_input": "How do I learn Linux and the command line",
+      "response": "Linux command line fundamentals: Navigation: ls, cd, pwd, mkdir, rm, cp, mv. File operations: cat, less, head, tail, grep (search in files), find (find files), wc (word/line count). Permissions: chmod, chown. Process management: ps, top, kill. Text processing: sed, awk — powerful for data manipulation. Pipes: | chains commands — cat file | grep error | head -20 is a common real-world pattern. Practice: use Linux via WSL2 on Windows, dual boot, or a free cloud instance. Over the Wire: Bandit (overthewire.org) is a gamified way to learn."
+    },
+    {
+      "id": "ac041",
+      "tags": [
+        "design patterns",
+        "solid principles",
+        "clean code",
+        "software architecture"
+      ],
+      "subject": "Software Engineering",
+      "user_input": "What are software design patterns and why do they matter",
+      "response": "Design patterns are proven, reusable solutions to commonly occurring software design problems. Categories: (1) Creational: Singleton, Factory, Builder. (2) Structural: Adapter (makes incompatible interfaces work), Decorator (adds behavior dynamically), Facade (simplified interface to complex system). (3) Behavioral: Observer (event listener pattern), Strategy (interchangeable algorithms), Command (encapsulates a request as an object). SOLID principles underpin clean OOP code. Which pattern do you want to understand first?"
+    },
+    {
+      "id": "ac042",
+      "tags": [
+        "entrepreneurship",
+        "startup",
+        "idea",
+        "product"
+      ],
+      "subject": "Career Dev",
+      "user_input": "I have an idea for a startup, how do I start",
+      "response": "Starting with an idea is exciting — validating it before building is the step most first-time founders skip. Framework: (1) Problem first — talk to 10 potential users before writing code. (2) Validate before building — build a landing page, run a survey. (3) MVP — the minimum that proves your core hypothesis; usually much smaller than you think. (4) Business model — how will it make money? Subscription, transaction fee, freemium? (5) Resources: The Lean Startup by Eric Ries, Y Combinator Startup School (free online). What problem are you trying to solve?"
+    },
+    {
+      "id": "ac043",
+      "tags": [
+        "interview",
+        "technical interview",
+        "coding interview",
+        "approach"
+      ],
+      "subject": "Career Prep",
+      "user_input": "How should I approach a technical coding interview",
+      "response": "Technical interview framework: (1) Clarify — ask questions about input types, edge cases, constraints. 2 minutes here saves 10 minutes of wrong solution. (2) Think out loud — interviewers want your reasoning. (3) Start with brute force — state it clearly even if it's O(n^2). (4) Optimize — talk through better approaches before implementing. (5) Code cleanly — meaningful variable names. (6) Test — trace through your code with example, then edge cases. (7) State time and space complexity at the end. Common mistakes: jumping to code without understanding the problem, silently struggling."
+    },
+    {
+      "id": "ac044",
+      "tags": [
+        "blockchain",
+        "web3",
+        "smart contracts",
+        "decentralized"
+      ],
+      "subject": "Blockchain",
+      "user_input": "What is blockchain and how does it work",
+      "response": "Blockchain is a distributed ledger replicated across many nodes with no central authority. Architecture: (1) Blocks contain transaction data, a timestamp, and a cryptographic hash of the previous block — creating the chain. (2) Decentralization — consensus mechanisms (Proof of Work, Proof of Stake) validate transactions. (3) Immutability — changing one block requires recalculating all subsequent blocks. (4) Smart contracts (Ethereum) — self-executing code stored on the blockchain. Use cases: supply chain tracking, digital identity, voting systems. The Bitcoin whitepaper (9 pages) is still the clearest explanation."
+    },
+    {
+      "id": "ac045",
+      "tags": [
+        "cybersecurity",
+        "ethical hacking",
+        "security",
+        "vulnerabilities"
+      ],
+      "subject": "Cybersecurity",
+      "user_input": "I want to learn cybersecurity and ethical hacking",
+      "response": "Cybersecurity learning path: (1) Foundations: Networking (TCP/IP, DNS, HTTP), Linux command line, Python scripting. (2) Security concepts: CIA triad, authentication methods, common vulnerabilities (OWASP Top 10). (3) Tools: Nmap (network scanning), Wireshark (packet analysis), Metasploit (exploitation framework), Burp Suite (web app testing). (4) Legal practice: TryHackMe (beginner-friendly), HackTheBox (more advanced). (5) Certifications: CompTIA Security+, CEH, OSCP. Critical rule: only test systems you own or have explicit written permission to test. What area interests you most?"
+    },
+    {
+      "id": "ac046",
+      "tags": [
+        "regex",
+        "regular expressions",
+        "pattern matching",
+        "string parsing"
+      ],
+      "subject": "Programming",
+      "user_input": "How do regular expressions work",
+      "response": "Regular expressions match text patterns. Core syntax: . matches any character, * means zero or more, + means one or more, ? means zero or one, ^ is start of string, $ is end, [abc] matches a/b/c, \\d matches a digit, \\w matches a word character, \\s matches whitespace, {n,m} matches between n and m times. In Python: import re; re.search(pattern, string) finds a match; re.findall returns all matches; re.sub replaces matches. Practice at regex101.com — it explains each part of your regex in real-time. What pattern are you trying to match?"
+    },
+    {
+      "id": "ac047",
+      "tags": [
+        "probability",
+        "bayes",
+        "conditional probability",
+        "statistics"
+      ],
+      "subject": "Mathematics",
+      "user_input": "I am struggling with probability and conditional probability",
+      "response": "Probability answers how likely is something? Core rules: (1) P(A) is between 0 and 1. (2) Addition rule: P(A or B) = P(A) + P(B) - P(A and B). (3) Conditional probability: P(A|B) = probability of A given B occurred = P(A and B) / P(B). (4) Bayes theorem: P(A|B) = P(B|A) × P(A) / P(B) — reverses conditional probability; crucial for ML. Intuition for Bayes: if a test is 99% accurate but the disease is 1 in 1000 people, a positive test result is probably a false positive — base rates matter enormously. Which specific concept is hardest?"
+    },
+    {
+      "id": "ac048",
+      "tags": [
+        "study group",
+        "group study",
+        "collaboration",
+        "team study"
+      ],
+      "subject": "Study Skills",
+      "user_input": "How do I study more effectively with a group",
+      "response": "Group study only works if structured. High-impact formats: (1) Teach-back — each person explains one concept to the group; teaching is the deepest form of learning. (2) Problem-solving — each person attempts a problem independently first, then compare approaches. (3) Quiz each other — take turns asking questions from the material. (4) Divide and conquer — split topics, each person becomes the expert and teaches their section. Avoid sitting together with everyone on their own laptop passively. Ideal group size: 3-4 people. Meet with a clear agenda and time limit."
+    },
+    {
+      "id": "ac049",
+      "tags": [
+        "data science project",
+        "kaggle",
+        "real world",
+        "portfolio project"
+      ],
+      "subject": "Data Science",
+      "user_input": "What are some good data science projects for beginners to build",
+      "response": "Strong beginner data science projects: (1) Titanic survival prediction — classic binary classification, great for learning scikit-learn. (2) House price prediction — regression, feature engineering. (3) Movie recommendation system — collaborative filtering, intro to recommendation systems. (4) Twitter sentiment analysis — NLP, text preprocessing. (5) COVID-19 data analysis and visualization — real dataset, time series. (6) Customer churn prediction — imbalanced classification. For each: get data from Kaggle, do EDA first, build a baseline model, then improve it. Document in a Jupyter Notebook and push to GitHub."
+    },
+    {
+      "id": "ac050",
+      "tags": [
+        "microservices",
+        "architecture",
+        "monolith",
+        "system design"
+      ],
+      "subject": "System Design",
+      "user_input": "What is microservices architecture and when should I use it",
+      "response": "Microservices is an architectural style where an application is built as a collection of small, independent services, each responsible for one business capability. Advantages: independent deployment, technology flexibility per service, fault isolation, team autonomy. Disadvantages: distributed system complexity, network latency, data consistency challenges, operational overhead. When to use: large teams, clear service boundaries, independent scaling requirements. When NOT to use: small teams, early-stage products, unclear domain boundaries. Start with a monolith, extract services only when you feel the pain points. Netflix and Amazon started as monoliths too."
+    }
+  ]
+}

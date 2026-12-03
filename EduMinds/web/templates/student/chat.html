@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block page_title %}{{ 'AI Counselor' if chat_type=='counselor' else 'AI Mentor' }}{% endblock %}
+{% block content %}
+<div class="flex flex-col h-full">
+
+  <!-- Tab bar -->
+  <div class="px-6 py-3 border-b border-ink-700 flex items-center gap-3 shrink-0">
+    <div class="flex items-center gap-1 bg-ink-800 rounded-lg p-1 text-xs">
+      <a href="{{ url_for('student.ai_counselor') }}"
+        class="px-3 py-1.5 rounded-md transition {{ 'bg-brand-500 text-slate-100 shadow-glow' if chat_type=='counselor' else 'text-slate-300 hover:text-slate-100' }}">
+        🤖 Counselor
+      </a>
+      <a href="{{ url_for('student.chat', chat_type='mentor') }}"
+        class="px-3 py-1.5 rounded-md transition {{ 'bg-brand-500 text-slate-100 shadow-glow' if chat_type=='mentor' else 'text-slate-300 hover:text-slate-100' }}">
+        🎓 Mentor
+      </a>
+    </div>
+
+    <div class="ml-auto flex items-center gap-3">
+      <!-- Clear -->
+      <button onclick="clearChat('{{ chat_type }}')"
+        class="text-xs text-slate-500 hover:text-red-400 transition">Clear</button>
+    </div>
+  </div>
+
+  <!-- Chat log -->
+  <div id="chatLog" class="flex-1 overflow-y-auto px-4 md:px-10 py-6 space-y-4 scroll-smooth">
+    {% if not history %}
+    <div class="text-center text-sm text-slate-400 py-16 select-none">
+      <div class="text-4xl mb-3">{{ '🤖' if chat_type=='counselor' else '🎓' }}</div>
+      <div class="font-medium text-slate-300">{{ 'AI Counselor' if chat_type=='counselor' else 'AI Mentor' }}</div>
+      <div class="text-xs mt-1 text-slate-500">Start the conversation — I'm here to help.</div>
+    </div>
+    {% endif %}
+    {% for m in history %}
+    <div class="flex {{ 'justify-end' if m['role']=='user' else 'justify-start' }} animate-fade-up">
+      {% if m['role'] != 'user' %}
+      <div class="h-7 w-7 shrink-0 rounded-full bg-brand-600 grid place-items-center text-xs mr-2 mt-0.5">
+        {{ '🤖' if chat_type=='counselor' else '🎓' }}
+      </div>
+      {% endif %}
+      <div class="max-w-[78%] md:max-w-[62%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed
+                    {{ 'bg-brand-500 text-slate-100 rounded-br-none' if m['role']=='user'
+                       else 'bg-ink-800 border border-ink-700 text-slate-100 rounded-bl-none' }}">
+        {{ m['message'] }}
+      </div>
+      {% if m['role'] == 'user' %}
+      <div
+        class="h-7 w-7 shrink-0 rounded-full bg-ink-600 grid place-items-center text-xs ml-2 mt-0.5 font-bold uppercase">
+        {{ (session.get('username') or 'U')[0] }}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- Typing indicator (hidden by default) -->
+    <div id="typingIndicator" class="hidden flex justify-start animate-fade-up">
+      <div class="h-7 w-7 shrink-0 rounded-full bg-brand-600 grid place-items-center text-xs mr-2 mt-0.5">
+        {{ '🤖' if chat_type=='counselor' else '🎓' }}
+      </div>
+      <div class="bg-ink-800 border border-ink-700 rounded-2xl rounded-bl-none px-4 py-3 flex items-center gap-1.5">
+        <span class="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:0ms"></span>
+        <span class="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:150ms"></span>
+        <span class="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:300ms"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crisis banner (hidden by default) -->
+  <div id="crisisBanner"
+    class="hidden mx-4 mb-2 rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-2.5 text-xs text-red-300 flex items-center gap-2">
+    <span>🚨</span>
+    <span>If you're in crisis, please reach out to a trusted adult or call a helpline immediately. You matter.</span>
+    <button onclick="document.getElementById('crisisBanner').classList.add('hidden')"
+      class="ml-auto text-red-400 hover:text-red-200">✕</button>
+  </div>
+
+  <!-- Input bar -->
+  <div class="border-t border-ink-700 p-3 md:p-4 shrink-0">
+    <div class="max-w-3xl mx-auto flex items-end gap-2 bg-ink-800 border border-ink-600 rounded-2xl p-2
+                focus-within:ring-2 focus-within:ring-brand-500/50 transition">
+      
+      <textarea id="chatInput" rows="1" placeholder="Type your message…"
+        class="flex-1 bg-transparent resize-none px-2 py-2 text-sm focus:outline-none placeholder:text-slate-500 max-h-40"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
+
+      <button onclick="sendMessage()"
+        class="h-9 w-9 rounded-xl bg-brand-500 hover:bg-brand-400 grid place-items-center text-slate-100 shadow-glow transition shrink-0">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+        </svg>
+      </button>
+    </div>
+    <div class="text-[11px] text-slate-500 text-center mt-2">Enter to send · Shift+Enter for newline</div>
+  </div>
+</div>
+
+<script>
+  const CHAT_TYPE = "{{ chat_type }}";
+
+  // ── Scroll helpers ────────────────────────────────────────────────────────
+  function scrollToBottom(smooth) {
+    const log = document.getElementById('chatLog');
+    log.scrollTo({ top: log.scrollHeight, behavior: smooth ? 'smooth' : 'instant' });
+  }
+  scrollToBottom(false);
+
+  // ── Message rendering ─────────────────────────────────────────────────────
+  function appendMessage(role, text) {
+    const log = document.getElementById('chatLog');
+    const placeholder = log.querySelector('.text-center.py-16');
+    if (placeholder) placeholder.remove();
+
+    const wrap = document.createElement('div');
+    wrap.className = 'flex animate-fade-up ' + (role === 'user' ? 'justify-end' : 'justify-start');
+
+    const isUser = role === 'user';
+    const avatarHtml = isUser
+      ? `<div class="h-7 w-7 shrink-0 rounded-full bg-ink-600 grid place-items-center text-xs ml-2 mt-0.5 font-bold uppercase">{{ (session.get('username') or 'U')[0] }}</div>`
+      : `<div class="h-7 w-7 shrink-0 rounded-full bg-brand-600 grid place-items-center text-xs mr-2 mt-0.5">{{ '🤖' if chat_type=='counselor' else '🎓' }}</div>`;
+
+    const bubbleClass = isUser
+      ? 'bg-brand-500 text-slate-100 rounded-br-none'
+      : 'bg-ink-800 border border-ink-700 text-slate-100 rounded-bl-none';
+
+    wrap.innerHTML = (!isUser ? avatarHtml : '') +
+      `<div class="max-w-[78%] md:max-w-[62%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${bubbleClass}">${escapeHtml(text)}</div>` +
+      (isUser ? avatarHtml : '');
+
+    log.insertBefore(wrap, document.getElementById('typingIndicator'));
+    scrollToBottom(true);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+  }
+
+  function setTyping(show) {
+    const el = document.getElementById('typingIndicator');
+    el.classList.toggle('hidden', !show);
+    if (show) scrollToBottom(true);
+  }
+
+  // ── Send message ──────────────────────────────────────────────────────────
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text  = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    appendMessage('user', text);
+    setTyping(true);
+
+    try {
+      const endpoint = (typeof CHAT_TYPE !== 'undefined' && CHAT_TYPE === 'counselor') ? '/api/chat/send' : '/student/chat/send';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          chat_type: CHAT_TYPE,
+          save_history: true
+        }),
+      });
+      const data = await res.json();
+      setTyping(false);
+
+      if (data.reply)  appendMessage('assistant', data.reply);
+      if (data.crisis) document.getElementById('crisisBanner').classList.remove('hidden');
+
+    } catch (err) {
+      setTyping(false);
+      appendMessage('assistant', '⚠ Something went wrong. Please try again.');
+    }
+  }
+
+  // ── Clear chat ────────────────────────────────────────────────────────────
+  async function clearChat(type) {
+    if (!confirm('Clear chat history?')) return;
+    await fetch('/student/chat/clear', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_type: type }),
+    });
+    location.reload();
+  }
+
+  // ── Auto-resize textarea ──────────────────────────────────────────────────
+  document.getElementById('chatInput').addEventListener('input', function () {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 160) + 'px';
+  });
+</script>
+{% endblock %}

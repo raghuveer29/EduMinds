@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Database
+*.db-journal
+
+# Logs
+*.log
+
+# Uploads
+instance/uploads/
+uploads/
+
+# IDE
+.vscode/
+.idea/
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.backup*
+*.bak*
+backups.json
+
+# Local development and agent folders
+.agents/
+.serena/
+instance/
+scratch/
+
+# Local test and diagnostic scripts
+test_*.py
+run_phase*_tests.py
+wait.py
+

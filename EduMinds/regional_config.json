@@ -1,0 +1,16 @@
+{
+  "region": "India",
+  "emergency_number": "112",
+  "trusted_contacts": [
+    "a trusted family member",
+    "a close friend",
+    "a college counselor",
+    "a faculty mentor",
+    "a licensed mental health professional"
+  ],
+  "helplines": {
+    "iCall": "9152987821",
+    "Vandrevala Foundation": "1860-2662-345 (24/7, free)",
+    "AASRA": "9820466627"
+  }
+}

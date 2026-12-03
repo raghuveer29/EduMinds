@@ -1,0 +1,351 @@
+/* =======================================================================
+   EduMinds AI - Mainline Design System
+   CSS Custom Properties (Light Mode - Permanent)
+   Clean, modern, professional SaaS aesthetic.
+   ======================================================================= */
+
+:root {
+  /* Surface colors - Light mode (Permanent) */
+  --ink-950: 250 249 246;  /* #faf9f6 main background */
+  --ink-900: 255 255 255;  /* #ffffff panel/sidebar background */
+  --ink-800: 245 245 240;  /* #f5f5f0 card background */
+  --ink-700: 229 229 224;  /* #e5e5e0 borders */
+  --ink-600: 212 212 205;  /* #d4d4cd divider */
+  --ink-500: 165 168 173;
+
+  /* Primary Brand - Warm Beige Accent */
+  --brand-50: 254 253 249;
+  --brand-100: 250 249 246;
+  --brand-200: 241 226 194;
+  --brand-300: 232 214 176;
+  --brand-400: 232 214 176;
+  --brand-500: 241 226 194;  /* #F1E2C2 Mainline Primary Accent */
+  --brand-600: 232 214 176;  /* #E8D6B0 Mainline Primary Hover */
+  --brand-700: 210 190 150;
+  --brand-800: 180 160 120;
+  --brand-900: 140 120 80;
+
+  /* Semantic Secondary Colors */
+  --mint-400: 34 197 94;     /* #22c55e Success */
+  --mint-500: 22 101 52;     /* #166634 Dark Green */
+  --neon-400: 239 68 68;     /* #ef4444 Alert */
+  --neon-500: 153 27 27;     /* #991b1b Dark Red */
+
+  /* Slate Text Scale - Light Mode (Permanent) */
+  --slate-100: 17 17 17;    /* #111111 Primary text */
+  --slate-200: 64 64 64;    /* #404040 Secondary text */
+  --slate-300: 82 82 82;    /* #525252 */
+  --slate-400: 102 102 102; /* #666666 Muted text */
+  --slate-500: 140 140 140;
+  --slate-600: 180 180 180;
+  --slate-700: 229 229 224;
+
+  /* Glass Panels */
+  --glass-bg: 255 255 255;
+  --glass-bg-alpha: 0.96;
+  --glass-border: 229 229 224;
+  --glass-border-alpha: 0.9;
+
+  color-scheme: light;
+}
+
+html, body {
+  height: 100%;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: rgb(var(--ink-950));
+  color: rgb(var(--slate-100));
+  transition: background-color .2s ease, color .2s ease;
+}
+
+/* -- Layout Helpers -------------------------------------------------------- */
+#sidebar[data-collapsed="true"] .sb-label { display: none; }
+#sidebar[data-collapsed="true"] { width: 4.5rem; }
+#sidebar[data-collapsed="true"] nav a { justify-content: center; padding-left: .5rem; padding-right: .5rem; }
+#sidebar.mobile-open { transform: translateX(0); }
+
+/* -- Nav Links - Mainline Design System ------------------------------------ */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .5rem .75rem;
+  border-radius: .625rem;
+  color: #404040;
+  font-size: .8125rem;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.nav-link:hover {
+  color: #111111;
+  background-color: #EDECE7;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.nav-link-active,
+.nav-link-active-brand,
+.nav-link-active-mint,
+.nav-link-active-neon {
+  background-color: #F5F5F0 !important;
+  color: #111111 !important;
+  font-weight: 600 !important;
+  border-left: 3px solid #F1E2C2 !important;
+  border-radius: 0 .625rem .625rem 0 !important;
+}
+
+/* -- Glass / Cards --------------------------------------------------------- */
+.glass-panel {
+  background: rgb(var(--glass-bg) / var(--glass-bg-alpha));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.glass {
+  background: rgb(var(--glass-bg) / var(--glass-bg-alpha));
+  border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.card {
+  background-color: rgb(var(--ink-900));
+  border: 1px solid rgb(var(--ink-700));
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+}
+
+/* -- Clean Text & Buttons -------------------------------------------------- */
+.gradient-text {
+  color: #B45309;
+  font-weight: 600;
+}
+.gradient-border {
+  border: 1px solid rgb(var(--ink-700));
+  border-radius: 0.875rem;
+}
+.btn-gradient,
+.btn-primary {
+  background-color: #F1E2C2;
+  color: #111111 !important;
+  font-weight: 700;
+  border-radius: 0.625rem;
+  padding: 0.5rem 1rem;
+  transition: background-color .15s ease;
+  border: 1px solid #E2D2B0;
+}
+.btn-gradient:hover,
+.btn-primary:hover {
+  background-color: #E8D6B0;
+}
+
+/* -- Custom Scrollbar ------------------------------------------------------ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--slate-500) / 0.2); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--slate-500) / 0.4); }
+
+/* -- Form Controls & Dropdown Select Contrast Rules ----------------------- */
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] { accent-color: #F1E2C2; }
+
+select,
+select.bg-ink-800,
+input[type="text"],
+input[type="search"] {
+  background-color: #FFFFFF !important;
+  color: #111111 !important;
+  border-color: #E5E5E5 !important;
+}
+
+select option,
+select option.bg-ink-900 {
+  background-color: #FFFFFF !important;
+  color: #111111 !important;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: #F1F1ED !important;
+  color: #111111 !important;
+}
+
+input::placeholder,
+select::placeholder {
+  color: #525252 !important;
+}
+
+header a.text-slate-400:hover,
+.hover\:text-white:hover {
+  color: #111111 !important;
+  background-color: #EDECE7 !important;
+}
+
+dialog { color-scheme: inherit; }
+dialog::backdrop { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+
+/* -- Motion & Animation ---------------------------------------------------- */
+#chatLog > div, #qaHistory > *, #feedbackList > * { animation: fadeUp .2s ease-out both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.typing span { display:inline-block; width:5px; height:5px; margin:0 1px; background: rgb(var(--slate-400)); border-radius:9999px; animation:bounce 1.2s infinite; }
+.typing span:nth-child(2){ animation-delay:.15s; } .typing span:nth-child(3){ animation-delay:.3s; }
+@keyframes bounce { 0%,80%,100%{transform:translateY(0); opacity:.4;} 40%{transform:translateY(-3px); opacity:1;} }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Focus Visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #F1E2C2; outline-offset: 2px;
+}
+
+/* -- Admin Interface Contrast System --------------------------------------- */
+
+/* Beige primary buttons: ensure text is dark, crisp, and readable */
+button.bg-brand-600,
+button.bg-brand-500,
+a.bg-brand-600,
+a.bg-brand-500,
+.btn-brand-primary {
+  color: #111111 !important;
+}
+
+/* Eyebrows / Section Labels */
+.admin-eyebrow {
+  color: #404040;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Filter Tabs */
+.admin-tab-active {
+  color: #111111 !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid #B45309 !important;
+}
+
+.admin-tab-inactive {
+  color: #525252 !important;
+  border-bottom: 2px solid transparent !important;
+  font-weight: 500 !important;
+}
+.admin-tab-inactive:hover {
+  color: #111111 !important;
+}
+
+/* Role Badges */
+.role-badge-neutral {
+  background-color: #F5F5F0 !important;
+  color: #333333 !important;
+  border: 1px solid #E5E5E0 !important;
+  font-weight: 500;
+}
+
+.role-badge-admin {
+  background-color: #FEF2F2 !important;
+  color: #B91C1C !important;
+  border: 1px solid #FCA5A5 !important;
+  font-weight: 500;
+}
+
+.role-badge-counselor {
+  background-color: #F0FDF4 !important;
+  color: #15803D !important;
+  border: 1px solid #86EFAC !important;
+  font-weight: 500;
+}
+
+/* Status Badges */
+.status-badge-pending {
+  background-color: #FEF3C7 !important;
+  border: 1px solid #FCD34D !important;
+  color: #92400e !important;
+}
+
+.status-badge-rejected {
+  background-color: #FEF2F2 !important;
+  border: 1px solid #FCA5A5 !important;
+  color: #B91C1C !important;
+}
+
+.status-badge-active {
+  background-color: #F0FDF4 !important;
+  border: 1px solid #86EFAC !important;
+  color: #15803D !important;
+}
+
+.status-badge-disabled {
+  background-color: #F1F5F9 !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #334155 !important;
+}
+
+.status-badge-completed {
+  background-color: #F3F4F6 !important;
+  border: 1px solid #D1D5DB !important;
+  color: #404040 !important;
+}
+
+/* Action Buttons in User Management */
+.admin-btn-approve {
+  color: #047857 !important;
+  background-color: rgba(5, 150, 105, 0.12) !important;
+  border-color: rgba(5, 150, 105, 0.3) !important;
+}
+.admin-btn-reject {
+  color: #B91C1C !important;
+  background-color: rgba(220, 38, 38, 0.1) !important;
+  border-color: rgba(220, 38, 38, 0.25) !important;
+}
+
+/* -- Shared App Shell Contrast (Header & Sidebar Controls) ---------------- */
+#notification-btn {
+  color: #404040;
+}
+#notification-btn:hover {
+  color: #111111 !important;
+  background-color: #EDECE7 !important;
+}
+
+.header-signout {
+  color: #404040;
+}
+.header-signout:hover {
+  color: #B91C1C !important;
+  background-color: #EDECE7 !important;
+}
+
+.sidebar-user-name {
+  color: #111111;
+}
+
+.sidebar-user-role {
+  color: #666666;
+}
+
+.sidebar-action-icon {
+  color: #404040;
+}
+.sidebar-action-icon:hover {
+  color: #111111 !important;
+  background-color: #EDECE7 !important;
+}
+.sidebar-action-icon.sidebar-logout:hover {
+  color: #B91C1C !important;
+}

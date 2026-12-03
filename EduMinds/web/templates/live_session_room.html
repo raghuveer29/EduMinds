@@ -1,0 +1,606 @@
+{% extends "base.html" %}
+{% block page_title %}{{ session_data.title }} - Live Room{% endblock %}
+{% block content %}
+<div class="h-[calc(100vh-4.5rem)] flex flex-col md:flex-row bg-[#FAF9F6] dark:bg-[#0F1115] text-[#111111] dark:text-[#F5F5F3] overflow-hidden animate-fade-up">
+  
+  <!-- Left Workspace: Streams & Presentation Area -->
+  <div class="flex-1 flex flex-col p-4 space-y-4 relative">
+    
+    <!-- Header info -->
+    <div class="flex items-center justify-between bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] rounded-2xl px-5 py-3 shrink-0 shadow-xs">
+      <div class="space-y-0.5">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-bold text-[#111111] dark:text-[#F5F5F3]">{{ session_data.title }}</h2>
+          <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">{{ session_data.academic_category }}</span>
+        </div>
+        <p class="text-[11px] text-[#525252] dark:text-[#A5A8AD]">Topic: <span class="text-[#111111] dark:text-[#F5F5F3] font-semibold">{{ session_data.topic }}</span> • Host: {{ session_data.mentor_username }}</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs font-semibold text-[#525252] dark:text-[#A5A8AD]" id="participant-count">1 Connected</span>
+      </div>
+    </div>
+
+    <!-- Video Grid / Shared Screen Panel -->
+    <div class="flex-1 min-h-0 flex flex-col lg:flex-row gap-4">
+      
+      <!-- Presentation Display Box (Shows active screen share) -->
+      <div id="presentation-panel" class="hidden flex-1 bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] rounded-3xl overflow-hidden relative group">
+        <video id="shared-screen-video" autoplay playsinline class="h-full w-full object-contain"></video>
+        <div class="absolute bottom-4 left-4 bg-[#FFFFFF]/90 dark:bg-[#0F1115]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#E5E5E0] dark:border-[#2B3038] text-xs">
+          Presenting: <span id="presenter-name-tag" class="font-bold text-[#111111] dark:text-[#F5F5F3]"></span>
+        </div>
+        {% if is_host %}
+        <button id="host-stop-share-btn" class="hidden absolute top-4 right-4 bg-red-600 hover:bg-red-500 text-white font-bold text-xs py-1.5 px-3 rounded-lg border border-red-500/30 transition shadow-xs">
+          Stop Student Share
+        </button>
+        {% endif %}
+      </div>
+
+      <!-- Webcams Grid container -->
+      <div id="webcams-container" class="grid grid-cols-2 md:grid-cols-3 gap-4 flex-1 overflow-y-auto content-start">
+        
+        <!-- Local Host/Student Slot -->
+        <div id="local-peer-slot" class="bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] rounded-2xl aspect-video overflow-hidden relative flex items-center justify-center shadow-xs">
+          <video id="local-video" autoplay playsinline muted class="h-full w-full object-cover rounded-2xl"></video>
+          <!-- Video Muted Placeholder -->
+          <div id="local-video-avatar" class="hidden absolute inset-0 bg-[#FAF9F6] dark:bg-[#0F1115] flex items-center justify-center">
+            <div class="h-16 w-16 rounded-full bg-[#F1E2C2] border border-[#D6C49D] text-[#111111] font-display font-extrabold text-xl grid place-items-center uppercase shadow-xs">
+              {{ username[:2] }}
+            </div>
+          </div>
+          <div class="absolute bottom-3 left-3 bg-[#FFFFFF]/90 dark:bg-[#0F1115]/90 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] border border-[#E5E5E0] dark:border-[#2B3038] flex items-center gap-1.5 text-[#111111] dark:text-[#F5F5F3] font-medium">
+            <span>You ({% if is_host %}Host{% else %}Invited{% endif %})</span>
+            <span id="local-mic-badge" class="hidden text-red-500">Muted</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Media Controls Bar -->
+    <div class="shrink-0 flex items-center justify-center gap-3 bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] py-3 px-6 rounded-2xl max-w-lg mx-auto w-full shadow-xs">
+      <button id="toggle-mic" class="h-10 w-10 shrink-0 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1115] hover:bg-[#F1E2C2] border border-[#E5E5E0] dark:border-[#2B3038] hover:border-[#D6C49D] grid place-items-center text-sm transition cursor-pointer" title="Toggle Microphone">
+        <svg class="w-4 h-4 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+      </button>
+      
+      <button id="toggle-cam" class="h-10 w-10 shrink-0 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1115] hover:bg-[#F1E2C2] border border-[#E5E5E0] dark:border-[#2B3038] hover:border-[#D6C49D] grid place-items-center text-sm transition cursor-pointer" title="Toggle Camera">
+        <svg class="w-4 h-4 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </button>
+
+      <button id="share-screen" class="h-10 w-10 shrink-0 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1115] hover:bg-[#F1E2C2] border border-[#E5E5E0] dark:border-[#2B3038] hover:border-[#D6C49D] grid place-items-center text-sm transition cursor-pointer" title="Share Screen">
+        <svg class="w-4 h-4 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+      </button>
+
+      <div class="h-6 w-px bg-[#E5E5E0] dark:bg-[#2B3038] mx-1"></div>
+
+      {% if is_host %}
+        <form method="POST" action="{{ url_for('mentor.live_session_end', meeting_id=session_data.meeting_id) }}" onsubmit="return confirm('Are you sure you want to end this live session? All students will be disconnected.');">
+          <button type="submit" class="px-5 h-10 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-xl border border-red-500/30 transition cursor-pointer">
+            End Session
+          </button>
+        </form>
+      {% else %}
+        <button id="leave-session-btn" class="px-5 h-10 bg-[#FAF9F6] dark:bg-[#0F1115] hover:bg-[#E5E5E0] dark:hover:bg-[#2B3038] text-[#111111] dark:text-[#F5F5F3] border border-[#E5E5E0] dark:border-[#2B3038] font-semibold text-xs rounded-xl transition cursor-pointer">
+          Leave Room
+        </button>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- Right Workspace: Participants & Live Chat -->
+  <div class="w-full md:w-80 border-t md:border-t-0 md:border-l border-[#E5E5E0] dark:border-[#2B3038] bg-[#FFFFFF] dark:bg-[#171A20] flex flex-col shrink-0">
+    
+    <!-- Top section: Participant List -->
+    <div class="flex-1 flex flex-col p-4 border-b border-[#E5E5E0] dark:border-[#2B3038]">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F3] mb-3">Online Participants</h3>
+      <div id="participant-list" class="flex-1 overflow-y-auto space-y-2 max-h-[180px] md:max-h-none">
+        
+        <!-- Host template item -->
+        <div class="flex items-center justify-between p-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038]">
+          <div class="flex items-center gap-2">
+            <div class="h-2 w-2 rounded-full bg-emerald-500"></div>
+            <div class="text-xs font-medium text-[#111111] dark:text-[#F5F5F3]">{{ session_data.mentor_username }}</div>
+          </div>
+          <span class="text-[9px] bg-[#F1E2C2]/40 text-[#111111] border border-[#D6C49D] dark:bg-[#F1E2C2]/15 dark:text-[#F1E2C2] dark:border-[#F1E2C2]/30 px-2 py-0.5 rounded-full font-bold uppercase">Host</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom section: Transient Live Chat -->
+    <div class="flex-1 flex flex-col p-4 min-h-[300px] md:min-h-0">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F3] mb-2">Live Session Chat</h3>
+      
+      <!-- Messages Feed -->
+      <div id="chat-messages-container" class="flex-1 overflow-y-auto border border-[#E5E5E0] dark:border-[#2B3038] bg-[#FAF9F6] dark:bg-[#0F1115] rounded-xl p-3 space-y-3 text-xs min-h-0">
+        {% if messages %}
+          {% for m in messages %}
+            <div class="flex flex-col gap-1 p-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038]">
+              <div class="flex justify-between items-center text-[10px]">
+                <span class="font-bold text-[#111111] dark:text-[#F5F5F3]">{{ m.sender_name }} <span class="opacity-60 font-normal">({{ m.sender_role }})</span></span>
+                <span class="text-[#666666] dark:text-[#A5A8AD]">{{ m.created_at }}</span>
+              </div>
+              <div class="text-[#404040] dark:text-[#D0D2D5] mt-1 leading-relaxed break-words">{{ m.content }}</div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="text-center text-[#737373] dark:text-[#A5A8AD] py-4 italic">Welcome to the live chat room. Messages are temporary to this session.</div>
+        {% endif %}
+      </div>
+
+      <!-- Message Form -->
+      <form id="chat-form" class="mt-3 flex gap-2 shrink-0">
+        <input type="text" id="chat-input" required placeholder="Type academic question..." class="flex-1 bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] focus:border-[#D6C49D] rounded-xl px-3 py-2 text-xs text-[#111111] dark:text-[#F5F5F3] placeholder-[#737373] dark:placeholder-[#A5A8AD] focus:outline-none transition">
+        <button type="submit" class="px-4 py-2 bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold text-xs rounded-xl border border-[#D6C49D] transition cursor-pointer">
+          Send
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Socket.IO & WebRTC Engine -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+  const MEETING_ID = "{{ session_data.meeting_id }}";
+  const USERNAME = "{{ username }}";
+  const IS_HOST = {{ 'true' if is_host else 'false' }};
+  const MENTOR_HOST = "{{ session_data.mentor_username }}";
+
+  let socket = null;
+  let localStream = null;
+  let localScreenStream = null;
+  let isMuted = false;
+  let isVideoOff = false;
+  let isScreenSharing = false;
+
+  const peers = {}; // Map of RTCPeerConnection: peerSocketId -> RTCPeerConnection
+  const peerStreams = {}; // Map of remote streams
+
+  const webcamsContainer = document.getElementById('webcams-container');
+  const presentationPanel = document.getElementById('presentation-panel');
+  const sharedScreenVideo = document.getElementById('shared-screen-video');
+  const presenterNameTag = document.getElementById('presenter-name-tag');
+  const participantList = document.getElementById('participant-list');
+  const chatMessagesContainer = document.getElementById('chat-messages-container');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  const participantCountEl = document.getElementById('participant-count');
+
+  // WebRTC Configurations: Standard free Google STUN server
+  const rtcConfig = {
+      iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' }
+      ]
+  };
+
+  // 1. Initialize local camera and microphone
+  async function initLocalMedia() {
+      try {
+          localStream = await navigator.mediaDevices.getUserMedia({
+              video: { width: 640, height: 480, frameRate: 15 },
+              audio: true
+          });
+          document.getElementById('local-video').srcObject = localStream;
+      } catch (err) {
+          console.error("Error accessing camera/microphone, attempting audio-only:", err);
+          try {
+              localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+              document.getElementById('local-video-avatar').classList.remove('hidden');
+          } catch (e) {
+              console.error("No media devices available:", e);
+              // Mock stream to avoid code crash
+              localStream = new MediaStream();
+              document.getElementById('local-video-avatar').classList.remove('hidden');
+          }
+      }
+  }
+
+  // 2. Initialize Socket.IO connection & signaling handlers
+  function initSockets() {
+      socket = io();
+
+      socket.on('connect', () => {
+          console.log("Connected to Signaling Socket");
+          socket.emit('join_live_session', { meeting_id: MEETING_ID });
+      });
+
+      socket.on('peer_joined', async (peer) => {
+          console.log("Peer Joined:", peer);
+
+          // Create RTCPeerConnection for the new peer
+          const pc = createPeerConnection(peer.socket_id, peer.username);
+          peers[peer.socket_id] = pc;
+
+          // Create offer
+          try {
+              const offer = await pc.createOffer();
+              await pc.setLocalDescription(offer);
+              socket.emit('webrtc_signal', {
+                  meeting_id: MEETING_ID,
+                  target_socket_id: peer.socket_id,
+                  signal: { type: 'offer', sdp: pc.localDescription.sdp }
+              });
+          } catch (err) {
+              console.error("Error creating RTC Offer:", err);
+          }
+      });
+
+      socket.on('webrtc_signal', async (data) => {
+          const { sender_socket_id, sender_username, signal } = data;
+          let pc = peers[sender_socket_id];
+
+          if (!pc) {
+              pc = createPeerConnection(sender_socket_id, sender_username);
+              peers[sender_socket_id] = pc;
+          }
+
+          if (signal.type === 'offer') {
+              try {
+                  await pc.setRemoteDescription(new RTCSessionDescription(signal));
+                  const answer = await pc.createAnswer();
+                  await pc.setLocalDescription(answer);
+                  socket.emit('webrtc_signal', {
+                      meeting_id: MEETING_ID,
+                      target_socket_id: sender_socket_id,
+                      signal: { type: 'answer', sdp: pc.localDescription.sdp }
+                  });
+              } catch (err) {
+                  console.error("Error setting offer/creating answer:", err);
+              }
+          } else if (signal.type === 'answer') {
+              try {
+                  await pc.setRemoteDescription(new RTCSessionDescription(signal));
+              } catch (err) {
+                  console.error("Error setting remote answer:", err);
+              }
+          } else if (signal.candidate) {
+              try {
+                  await pc.addIceCandidate(new RTCIceCandidate(signal));
+              } catch (err) {
+                  console.error("Error adding ICE candidate:", err);
+              }
+          }
+      });
+
+      socket.on('peer_left', (peer) => {
+          console.log("Peer Left:", peer);
+          removePeerSlot(peer.socket_id, peer.username);
+      });
+
+      socket.on('new_live_chat_message', (msg) => {
+          appendChatMessage(msg.sender_name, msg.sender_role, msg.content, msg.created_at);
+      });
+
+      socket.on('screen_share_started', (presenter) => {
+          console.log("Peer started screen share:", presenter);
+          focusScreenShare(presenter.socket_id, presenter.full_name);
+      });
+
+      socket.on('screen_share_stopped', (presenter) => {
+          console.log("Peer stopped screen share:", presenter);
+          unfocusScreenShare();
+      });
+
+      socket.on('force_stop_share', () => {
+          if (isScreenSharing) {
+              stopScreenShare();
+              alert("The Mentor Host has stopped your screen share.");
+          }
+      });
+
+      socket.on('session_ended', () => {
+          alert("The Live Mentoring Session has been ended by the Host.");
+          window.location.href = IS_HOST ? "/mentor/dashboard" : "/student/live_sessions";
+      });
+
+      socket.on('participant_list_update', (data) => {
+          console.log("Participant List Update:", data.participants);
+          participantList.innerHTML = '';
+          data.participants.forEach(peer => {
+              addParticipantListItem(peer.username, peer.role);
+          });
+          updateParticipantCount();
+      });
+  }
+
+  // 3. Create WebRTC Connection & configure media pipelines
+  function createPeerConnection(peerSocketId, peerUsername) {
+      const pc = new RTCPeerConnection(rtcConfig);
+
+      // Add local media tracks
+      localStream.getTracks().forEach(track => {
+          pc.addTrack(track, localStream);
+      });
+
+      // Route ICE candidate
+      pc.onicecandidate = (event) => {
+          if (event.candidate) {
+              socket.emit('webrtc_signal', {
+                  meeting_id: MEETING_ID,
+                  target_socket_id: peerSocketId,
+                  signal: {
+                      candidate: event.candidate.candidate,
+                      sdpMid: event.candidate.sdpMid,
+                      sdpMLineIndex: event.candidate.sdpMLineIndex
+                  }
+              });
+          }
+      };
+
+      // Handle receiving tracks
+      pc.ontrack = (event) => {
+          console.log("Received remote track from:", peerUsername);
+          const remoteStream = event.streams[0];
+          peerStreams[peerSocketId] = remoteStream;
+          displayRemotePeer(peerSocketId, peerUsername, remoteStream);
+      };
+
+      return pc;
+  }
+
+  // 4. Stream layout renderer
+  function displayRemotePeer(socketId, username, stream) {
+      let peerSlot = document.getElementById(`peer-slot-${socketId}`);
+      if (!peerSlot) {
+          peerSlot = document.createElement('div');
+          peerSlot.id = `peer-slot-${socketId}`;
+          peerSlot.className = "bg-ink-900 border border-ink-800 rounded-2xl aspect-video overflow-hidden relative flex items-center justify-center";
+          
+          const video = document.createElement('video');
+          video.autoplay = true;
+          video.playsInline = true;
+          video.className = "h-full w-full object-cover rounded-2xl";
+          
+          const avatar = document.createElement('div');
+          avatar.className = "hidden absolute inset-0 bg-ink-900 flex items-center justify-center";
+          avatar.innerHTML = `
+              <div class="h-16 w-16 rounded-full bg-slate-800 border border-slate-700 text-slate-400 font-display font-extrabold text-xl grid place-items-center uppercase">
+                ${username.slice(0, 2)}
+              </div>
+          `;
+          
+          const badge = document.createElement('div');
+          badge.className = "absolute bottom-3 left-3 bg-ink-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] border border-ink-700 flex items-center gap-1";
+          badge.innerHTML = `<span>${username}</span>`;
+
+          peerSlot.appendChild(video);
+          peerSlot.appendChild(avatar);
+          peerSlot.appendChild(badge);
+          webcamsContainer.appendChild(peerSlot);
+      }
+
+      const videoEl = peerSlot.querySelector('video');
+      videoEl.srcObject = stream;
+  }
+
+  function removePeerSlot(socketId, username) {
+      const peerSlot = document.getElementById(`peer-slot-${socketId}`);
+      if (peerSlot) peerSlot.remove();
+      
+      const pc = peers[socketId];
+      if (pc) {
+          pc.close();
+          delete peers[socketId];
+      }
+      delete peerStreams[socketId];
+
+      removeParticipantListItem(username);
+  }
+
+  // 5. Media Control Actions
+  document.getElementById('toggle-mic').addEventListener('click', () => {
+      const audioTrack = localStream.getAudioTracks()[0];
+      if (audioTrack) {
+          isMuted = !isMuted;
+          audioTrack.enabled = !isMuted;
+          document.getElementById('toggle-mic').innerHTML = isMuted ? '🔇' : '🎙️';
+          document.getElementById('local-mic-badge').classList.toggle('hidden', !isMuted);
+          document.getElementById('toggle-mic').classList.toggle('bg-red-600', isMuted);
+      }
+  });
+
+  document.getElementById('toggle-cam').addEventListener('click', () => {
+      const videoTrack = localStream.getVideoTracks()[0];
+      if (videoTrack) {
+          isVideoOff = !isVideoOff;
+          videoTrack.enabled = !isVideoOff;
+          document.getElementById('toggle-cam').innerHTML = isVideoOff ? '🙈' : '📷';
+          document.getElementById('local-video-avatar').classList.toggle('hidden', !isVideoOff);
+          document.getElementById('toggle-cam').classList.toggle('bg-red-600', isVideoOff);
+      }
+  });
+
+  // 6. Screen Sharing Flow
+  const shareBtn = document.getElementById('share-screen');
+  shareBtn.addEventListener('click', async () => {
+      if (isScreenSharing) {
+          stopScreenShare();
+      } else {
+          try {
+              localScreenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+              isScreenSharing = true;
+              shareBtn.innerHTML = '🛑';
+              shareBtn.classList.add('bg-neon-600', 'shadow-glow-pink');
+
+              // Display locally
+              presentationPanel.classList.remove('hidden');
+              webcamsContainer.classList.add('hidden');
+              sharedScreenVideo.srcObject = localScreenStream;
+              presenterNameTag.textContent = "You";
+
+              // Replace track in all peer connections
+              const screenTrack = localScreenStream.getVideoTracks()[0];
+              Object.values(peers).forEach(pc => {
+                  const senders = pc.getSenders();
+                  const videoSender = senders.find(sender => sender.track && sender.track.kind === 'video');
+                  if (videoSender) {
+                      videoSender.replaceTrack(screenTrack);
+                  }
+              });
+
+              // Notify room
+              socket.emit('screen_share_start', { meeting_id: MEETING_ID });
+
+              // Track browser default stop presenting button click
+              screenTrack.onended = () => {
+                  stopScreenShare();
+              };
+
+          } catch (err) {
+              console.error("Screen sharing was cancelled or blocked:", err);
+          }
+      }
+  });
+
+  function stopScreenShare() {
+      if (!isScreenSharing) return;
+      isScreenSharing = false;
+      shareBtn.innerHTML = '🖥️';
+      shareBtn.classList.remove('bg-neon-600', 'shadow-glow-pink');
+
+      localScreenStream.getTracks().forEach(t => t.stop());
+
+      // Revert peer connections back to webcam tracks
+      const camTrack = localStream.getVideoTracks()[0];
+      Object.values(peers).forEach(pc => {
+          const senders = pc.getSenders();
+          const videoSender = senders.find(sender => sender.track && sender.track.kind === 'video');
+          if (videoSender && camTrack) {
+              videoSender.replaceTrack(camTrack);
+          }
+      });
+
+      // Notify room
+      socket.emit('screen_share_stop', { meeting_id: MEETING_ID });
+
+      unfocusScreenShare();
+  }
+
+  function focusScreenShare(presenterSocketId, presenterName) {
+      presentationPanel.classList.remove('hidden');
+      webcamsContainer.classList.add('hidden');
+      presenterNameTag.textContent = presenterName;
+
+      // Assign the stream if we have it
+      if (peerStreams[presenterSocketId]) {
+          sharedScreenVideo.srcObject = peerStreams[presenterSocketId];
+      }
+
+      // If mentor, allow forcing student stop
+      if (IS_HOST) {
+          const stopBtn = document.getElementById('host-stop-share-btn');
+          if (stopBtn) {
+              stopBtn.classList.remove('hidden');
+              stopBtn.onclick = () => {
+                  socket.emit('mentor_stop_share', {
+                      meeting_id: MEETING_ID,
+                      target_socket_id: presenterSocketId
+                  });
+                  stopBtn.classList.add('hidden');
+              };
+          }
+      }
+  }
+
+  function unfocusScreenShare() {
+      presentationPanel.classList.add('hidden');
+      webcamsContainer.classList.remove('hidden');
+      sharedScreenVideo.srcObject = null;
+      if (IS_HOST) {
+          const stopBtn = document.getElementById('host-stop-share-btn');
+          if (stopBtn) stopBtn.classList.add('hidden');
+      }
+  }
+
+  // 7. Live Text Chat Submit Handlers
+  chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (text) {
+          socket.emit('send_live_chat_message', { meeting_id: MEETING_ID, content: text });
+          chatInput.value = '';
+      }
+  });
+
+  function appendChatMessage(name, role, text, time) {
+      const bubble = document.createElement('div');
+      bubble.className = "flex flex-col gap-1 p-2.5 rounded-xl bg-ink-900 border border-ink-800";
+      
+      const isMe = name === USERNAME || (name === "You");
+      const roleColor = role === "Mentor" ? "text-neon-400 font-bold" : "text-mint-400";
+      const displayTime = time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      bubble.innerHTML = `
+          <div class="flex justify-between items-center text-[10px]">
+            <span class="${roleColor}">${name} <span class="opacity-60 font-normal">(${role})</span></span>
+            <span class="text-slate-500">${displayTime}</span>
+          </div>
+          <div class="text-slate-200 mt-1 leading-relaxed break-words">${text}</div>
+      `;
+
+      chatMessagesContainer.appendChild(bubble);
+      chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+  }
+
+  // 8. Participant List Management
+  function addParticipantListItem(username, role) {
+      const id = `plist-item-${username}`;
+      if (document.getElementById(id)) return;
+
+      const item = document.createElement('div');
+      item.id = id;
+      item.className = "flex items-center justify-between p-2 rounded-xl bg-ink-800/40 border border-ink-750";
+      
+      const markerColor = role === "Mentor" ? "bg-neon-400 animate-pulse" : "bg-mint-400";
+      const badge = role === "Mentor" ? "Host" : "Invited";
+      const badgeClass = role === "Mentor" ? "bg-brand-500/10 text-brand-400 border border-brand-500/20" : "bg-mint-500/10 text-mint-400 border border-mint-500/20";
+
+      item.innerHTML = `
+          <div class="flex items-center gap-2">
+            <div class="h-2 w-2 rounded-full ${markerColor}"></div>
+            <div class="text-xs font-medium text-slate-200">${username}</div>
+          </div>
+          <span class="text-[9px] ${badgeClass} px-2 py-0.5 rounded-full font-bold uppercase">${badge}</span>
+      `;
+
+      participantList.appendChild(item);
+  }
+
+  function removeParticipantListItem(username) {
+      const item = document.getElementById(`plist-item-${username}`);
+      if (item) item.remove();
+  }
+
+  function updateParticipantCount() {
+      // count elements in participantList
+      const count = participantList.children.length;
+      participantCountEl.textContent = `${count} Connected`;
+  }
+
+  // 9. Leave session button handler (for students)
+  const leaveBtn = document.getElementById('leave-session-btn');
+  if (leaveBtn) {
+      leaveBtn.addEventListener('click', () => {
+          if (confirm("Are you sure you want to leave this mentoring room?")) {
+              socket.emit('leave_live_session', { meeting_id: MEETING_ID });
+              window.location.href = "/student/live_sessions";
+          }
+      });
+  }
+
+  // Launch everything sequentially
+  window.addEventListener('load', async () => {
+      await initLocalMedia();
+      initSockets();
+      // Scroll chat container to bottom
+      chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+  });
+
+</script>
+{% endblock %}

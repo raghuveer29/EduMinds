@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}About & User Guide · EduMinds AI{% endblock %}
+{% block page_title %}About & User Guide{% endblock %}
+
+{% macro guide_content() %}
+<div class="min-h-screen bg-[#FAF9F6] text-[#171717]">
+  <div class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 animate-fade-up">
+
+    {% if not is_authenticated %}
+    <!-- Top Public Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5E0]">
+      <div class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='img/eduminds_logo.png') }}" alt="EduMinds AI" class="h-9 w-9 object-contain shrink-0">
+        <div>
+          <span class="font-display font-bold text-lg tracking-tight text-[#111111]">
+            EduMinds <span class="text-[#B45309]">AI</span>
+          </span>
+          <div class="text-[11px] font-semibold text-[#525252]">Smart Learning & Wellbeing Platform</div>
+        </div>
+      </div>
+      <a href="{{ url_for('auth.login') }}"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#D6C49D] font-bold text-xs transition shadow-2xs">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+        </svg>
+        <span>Return to Login</span>
+      </a>
+    </div>
+    {% endif %}
+
+    <!-- ======================================================
+         HERO HEADER
+         ====================================================== -->
+    <section class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F0] border border-[#E5E5E0] text-[11px] font-bold uppercase tracking-wider text-[#404040]">
+            {% if is_authenticated and role_label %}
+              <span>{{ role_label }} Account Guide</span>
+            {% else %}
+              <span>Platform Overview & Guide</span>
+            {% endif %}
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+            EduMinds AI – About & User Guide
+          </h1>
+          <p class="text-sm text-[#525252] leading-relaxed font-medium">
+            {% if is_authenticated and role_label %}
+              Welcome to your official guide. Below you will find an overview of EduMinds AI alongside clear, step-by-step instructions tailored specifically for your <strong class="text-[#111111]">{{ role_label }}</strong> workspace.
+            {% else %}
+              Learn what EduMinds AI is built for, how its academic and wellbeing tools work together, and how your privacy and safety are handled across the platform. Sign in to view the detailed guide for your account role.
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-wrap gap-2.5">
+          <a href="{{ back_url }}"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#D6C49D] font-bold text-xs transition shadow-2xs">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+            <span>{{ back_label }}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         COMMON ABOUT EDUMINDS SECTION (ALL VISITORS & ROLES)
+         ====================================================== -->
+    <section id="about-eduminds" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-6">
+      <div class="flex items-start gap-3.5 border-b border-[#E5E5E0] pb-4">
+        <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] grid place-items-center text-[#111111] shrink-0">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">About EduMinds AI</h2>
+          <p class="text-xs sm:text-sm text-[#525252] mt-0.5 font-medium">
+            One platform combining academic progress with emotional and human support.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-sm text-[#404040] leading-relaxed">
+        <p>
+          EduMinds AI is a learning and student support platform designed to make studying easier, more organized and more supportive.
+        </p>
+        <p>
+          Our goal is to help students understand their subjects, improve their learning habits and access academic and personal guidance when they need it.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-[#111111]">Learn and Improve</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#111111]">
+              <svg class="h-4 w-4 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+              <span>AI Tutor</span>
+            </div>
+            <p class="text-xs text-[#525252] leading-relaxed">
+              Get help understanding study topics and learning concepts.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#111111]">
+              <svg class="h-4 w-4 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></svg>
+              <span>AI Mentor</span>
+            </div>
+            <p class="text-xs text-[#525252] leading-relaxed">
+              Receive personalized explanations, learning guidance and study suggestions.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#111111]">
+              <svg class="h-4 w-4 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Daily AI Quiz</span>
+            </div>
+            <p class="text-xs text-[#525252] leading-relaxed">
+              Test your understanding with a daily quiz based on topics you have learned.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#111111]">
+              <svg class="h-4 w-4 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+              <span>Study Roadmap</span>
+            </div>
+            <p class="text-xs text-[#525252] leading-relaxed">
+              Follow a personalized 7-day study plan based on your learning topics.
+            </p>
+          </div>
+
+          <div class="sm:col-span-2 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#111111]">
+              <svg class="h-4 w-4 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+              <span>My Progress</span>
+            </div>
+            <p class="text-xs text-[#525252] leading-relaxed">
+              Track your learning activity, quiz performance, achievements and study consistency.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-1.5">
+          <h3 class="text-xs font-bold text-[#111111]">Get the Right Support</h3>
+          <p class="text-xs text-[#525252] leading-relaxed">
+            Students can connect with Human Mentors for academic guidance and Human Counselors for personal wellbeing support. Emergency Counselor support is also available for urgent situations.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-4 space-y-1.5">
+          <h3 class="text-xs font-bold text-[#111111]">Our Goal</h3>
+          <p class="text-xs text-[#525252] leading-relaxed">
+            We aim to bring learning, progress tracking and student support together in one platform so that every student can learn with greater confidence and stay on track.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI Support vs Human Support + Safety Notice -->
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-5 space-y-2">
+          <h3 class="text-sm font-bold text-[#111111]">AI Support vs. Human Support</h3>
+          <ul class="space-y-1.5 text-xs text-[#404040] leading-relaxed list-disc pl-4">
+            <li><strong class="text-[#111111]">AI Tools (AI Tutor, AI Quiz, AI Mentor, AI Counselor):</strong> Automated software assistants available anytime for study help, practice questions, planning, or talking through day-to-day stress.</li>
+            <li><strong class="text-[#111111]">Human Professionals (Mentors, Counselors, Emergency Counselors):</strong> Real, verified people on EduMinds who review requests, hold live one-to-one or group sessions, and provide authentic academic or emotional guidance.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-[#FEF2F2] border border-[#FECACA] p-5 space-y-2">
+          <h3 class="text-sm font-bold text-[#991B1B] flex items-center gap-2">
+            <svg class="h-4 w-4 text-[#991B1B] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+            <span>Important Assistance & Safety Notice</span>
+          </h3>
+          <p class="text-xs text-[#7F1D1D] leading-relaxed">
+            AI features on EduMinds AI are <strong>automated learning and wellbeing assistance tools only</strong>. They can make mistakes and are <strong>not a substitute</strong> for qualified teachers, licensed mental health counselors, medical care, or local emergency services. If you are in immediate physical danger or a medical crisis, contact local emergency services right away.
+          </p>
+        </div>
+      </div>
+
+      <!-- General Privacy Overview -->
+      <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-5 space-y-2">
+        <h3 class="text-sm font-bold text-[#111111] flex items-center gap-2">
+          <svg class="h-4 w-4 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+          <span>Privacy & Confidentiality Overview</span>
+        </h3>
+        <p class="text-xs text-[#404040] leading-relaxed">
+          Different features handle your data differently. Private one-to-one messages in Human Counselor, Human Mentor, and Emergency Counselor sessions are encrypted when stored and restricted strictly to session participants. Optional Anonymous and Temporary modes are available for Human Counselor and Emergency support. However, <strong>not every conversation on the platform is anonymous or encrypted at rest</strong>—AI Tutor, AI Mentor, AI Counselor, and group Live Room chats are stored normally against your account so continuity and safety features can function.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         ROLE-SPECIFIC GUIDE (RENDERED SERVER-SIDE FOR DB ROLE ONLY)
+         ====================================================== -->
+    {% if is_authenticated and role_guide_template %}
+      {% include role_guide_template %}
+    {% else %}
+    <!-- Public Sign-In Prompt -->
+    <section class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs text-center space-y-4">
+      <div class="mx-auto h-11 w-11 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] grid place-items-center text-[#111111]">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+        </svg>
+      </div>
+      <div class="max-w-lg mx-auto space-y-1.5">
+        <h2 class="font-display text-lg font-bold text-[#111111]">Sign in to view your Role-Specific User Guide</h2>
+        <p class="text-xs sm:text-sm text-[#525252] leading-relaxed">
+          Detailed step-by-step workflows are tailored to your verified account role and become visible automatically once you sign in.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="{{ url_for('auth.login') }}"
+           class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#D6C49D] font-bold text-xs transition">
+          Sign In to EduMinds
+        </a>
+        <a href="{{ url_for('auth.register') }}"
+           class="px-5 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF9F6] text-[#171717] border border-[#E5E5E0] font-bold text-xs transition">
+          Create an Account
+        </a>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Bottom Back Navigation -->
+    <div class="pt-2 pb-4 flex items-center justify-between text-xs text-[#525252]">
+      <span>© EduMinds AI · Role-Based User Guide</span>
+      <a href="{{ back_url }}" class="font-bold text-[#111111] hover:underline transition">
+        ← {{ back_label }}
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endmacro %}
+
+{% block content %}
+  {{ guide_content() }}
+{% endblock %}
+
+{% block bare %}
+  {{ guide_content() }}
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block page_title %}Mentor Console{% endblock %}
+{% block content %}
+<div class="p-4 sm:p-6 space-y-6 animate-fade-up max-w-[1400px] mx-auto">
+
+  <!-- ══════════ 1. Welcome Header & Banner ══════════ -->
+  <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] px-6 py-5 rounded-2xl relative overflow-hidden shadow-xs">
+    <div class="relative">
+      <div class="text-[10px] uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD] font-bold">Mentor Workspace</div>
+      <h2 class="font-display text-xl sm:text-2xl font-bold mt-0.5 tracking-tight text-[#111111] dark:text-[#F5F5F3]">Welcome Back, {{ session.get('username') }}</h2>
+      <p class="text-xs text-[#525252] dark:text-[#A5A8AD] mt-1.5 max-w-2xl leading-relaxed">
+        Manage student tutoring requests, open interactive chat rooms, schedule appointments, and coordinate live streaming classrooms.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. Main Mentor Dashboard Grid ══════════ -->
+  <div class="grid lg:grid-cols-3 gap-6">
+    
+    <!-- Left Column: Active & Upcoming -->
+    <div class="lg:col-span-2 space-y-6">
+      
+      {% set active_lives = live_sessions | selectattr("status", "equalto", "active") | list %}
+      {% if active_lives %}
+      <section class="rounded-2xl bg-[#FFFFFF] dark:bg-[#171A20] border border-emerald-500/30 p-6 shadow-xs">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-4 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Active Live Room
+        </h3>
+        {% for session in active_lives %}
+        <div class="flex items-center justify-between bg-[#FAF9F6] dark:bg-[#0F1115] p-4 rounded-xl border border-[#E5E5E0] dark:border-[#2B3038]">
+          <div>
+            <div class="text-sm font-bold text-[#111111] dark:text-[#F5F5F3]">{{ session.title }}</div>
+            <div class="text-xs text-[#525252] dark:text-[#A5A8AD] mt-1">{{ session.topic }} • {{ session.session_date }}</div>
+          </div>
+          <a href="{{ url_for('mentor.live_session_room', meeting_id=session.meeting_id) }}" class="px-4 py-2 bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#D6C49D] font-bold text-xs uppercase rounded-xl transition cursor-pointer">
+            Join Room
+          </a>
+        </div>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      <!-- UPCOMING MENTORING SESSION (Appointments Only) -->
+      <section class="rounded-2xl bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] p-6 shadow-xs">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD] mb-4">UPCOMING MENTORING SESSION</h3>
+        
+        {% if booked %}
+        <div class="space-y-3">
+          {% for next_appt in booked %}
+          <div class="bg-[#FAF9F6] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-bold text-[#111111] dark:text-[#F5F5F3]">{{ next_appt.student_name or next_appt.student_username }}</div>
+              <div class="text-xs text-[#525252] dark:text-[#A5A8AD] mt-1 flex items-center gap-3 flex-wrap">
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  {{ next_appt.appointment_date }}
+                </span>
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  {{ next_appt.display_start_time or next_appt.start_time }} – {{ next_appt.display_end_time or next_appt.end_time }}
+                </span>
+              </div>
+              <div class="mt-2 text-[10px] font-bold text-[#111111] dark:text-[#F5F5F3] uppercase bg-[#F1E2C2]/30 dark:bg-[#F1E2C2]/10 border border-[#D6C49D] dark:border-[#F1E2C2]/30 px-2 py-0.5 rounded-full inline-block">Upcoming</div>
+            </div>
+            <a href="/chat/session/{{ next_appt.id }}" class="px-4 py-2 bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#D6C49D] font-bold text-xs uppercase rounded-xl transition text-center shrink-0 cursor-pointer">
+              Open Session
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        {% if booked|length > 1 %}
+        <div class="mt-4 text-xs text-[#666666] dark:text-[#A5A8AD] font-medium">
+          + {{ booked|length - 1 }} more upcoming appointment(s). <a href="{{ url_for('appointments.provider_appointments') }}" class="text-[#111111] dark:text-[#F5F5F3] font-semibold underline">View all</a>
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-6 bg-[#FAF9F6] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl text-[#737373] dark:text-[#A5A8AD] text-xs font-medium">
+          No upcoming mentoring sessions
+        </div>
+        {% endif %}
+      </section>
+
+      <!-- UPCOMING LIVE MENTORING SESSION (Live Rooms Only) -->
+      {% set scheduled_lives = live_sessions | selectattr("status", "equalto", "scheduled") | list %}
+      <section class="rounded-2xl bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] p-6 shadow-xs">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD]">UPCOMING LIVE MENTORING SESSION</h3>
+          {% if scheduled_lives %}
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1E2C2]/40 text-[#111111] border border-[#D6C49D] dark:bg-[#F1E2C2]/15 dark:text-[#F1E2C2] dark:border-[#F1E2C2]/30">
+              {{ scheduled_lives | length }} Scheduled
+            </span>
+          {% endif %}
+        </div>
+
+        {% if scheduled_lives %}
+        <div class="space-y-3">
+          {% for s in scheduled_lives %}
+          <div class="bg-[#FAF9F6] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-bold text-[#111111] dark:text-[#F5F5F3] flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                  {{ s.title }}
+                </span>
+                {% if s.academic_category %}
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FAF9F6] dark:bg-[#171A20] text-[#404040] dark:text-[#D0D2D5] border border-[#E5E5E0] dark:border-[#2B3038] uppercase">
+                    {{ s.academic_category }}
+                  </span>
+                {% endif %}
+              </div>
+              
+              {% if s.topic %}
+                <div class="text-xs text-[#525252] dark:text-[#A5A8AD]">Topic: <strong class="text-[#111111] dark:text-[#F5F5F3] font-semibold">{{ s.topic }}</strong></div>
+              {% endif %}
+
+              <div class="text-xs text-[#525252] dark:text-[#A5A8AD] flex items-center gap-3 flex-wrap">
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  {{ s.session_date }}
+                </span>
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-[#737373]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  {{ s.start_time }}{% if s.end_time_or_duration %} – {{ s.end_time_or_duration }}{% endif %}
+                </span>
+              </div>
+              
+              <div class="pt-1">
+                <span class="text-[10px] font-bold text-[#111111] dark:text-[#F5F5F3] bg-[#F1E2C2]/40 dark:bg-[#F1E2C2]/15 px-2 py-0.5 rounded border border-[#D6C49D] dark:border-[#F1E2C2]/30 uppercase tracking-wide">
+                  Scheduled
+                </span>
+              </div>
+            </div>
+
+            <a href="{{ url_for('mentor.live_session_room', meeting_id=s.meeting_id) }}" class="px-4 py-2 bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#D6C49D] font-bold text-xs uppercase rounded-xl transition text-center shrink-0 cursor-pointer">
+              Start Session
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-6 bg-[#FAF9F6] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl text-[#737373] dark:text-[#A5A8AD] text-xs font-medium">
+          No upcoming live mentoring sessions
+        </div>
+        {% endif %}
+      </section>
+
+    </div>
+
+    <!-- Right Column: Session History -->
+    <div class="space-y-6">
+      
+      <section class="rounded-2xl bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] p-6 shadow-xs flex flex-col">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD] mb-4">SESSION HISTORY</h3>
+
+        <div class="space-y-2 max-h-[500px] overflow-y-auto pr-1 custom-scrollbar">
+          
+          <!-- Appointment History -->
+          {% set history_appts = all_appts | selectattr("status", "in", ["completed", "rejected", "cancelled"]) | list %}
+          {% for a in history_appts %}
+          <div class="flex items-center justify-between p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] transition">
+            <div>
+              <div class="text-xs font-bold text-[#111111] dark:text-[#F5F5F3]">{{ a.student_name or a.student_username }}</div>
+              <div class="text-[10px] text-[#666666] dark:text-[#A5A8AD]">{{ a.appointment_date }}</div>
+            </div>
+            {% if a.status == 'completed' %}
+            <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 uppercase">Completed</span>
+            {% else %}
+            <span class="text-[10px] font-bold text-red-600 dark:text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20 uppercase">{{ a.status }}</span>
+            {% endif %}
+          </div>
+          {% endfor %}
+
+          <!-- Live Room History -->
+          {% set past_lives = live_sessions | selectattr("status", "in", ["completed", "ended"]) | list %}
+          {% if past_lives %}
+          <div class="pt-2 mt-2 border-t border-[#E5E5E0] dark:border-[#2B3038]">
+            <div class="text-[10px] font-bold text-[#737373] dark:text-[#A5A8AD] uppercase tracking-wider mb-2">Live Rooms</div>
+            {% for s in past_lives %}
+            <div class="flex items-center justify-between p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] transition mb-2">
+              <div>
+                <div class="text-xs font-bold text-[#111111] dark:text-[#F5F5F3]">{{ s.title }}</div>
+                <div class="text-[10px] text-[#666666] dark:text-[#A5A8AD]">{{ s.session_date }}</div>
+              </div>
+              {% if s.status == 'completed' %}
+              <span class="text-[10px] font-bold text-[#666666] dark:text-[#A5A8AD] bg-[#FFFFFF] dark:bg-[#171A20] px-2 py-0.5 rounded border border-[#E5E5E0] dark:border-[#2B3038] uppercase">Ended</span>
+              {% else %}
+              <span class="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 uppercase">{{ s.status }}</span>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if not history_appts and not past_lives %}
+          <div class="text-center py-4 text-[#737373] dark:text-[#A5A8AD] text-xs font-medium">
+            No session history found.
+          </div>
+          {% endif %}
+
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

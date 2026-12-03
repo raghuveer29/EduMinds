@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Appointments - EduMinds AI{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-6xl mx-auto space-y-6 animate-fade-up">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-2">
+        <h2 class="font-display font-bold text-2xl text-[#111111] dark:text-[#F5F5F3]">Manage Appointments</h2>
+        <a href="{{ url_for('appointments.provider_schedule') }}" class="px-4 py-2 rounded-xl bg-[#FFFFFF] dark:bg-[#171A20] hover:bg-[#FAF9F6] dark:hover:bg-[#1D2128] text-[#111111] dark:text-[#F5F5F3] border border-[#E5E5E0] dark:border-[#2B3038] font-semibold text-xs transition flex items-center gap-2 shadow-xs cursor-pointer">
+            Manage Schedule
+        </a>
+    </div>
+
+    <div class="rounded-2xl bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] overflow-hidden shadow-xs">
+        
+        <!-- Search and Filter Bar -->
+        <div class="p-4 border-b border-[#E5E5E0] dark:border-[#2B3038] bg-[#FAF9F6] dark:bg-[#0F1115] flex flex-col sm:flex-row gap-4 items-center justify-between">
+            <div class="w-full sm:w-1/3">
+                <input type="text" id="searchInput" placeholder="Search appointments..." class="w-full bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-4 py-2 text-sm text-[#111111] dark:text-[#F5F5F3] placeholder-[#737373] dark:placeholder-[#A5A8AD] focus:outline-none focus:border-[#D6C49D] transition" onkeyup="filterAppointments()">
+            </div>
+            <div class="w-full sm:w-auto flex flex-wrap gap-3 items-center">
+                <select id="statusFilter" class="bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2 text-sm text-[#111111] dark:text-[#F5F5F3] focus:outline-none focus:border-[#D6C49D] transition" onchange="filterAppointments()">
+                    <option value="" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">All Statuses</option>
+                    <option value="pending" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Pending</option>
+                    <option value="accepted" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Accepted</option>
+                    <option value="completed" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Completed</option>
+                    <option value="rejected" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Rejected</option>
+                    <option value="cancelled" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Cancelled</option>
+                </select>
+                <input type="date" id="dateFilter" class="bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2 text-sm text-[#111111] dark:text-[#F5F5F3] focus:outline-none focus:border-[#D6C49D] transition" onchange="filterAppointments()">
+                <button type="button" onclick="clearFilters()" class="text-xs text-[#525252] dark:text-[#A5A8AD] hover:text-[#111111] dark:hover:text-white transition font-medium cursor-pointer">Clear Filters</button>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm whitespace-nowrap">
+                <thead class="bg-[#FAF9F6] dark:bg-[#0F1115] text-[#525252] dark:text-[#A5A8AD] border-b border-[#E5E5E0] dark:border-[#2B3038]">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Time</th>
+                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Student</th>
+                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Status</th>
+                        {% if role != 'Counselor' %}
+                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E5E5E0] dark:divide-[#2B3038]" id="appointmentsTbody">
+                    {% for appt in appointments %}
+                    <tr class="appt-row hover:bg-[#FAF9F6] dark:hover:bg-[#0F1115] transition" data-status="{{ appt.status }}" data-date="{{ appt.appointment_date }}">
+                        <td class="px-6 py-4 text-[#111111] dark:text-[#F5F5F3] font-medium">{{ appt.appointment_date }}</td>
+                        <td class="px-6 py-4 text-[#404040] dark:text-[#D0D2D5] font-medium">{{ appt.start_time }} - {{ appt.end_time }}</td>
+                        <td class="px-6 py-4">
+                            {% if appt.is_anonymous == 1 and role == 'Counselor' %}
+                                <span class="font-semibold text-[#111111] dark:text-[#F5F5F3]">Anonymous Student</span>
+                                <span class="text-xs text-[#737373] dark:text-[#A5A8AD] block font-mono">({{ appt.anonymous_id or 'Incognito Session' }})</span>
+                            {% else %}
+                                <span class="font-medium text-[#111111] dark:text-[#F5F5F3]">{{ appt.student_name }}</span>
+                                <span class="text-xs text-[#666666] dark:text-[#A5A8AD] block">({{ appt.student_username }})</span>
+                            {% endif %}
+                            {% if role == 'Counselor' %}
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider inline-block mt-1
+                                  {% if appt.save_preference == 'temporary' %}bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20{% else %}bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20{% endif %}">
+                                {% if appt.save_preference == 'temporary' %}Don't Save / Temporary{% else %}Conversation Saved{% endif %}
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4">
+                            {% if appt.status in ['pending', 'booked'] %}
+                                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 block w-max uppercase">Pending</span>
+                                {% if role == 'Counselor' %}
+                                <div class="flex gap-2 mt-2">
+                                    <button class="px-2.5 py-1 text-[10px] rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition cursor-pointer" onclick="updateStatus({{ appt.id }}, 'accepted')">Accept</button>
+                                    <button class="px-2.5 py-1 text-[10px] rounded-lg border border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-500/10 font-bold transition cursor-pointer" onclick="updateStatus({{ appt.id }}, 'rejected')">Reject</button>
+                                </div>
+                                {% endif %}
+                            {% elif appt.status == 'accepted' %}
+                                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 block w-max uppercase">Accepted</span>
+                                {% if role == 'Counselor' %}
+                                <div class="mt-2 flex gap-2">
+                                    <a href="/chat/session/{{ appt.id }}" class="px-2.5 py-1 text-[10px] rounded-lg bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold border border-[#D6C49D] transition cursor-pointer">Open Chat</a>
+                                    <button class="px-2.5 py-1 text-[10px] rounded-lg border border-[#E5E5E0] dark:border-[#2B3038] text-[#404040] dark:text-[#D0D2D5] hover:bg-[#FAF9F6] dark:hover:bg-[#0F1115] font-bold transition cursor-pointer" onclick="updateStatus({{ appt.id }}, 'completed')">Mark Completed</button>
+                                </div>
+                                {% endif %}
+                            {% elif appt.status == 'completed' %}
+                                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-500/10 text-[#666666] dark:text-[#A5A8AD] border border-slate-500/20 block w-max uppercase">Completed</span>
+                                {% if role == 'Counselor' and appt.save_preference != 'temporary' %}
+                                <div class="mt-2">
+                                    <a href="/chat/session/{{ appt.id }}" class="px-2.5 py-1 text-[10px] rounded-lg bg-[#FAF9F6] dark:bg-[#0F1115] hover:bg-[#FFFFFF] text-[#111111] dark:text-[#F5F5F3] border border-[#E5E5E0] dark:border-[#2B3038] font-semibold transition cursor-pointer">View Saved Chat</a>
+                                </div>
+                                {% endif %}
+                            {% elif appt.status == 'rejected' or appt.status == 'cancelled' %}
+                                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 block w-max uppercase">{{ appt.status }}</span>
+                            {% endif %}
+                        </td>
+                        {% if role != 'Counselor' %}
+                        <td class="px-6 py-4">
+                            {% if appt.status in ['pending', 'booked'] %}
+                                <div class="flex gap-2">
+                                    <button class="px-3 py-1.5 text-xs rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition cursor-pointer" onclick="updateStatus({{ appt.id }}, 'accepted')">Accept</button>
+                                    <button class="px-3 py-1.5 text-xs rounded-xl border border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-500/10 font-bold transition cursor-pointer" onclick="updateStatus({{ appt.id }}, 'rejected')">Reject</button>
+                                </div>
+                            {% elif appt.status == 'accepted' %}
+                                <div class="flex gap-2">
+                                    <a href="/chat/session/{{ appt.id }}" class="px-3 py-1.5 text-xs rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold border border-[#D6C49D] transition cursor-pointer">Open Chat</a>
+                                    <button class="px-3 py-1.5 text-xs rounded-xl border border-[#E5E5E0] dark:border-[#2B3038] text-[#404040] dark:text-[#D0D2D5] hover:bg-[#FAF9F6] dark:hover:bg-[#0F1115] font-bold transition cursor-pointer" onclick="updateStatus({{ appt.id }}, 'completed')">Mark Completed</button>
+                                </div>
+                            {% elif appt.status == 'completed' %}
+                                <a href="/chat/session/{{ appt.id }}" class="px-3 py-1.5 text-xs rounded-xl bg-[#FAF9F6] dark:bg-[#0F1115] hover:bg-[#FFFFFF] text-[#111111] dark:text-[#F5F5F3] border border-[#E5E5E0] dark:border-[#2B3038] font-bold transition cursor-pointer">View Chat</a>
+                            {% else %}
+                                <span class="text-[#737373] dark:text-[#A5A8AD] text-xs">—</span>
+                            {% endif %}
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% else %}
+                    <tr id="emptyStateRow">
+                        <td colspan="{% if role == 'Counselor' %}4{% else %}5{% endif %}" class="px-6 py-8 text-center text-[#737373] dark:text-[#A5A8AD] bg-[#FAF9F6] dark:bg-[#0F1115]">You have no appointment requests.</td>
+                    </tr>
+                    {% endfor %}
+                    <tr id="noResultsRow" class="hidden">
+                        <td colspan="{% if role == 'Counselor' %}4{% else %}5{% endif %}" class="px-6 py-8 text-center text-[#737373] dark:text-[#A5A8AD] bg-[#FAF9F6] dark:bg-[#0F1115]">No appointments match your filters.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- acceptModal retained for any legacy path that may still call openAcceptModal, but Mentor uses direct updateStatus. -->
+<div id="acceptModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#111111]/40 backdrop-blur-xs transition-opacity">
+    <div class="bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] rounded-2xl w-full max-w-md p-6 shadow-xl relative animate-fade-up">
+        <div class="flex justify-between items-center mb-5">
+            <h5 class="text-lg font-bold text-[#111111] dark:text-[#F5F5F3] font-display">Accept Appointment</h5>
+            <button type="button" class="text-[#525252] hover:text-[#111111] dark:text-[#A5A8AD] dark:hover:text-white transition cursor-pointer" onclick="closeAcceptModal()">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <input type="hidden" id="acceptApptId">
+        <div class="flex justify-end gap-3">
+            <button type="button" class="px-4 py-2 rounded-xl text-sm font-semibold border border-[#E5E5E0] dark:border-[#2B3038] text-[#404040] dark:text-[#D0D2D5] hover:bg-[#FAF9F6] dark:hover:bg-[#0F1115] transition cursor-pointer" onclick="closeAcceptModal()">Cancel</button>
+            <button type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer" onclick="confirmAccept()">Accept</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function openAcceptModal(id) {
+    document.getElementById('acceptApptId').value = id;
+    document.getElementById('acceptModal').classList.remove('hidden');
+}
+
+function closeAcceptModal() {
+    document.getElementById('acceptModal').classList.add('hidden');
+}
+
+async function confirmAccept() {
+    const id = document.getElementById('acceptApptId').value;
+    await updateStatus(id, 'accepted');
+}
+
+async function updateStatus(id, status, meetingLink = '') {
+    if (status === 'rejected' && !confirm('Are you sure you want to reject this request?')) return;
+    
+    try {
+        const res = await fetch('/appointments/api/status', {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ appointment_id: id, status: status, meeting_link: meetingLink })
+        });
+        const data = await res.json();
+        if (data.success) location.reload();
+        else alert(data.error || 'Failed to update status.');
+    } catch (err) {
+        alert('An error occurred.');
+    }
+}
+
+function filterAppointments() {
+    const searchVal = document.getElementById('searchInput').value.toLowerCase();
+    const statusVal = document.getElementById('statusFilter').value.toLowerCase();
+    const dateVal = document.getElementById('dateFilter').value;
+    
+    const rows = document.querySelectorAll('.appt-row');
+    let visibleCount = 0;
+    
+    rows.forEach(row => {
+        const textContent = row.textContent.toLowerCase();
+        const rowStatus = row.getAttribute('data-status').toLowerCase();
+        const rowDate = row.getAttribute('data-date'); // YYYY-MM-DD
+        
+        const matchesSearch = !searchVal || textContent.includes(searchVal);
+        const matchesStatus = !statusVal || rowStatus === statusVal;
+        const matchesDate = !dateVal || rowDate === dateVal;
+        
+        if (matchesSearch && matchesStatus && matchesDate) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    
+    const noResultsRow = document.getElementById('noResultsRow');
+    if (noResultsRow) {
+        if (visibleCount === 0 && rows.length > 0) {
+            noResultsRow.classList.remove('hidden');
+        } else {
+            noResultsRow.classList.add('hidden');
+        }
+    }
+}
+
+function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('dateFilter').value = '';
+    filterAppointments();
+}
+</script>
+{% endblock %}

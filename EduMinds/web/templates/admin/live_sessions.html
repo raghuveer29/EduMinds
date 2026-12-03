@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+{% block page_title %}Admin Console - Live Sessions{% endblock %}
+{% block content %}
+<div class="p-6 space-y-6 animate-fade-up max-w-[1400px] mx-auto">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+    <div>
+      <h2 class="text-xl font-display font-semibold text-[#111111]">Live Sessions Management</h2>
+      <p class="text-sm text-[#555550] mt-1">Monitor and manage all live mentoring sessions.</p>
+    </div>
+  </div>
+
+  <!-- Summary KPI Cards -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    {% for label, count, icon, color in [
+      ('Total Sessions', summary.total,     'total', 'brand'),
+      ('Scheduled',      summary.scheduled, 'scheduled', 'amber'),
+      ('Active Now',     summary.active,    'active', 'emerald'),
+      ('Completed',      summary.completed, 'completed',  'slate'),
+    ] %}
+    <div class="rounded-2xl bg-ink-900 border border-ink-700 p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="text-xs uppercase tracking-wider text-[#555550]">{{ label }}</div>
+        <div class="h-9 w-9 rounded-xl bg-ink-800/60 border border-ink-700/80 grid place-items-center shrink-0">
+          {% if icon == 'total' %}
+          <svg class="h-4 w-4 text-[#2A2A27]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+          {% elif icon == 'scheduled' %}
+          <svg class="h-4 w-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9 3.75h.008v.008H12v-.008Z"/></svg>
+          {% elif icon == 'active' %}
+          <span class="relative flex h-3 w-3 items-center justify-center" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          {% else %}
+          <svg class="h-4 w-4 text-[#2A2A27]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          {% endif %}
+        </div>
+      </div>
+      <div class="text-3xl font-semibold
+        {% if color == 'amber' %}text-amber-400
+        {% elif color == 'emerald' %}text-emerald-400
+        {% elif color == 'slate' %}text-[#2A2A27]
+        {% else %}text-amber-800 {% endif %}">
+        {{ count }}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- Filters & Search -->
+  <div class="rounded-2xl bg-ink-900 border border-ink-700 p-5">
+    <form method="GET" action="{{ url_for('admin.live_sessions') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+
+      <div>
+        <label class="block text-xs font-semibold text-[#555550] uppercase tracking-wider mb-2">Search</label>
+        <input type="text" name="search" value="{{ filters.search }}" placeholder="Title, topic, mentor..."
+          class="w-full bg-ink-800 border border-ink-600 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-brand-500 transition">
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-[#555550] uppercase tracking-wider mb-2">Status</label>
+        <select name="status" class="w-full bg-ink-800 border border-ink-600 rounded-xl px-4 py-2 text-sm text-[#111111] focus:outline-none focus:border-brand-500 transition">
+          <option value="all"       {% if filters.status == 'all'       %}selected{% endif %}>All Statuses</option>
+          <option value="scheduled" {% if filters.status == 'scheduled' %}selected{% endif %}>Scheduled</option>
+          <option value="active"    {% if filters.status == 'active'    %}selected{% endif %}>Active</option>
+          <option value="completed" {% if filters.status == 'completed' %}selected{% endif %}>Completed</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-[#555550] uppercase tracking-wider mb-2">Mentor</label>
+        <select name="mentor" class="w-full bg-ink-800 border border-ink-600 rounded-xl px-4 py-2 text-sm text-[#111111] focus:outline-none focus:border-brand-500 transition">
+          <option value="all" {% if filters.mentor == 'all' %}selected{% endif %}>All Mentors</option>
+          {% for m in mentor_list %}
+          <option value="{{ m.mentor_username }}" {% if filters.mentor == m.mentor_username %}selected{% endif %}>
+            {{ m.full_name }} (@{{ m.mentor_username }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-[#555550] uppercase tracking-wider mb-2">Date</label>
+        <select name="date_range" class="w-full bg-ink-800 border border-ink-600 rounded-xl px-4 py-2 text-sm text-[#111111] focus:outline-none focus:border-brand-500 transition">
+          <option value="all"      {% if filters.date_range == 'all'      %}selected{% endif %}>All Dates</option>
+          <option value="upcoming" {% if filters.date_range == 'upcoming' %}selected{% endif %}>Upcoming Only</option>
+          <option value="past"     {% if filters.date_range == 'past'     %}selected{% endif %}>Past Only</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-4 flex justify-end gap-3 pt-2">
+        <a href="{{ url_for('admin.live_sessions') }}"
+          class="px-4 py-2 rounded-xl border border-ink-600 hover:bg-ink-800 text-sm font-medium text-[#2A2A27] transition">
+          Clear Filters
+        </a>
+        <button type="submit"
+          class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-sm font-semibold text-[#111111] transition">
+          Apply Filters
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Sessions Table -->
+  <div class="rounded-2xl bg-ink-900 border border-ink-700 overflow-hidden shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm whitespace-nowrap">
+        <thead class="bg-ink-800/50 text-[#2A2A27] border-b border-ink-700">
+          <tr>
+            <th class="px-6 py-4 font-medium">Session</th>
+            <th class="px-6 py-4 font-medium">Mentor</th>
+            <th class="px-6 py-4 font-medium">Date & Time</th>
+            <th class="px-6 py-4 font-medium">Status</th>
+            <th class="px-6 py-4 font-medium">Participants</th>
+            <th class="px-6 py-4 font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-ink-700">
+          {% for sess in sessions %}
+          <tr class="hover:bg-ink-800/30 transition">
+            <td class="px-6 py-4">
+              <div class="font-medium text-[#111111]">{{ sess.title }}</div>
+              <div class="text-xs text-[#555550]">{{ sess.topic }}</div>
+              {% if sess.academic_category and sess.academic_category != 'General' %}
+              <div class="text-xs text-amber-800  mt-0.5">{{ sess.academic_category }}</div>
+              {% endif %}
+            </td>
+            <td class="px-6 py-4">
+              <div class="font-medium text-[#111111]">{{ sess.mentor_name }}</div>
+              <div class="text-xs text-[#555550]">@{{ sess.mentor_username }}</div>
+            </td>
+            <td class="px-6 py-4">
+              <span class="font-medium text-[#111111] block">{{ sess.session_date }}</span>
+              <span class="text-xs text-[#555550]">{{ sess.start_time }}
+                {% if sess.end_time_or_duration %}
+                  &nbsp;·&nbsp;{{ sess.end_time_or_duration }}h
+                {% endif %}
+              </span>
+            </td>
+            <td class="px-6 py-4">
+              {% if sess.status == 'scheduled' %}
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-amber-500/10 text-amber-800  border border-amber-500/20">Scheduled</span>
+              {% elif sess.status == 'active' %}
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-800  border border-emerald-500/20">Active</span>
+              {% elif sess.status == 'completed' %}
+                <span class="status-badge-completed px-2.5 py-1 rounded-md text-xs font-medium bg-[#F3F4F6] text-[#404040] border border-[#D1D5DB] dark:bg-slate-500/10  dark:border-slate-500/20">Completed</span>
+              {% else %}
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#F3F4F6] text-[#404040] border border-[#D1D5DB] dark:bg-slate-600/20  border-slate-600/20">{{ sess.status | capitalize }}</span>
+              {% endif %}
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="text-center">
+                  <div class="text-base font-semibold text-[#111111]">{{ sess.invited_count }}</div>
+                  <div class="text-[10px] text-[#555550] uppercase tracking-wider">Invited</div>
+                </div>
+                <div class="text-[#666660]">|</div>
+                <div class="text-center">
+                  <div class="text-base font-semibold text-emerald-400">{{ sess.joined_count }}</div>
+                  <div class="text-[10px] text-[#555550] uppercase tracking-wider">Joined</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-right space-x-1">
+              <button onclick="openSessionModal({{ sess | tojson | forceescape }})"
+                class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-ink-800 border border-ink-600 hover:bg-ink-700 text-[#111111] transition">
+                Details
+              </button>
+              {% if sess.status in ['scheduled', 'active'] %}
+              <button onclick="confirmEndSession({{ sess.id }}, '{{ sess.title | e }}')"
+                class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-red-500/30 hover:bg-red-500/10 text-red-400 transition">
+                End
+              </button>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="px-6 py-10 text-center text-[#555550] bg-ink-800/10">
+              No live sessions found matching the current filters.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Session Details Modal -->
+<div id="sessionModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="bg-ink-900 border border-ink-700 rounded-3xl w-full max-w-lg p-6 shadow-2xl relative animate-fade-up">
+    <div class="flex justify-between items-center mb-5 border-b border-ink-800 pb-3">
+      <h3 class="text-lg font-semibold font-display text-[#111111]">Session Details</h3>
+      <button type="button" class="text-[#555550] hover:text-white transition" onclick="closeSessionModal()">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="sessionModalBody" class="space-y-4 max-h-[65vh] overflow-y-auto pr-1"></div>
+    <div class="flex justify-end gap-3 mt-5 pt-4 border-t border-ink-800">
+      <button onclick="closeSessionModal()"
+        class="px-4 py-2 rounded-xl border border-ink-600 hover:bg-ink-800 text-sm font-medium text-[#2A2A27] transition">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- End Session Confirm Modal -->
+<div id="endModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+  <div class="bg-ink-900 border border-ink-700 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+    <div class="flex items-start gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 text-lg flex-shrink-0">!</div>
+      <div>
+        <h3 class="text-base font-semibold text-[#111111] mb-1">End Live Session?</h3>
+        <p id="endModalText" class="text-sm text-[#555550]"></p>
+      </div>
+    </div>
+    <input type="hidden" id="endSessionId">
+    <div class="flex justify-end gap-3 mt-4">
+      <button type="button" onclick="closeEndModal()"
+        class="px-4 py-2 rounded-xl border border-ink-600 text-sm font-medium text-[#2A2A27] hover:bg-ink-800 transition">
+        Cancel
+      </button>
+      <button type="button" onclick="submitEndSession()"
+        class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold text-white transition">
+        End Session
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openSessionModal(sess) {
+  const body = document.getElementById('sessionModalBody');
+  let statusBadge = '';
+  if (sess.status === 'scheduled') {
+    statusBadge = '<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-800  border border-amber-500/20">Scheduled</span>';
+  } else if (sess.status === 'active') {
+    statusBadge = '<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-800  border border-emerald-500/20">Active</span>';
+  } else if (sess.status === 'completed') {
+    statusBadge = '<span class="status-badge-completed px-2.5 py-1 rounded-md text-xs font-semibold bg-[#F3F4F6] text-[#404040] border border-[#D1D5DB] dark:bg-slate-500/10  dark:border-slate-500/20">Completed</span>';
+  } else {
+    statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#F3F4F6] text-[#404040] border border-[#D1D5DB] dark:bg-slate-600/20  border-slate-600/20">${sess.status}</span>`;
+  }
+
+  body.innerHTML = `
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Title</label>
+        <div class="text-sm font-semibold text-[#111111]">${sess.title}</div>
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Topic</label>
+        <div class="text-sm text-[#2A2A27]">${sess.topic}</div>
+      </div>
+    </div>
+
+    <div class="border-t border-ink-800 pt-3 grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Mentor</label>
+        <div class="text-sm font-semibold text-[#111111]">${sess.mentor_name}</div>
+        <div class="text-xs text-[#666660]">@${sess.mentor_username}</div>
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Category</label>
+        <div class="text-sm text-[#2A2A27]">${sess.academic_category || 'General'}</div>
+      </div>
+    </div>
+
+    <div class="border-t border-ink-800 pt-3 grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Date</label>
+        <div class="text-sm text-[#111111] font-medium flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-[#555550] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9 3.75h.008v.008H12v-.008Z"/></svg>
+          <span>${sess.session_date}</span>
+        </div>
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Start Time</label>
+        <div class="text-sm text-[#111111] font-medium flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-[#555550] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          <span>${sess.start_time}${sess.end_time_or_duration ? ' · ' + sess.end_time_or_duration + 'h' : ''}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-ink-800 pt-3">
+      <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Status</label>
+      ${statusBadge}
+    </div>
+
+    <div class="border-t border-ink-800 pt-3">
+      <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-2">Participants</label>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-ink-800/40 rounded-xl p-3">
+          <div class="text-xl font-bold text-[#111111]">${sess.participant_limit}</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#555550]">Capacity</div>
+        </div>
+        <div class="bg-ink-800/40 rounded-xl p-3">
+          <div class="text-xl font-bold text-[#111111]">${sess.invited_count}</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#555550]">Invited</div>
+        </div>
+        <div class="bg-ink-800/40 rounded-xl p-3">
+          <div class="text-xl font-bold text-emerald-400">${sess.joined_count}</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#555550]">Joined</div>
+        </div>
+      </div>
+    </div>
+
+    ${sess.description ? `
+    <div class="border-t border-ink-800 pt-3">
+      <label class="block text-[10px] uppercase font-bold text-[#555550] tracking-wider mb-1">Description</label>
+      <div class="text-xs text-[#2A2A27] bg-ink-800/40 rounded-xl p-3 border border-ink-800">${sess.description}</div>
+    </div>` : ''}
+
+    <div class="border-t border-ink-800 pt-3 text-[10px] text-[#666660]">
+      Session ID: ${sess.id} &nbsp;·&nbsp; Created: ${sess.created_at || 'N/A'}
+    </div>
+  `;
+  document.getElementById('sessionModal').classList.remove('hidden');
+}
+
+function closeSessionModal() {
+  document.getElementById('sessionModal').classList.add('hidden');
+}
+
+function confirmEndSession(sessionId, title) {
+  document.getElementById('endSessionId').value = sessionId;
+  document.getElementById('endModalText').textContent =
+    `This will mark "${title}" as Completed. Connected participants will be notified. This cannot be undone.`;
+  document.getElementById('endModal').classList.remove('hidden');
+}
+
+function closeEndModal() {
+  document.getElementById('endModal').classList.add('hidden');
+}
+
+async function submitEndSession() {
+  const id = document.getElementById('endSessionId').value;
+  closeEndModal();
+  try {
+    const res = await fetch(`/admin/live_sessions/${id}/end`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    const data = await res.json();
+    if (data.success) {
+      location.reload();
+    } else {
+      alert(data.error || 'Failed to end session.');
+    }
+  } catch (err) {
+    console.error(err);
+    alert('An error occurred. Please try again.');
+  }
+}
+</script>
+{% endblock %}
+

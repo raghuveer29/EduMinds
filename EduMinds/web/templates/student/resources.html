@@ -1,0 +1,756 @@
+{% extends "base.html" %}
+
+{% block title %}Resources – EduMinds{% endblock %}
+{% block page_title %}Resources{% endblock %}
+
+{% block content %}
+
+<div class="p-4 sm:p-6 space-y-6 max-w-[1400px] mx-auto min-h-screen bg-[#FAF9F6]">
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE HEADER
+  ═══════════════════════════════════════════════════════ -->
+  <section class="rounded-2xl bg-white border border-[#E5E5E0] p-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+
+      <!-- Header text -->
+      <div>
+        <div class="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F0] border border-[#E5E5E0] px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#404040] uppercase mb-2">
+          <svg class="w-3.5 h-3.5 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          Learning Library
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+          Curated Resources
+        </h2>
+
+        <p class="text-xs text-[#525252] mt-1 max-w-2xl leading-relaxed">
+          Explore useful study materials, educational websites, and personalized resources selected to support your learning journey.
+        </p>
+      </div>
+
+      <!-- Resource statistics -->
+      <div class="flex flex-wrap gap-3">
+        <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] px-4 py-3 min-w-[110px]">
+          <div class="text-[10px] uppercase tracking-wider font-bold text-[#666666]">
+            Resources
+          </div>
+          <div class="text-2xl font-extrabold text-[#111111] mt-1">
+            {{ resources|length if resources else 0 }}
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] px-4 py-3 min-w-[110px]">
+          <div class="text-[10px] uppercase tracking-wider font-bold text-[#666666]">
+            Categories
+          </div>
+          <div id="categoryCount" class="text-2xl font-extrabold text-[#111111] mt-1">
+            0
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       RECOMMENDED FOR YOU
+  ═══════════════════════════════════════════════════════ -->
+
+  <section class="space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-base font-bold text-[#111111] tracking-tight flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+            Recommended for You
+          </h3>
+        </div>
+        <p class="text-xs text-[#666666] mt-0.5">
+          Resources selected based on your goals and learning progress.
+        </p>
+      </div>
+
+      {% if recommended_resources %}
+      <span class="text-[11px] font-bold text-[#111111] bg-[#F1E2C2] border border-[#E2D2B0] px-3 py-1 rounded-md self-start sm:self-auto">
+        Personalized
+      </span>
+      {% endif %}
+    </div>
+
+    {% if recommended_resources and recommended_resources|length > 0 %}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {% for r in recommended_resources %}
+      <a href="{{ r['link'] }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="recommended-card group relative rounded-2xl bg-white border border-[#E5E5E0] hover:border-[#CCCCCC] p-5 transition-all duration-200 hover:shadow-md flex flex-col justify-between">
+
+        <div>
+          <!-- Top row -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#F5F5F0] text-[#111111] border border-[#E5E5E0] truncate max-w-[150px]">
+              {{ r['category'] or 'General' }}
+            </span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A] shrink-0">
+              Recommended
+            </span>
+          </div>
+
+          <!-- Title -->
+          <h4 class="font-bold text-sm text-[#111111] group-hover:text-[#404040] transition-colors line-clamp-2">
+            {{ r['title'] }}
+          </h4>
+
+          {% if r['description'] %}
+          <p class="text-xs text-[#525252] mt-1.5 line-clamp-2 leading-relaxed">
+            {{ r['description'] }}
+          </p>
+          {% endif %}
+        </div>
+
+        <!-- Recommendation reason -->
+        <div class="mt-4 pt-3 border-t border-[#E5E5E0] flex items-center justify-between gap-3">
+          <span class="text-[11px] text-[#666666] font-medium truncate" title="{{ r['recommendation_reason'] }}">
+            {{ r['recommendation_reason'] }}
+          </span>
+          <span class="text-[#111111] font-bold text-[11px] flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
+            Open
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </div>
+
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shrink-0">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-[#111111]">
+            Personalized recommendations are coming
+          </h4>
+          <p class="text-xs text-[#525252] mt-1 leading-relaxed">
+            Complete more of your academic profile or practice quizzes to receive resources tailored to your learning needs.
+          </p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       EXPLORE ALL RESOURCES
+  ═══════════════════════════════════════════════════════ -->
+
+  <section class="space-y-4">
+    <!-- Section heading -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <h3 class="text-base font-bold text-[#111111] tracking-tight flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          Explore All Resources
+        </h3>
+        <p class="text-xs text-[#666666] mt-0.5">
+          Search, filter, and discover learning materials.
+        </p>
+      </div>
+
+      {% if resources %}
+      <span id="resultCount" class="text-[11px] font-bold text-[#404040] bg-[#F5F5F0] border border-[#E5E5E0] px-3 py-1 rounded-md">
+        {{ resources|length }} resources
+      </span>
+      {% endif %}
+    </div>
+
+    {% if resources and resources|length > 0 %}
+
+    <!-- ═══════════════════════════════════════════════════════
+         SEARCH / FILTER TOOLBAR
+    ═══════════════════════════════════════════════════════ -->
+
+    <section class="rounded-2xl bg-white border border-[#E5E5E0] p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row gap-4">
+
+        <!-- Search -->
+        <div class="flex-1">
+          <label for="searchInput" class="block text-[10px] uppercase tracking-wider font-bold text-[#666666] mb-1.5">
+            Search resources
+          </label>
+
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#666666]">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+
+            <input id="searchInput"
+                   type="text"
+                   oninput="handleSearch(this.value)"
+                   placeholder="Search by title, description, or category..."
+                   autocomplete="off"
+                   class="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] text-[#111111] placeholder-[#666666] focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition-all">
+
+            <!-- Clear button -->
+            <button id="clearSearchBtn"
+                    onclick="clearSearch()"
+                    type="button"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 h-6 w-6 rounded-md bg-[#E5E5E0] hover:bg-[#CCCCCC] text-[#111111] transition items-center justify-center text-xs font-bold">
+              ×
+            </button>
+          </div>
+        </div>
+
+        <!-- Web Search -->
+        <div class="lg:w-auto flex items-end">
+          <button onclick="triggerOnlineSearch()"
+                  id="webSearchBtn"
+                  type="button"
+                  class="w-full lg:w-auto px-5 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#E2D2B0] transition-all flex items-center justify-center gap-2 shadow-sm">
+            <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.6 9h16.8M3.6 15h16.8" />
+            </svg>
+            <span>Search Web</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Category filters -->
+      <div class="mt-4 pt-4 border-t border-[#E5E5E0]">
+        <div class="flex items-center justify-between gap-3 mb-2.5">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-[#666666]">
+            Categories
+          </span>
+
+          <button onclick="resetFilters()"
+                  type="button"
+                  class="text-[11px] font-bold text-[#111111] hover:underline transition-colors">
+            Reset filters
+          </button>
+        </div>
+
+        {% set categories = [] %}
+        {% for r in resources %}
+          {% set cat = r['category'] or 'General' %}
+          {% if cat not in categories %}
+            {% set _ = categories.append(cat) %}
+          {% endif %}
+        {% endfor %}
+
+        <div id="categoryTabs" class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+          <!-- All -->
+          <button class="category-tab active bg-[#111111] text-white border border-[#111111] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition shrink-0"
+                  onclick="filterCategory(this, 'all')"
+                  type="button">
+            All
+          </button>
+
+          {% for cat in categories %}
+          <button class="category-tab bg-white text-[#525252] border border-[#E5E5E0] hover:bg-[#FAF9F6] hover:text-[#111111] px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition shrink-0"
+                  onclick="filterCategory(this, {{ cat|tojson }})"
+                  type="button">
+            {{ cat }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         RESOURCE GRID
+    ═══════════════════════════════════════════════════════ -->
+
+    <section>
+      <div id="resources-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        {% for r in resources %}
+        {% set cat_class = r['category'] or 'General' %}
+
+        <a href="{{ r['link'] }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="resource-card group relative rounded-2xl bg-white border border-[#E5E5E0] hover:border-[#CCCCCC] p-5 transition-all duration-200 hover:shadow-md flex flex-col justify-between"
+           data-category="{{ cat_class }}"
+           data-title="{{ r['title'] }}"
+           data-description="{{ r['description'] or '' }}">
+
+          <div>
+            <!-- Card top -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#F5F5F0] text-[#111111] border border-[#E5E5E0] truncate max-w-[150px]">
+                {{ cat_class }}
+              </span>
+
+              <div class="w-7 h-7 rounded-md bg-[#FAF9F6] border border-[#E5E5E0] flex items-center justify-center text-[#666666] group-hover:text-[#111111] transition-all shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Title & Icon -->
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shrink-0 mt-0.5">
+                {% if 'youtube' in (r['link'] or '')|lower %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                {% elif 'github' in (r['link'] or '')|lower %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                {% elif '.pdf' in (r['link'] or '')|lower %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                {% else %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                {% endif %}
+              </div>
+
+              <div class="min-w-0">
+                <h4 class="font-bold text-sm text-[#111111] group-hover:text-[#404040] transition-colors line-clamp-2">
+                  {{ r['title'] }}
+                </h4>
+              </div>
+            </div>
+
+            <!-- Description -->
+            {% if r['description'] %}
+            <p class="text-xs text-[#525252] mt-3 line-clamp-3 leading-relaxed">
+              {{ r['description'] }}
+            </p>
+            {% else %}
+            <p class="text-xs text-[#666666] italic mt-3">
+              No description available for this resource.
+            </p>
+            {% endif %}
+          </div>
+
+          <!-- Bottom action -->
+          <div class="mt-4 pt-3 border-t border-[#E5E5E0] flex items-center justify-between gap-3">
+            <span class="text-[10px] text-[#666666] font-medium truncate">
+              Educational Resource
+            </span>
+
+            <span class="text-[#111111] font-bold text-[11px] flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
+              Open Resource
+              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
+          </div>
+
+        </a>
+        {% endfor %}
+
+      </div>
+
+
+      <!-- ═════════════════════════════════════════════════════
+           FILTER EMPTY STATE
+      ═════════════════════════════════════════════════════ -->
+
+      <div id="resources-empty-state"
+           class="hidden rounded-2xl bg-white border border-[#E5E5E0] p-8 text-center flex-col items-center justify-center gap-3 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-[#111111]">
+            No matching resources
+          </h3>
+          <p class="text-xs text-[#666666] mt-1 max-w-md leading-relaxed">
+            We couldn't find a local resource matching your search or selected category.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 mt-1">
+          <button onclick="resetFilters()"
+                  type="button"
+                  class="px-4 py-2 rounded-xl bg-[#F5F5F0] hover:bg-[#E5E5E0] border border-[#E5E5E0] text-[#111111] text-xs font-bold transition">
+            Reset Filters
+          </button>
+
+          <button onclick="triggerOnlineSearch()"
+                  type="button"
+                  class="px-4 py-2 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#E2D2B0] text-xs font-bold transition inline-flex items-center gap-1.5">
+            Find Online Resources
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    {% else %}
+
+    <!-- ═════════════════════════════════════════════════════
+         NO LOCAL RESOURCES
+    ═════════════════════════════════════════════════════ -->
+
+    <section class="rounded-2xl bg-white border border-[#E5E5E0] p-12 text-center flex flex-col items-center justify-center shadow-sm">
+      <div class="w-12 h-12 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] mb-3">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+
+      <h3 class="text-base font-bold text-[#111111]">
+        No resources available yet
+      </h3>
+
+      <p class="text-xs text-[#666666] max-w-md leading-relaxed mt-1">
+        Administrators haven't added any study resources yet. You can still search trusted online sources below.
+      </p>
+    </section>
+
+    {% endif %}
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       TRUSTED ONLINE RESOURCES
+  ═══════════════════════════════════════════════════════ -->
+
+  <section id="online-resources-section" class="hidden space-y-4 pt-6 border-t border-[#E5E5E0]">
+    <!-- Online header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-base font-bold text-[#111111] tracking-tight">
+            Trusted Online Discoveries
+          </h3>
+        </div>
+        <p class="text-xs text-[#666666] mt-0.5">
+          Educational resources discovered from online sources.
+        </p>
+      </div>
+
+      <span id="online-status-lbl" class="text-[11px] font-bold text-[#404040] bg-[#F5F5F0] border border-[#E5E5E0] px-3 py-1 rounded-md self-start sm:self-auto">
+        Verified educational sources
+      </span>
+    </div>
+
+    <!-- Online loading/result grid -->
+    <div id="online-resources-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    </div>
+
+    <!-- Online message -->
+    <div id="online-message-box" class="hidden rounded-2xl bg-white border border-[#E5E5E0] p-6 text-center shadow-sm">
+      <p id="online-message-text" class="text-xs text-[#525252]">
+      </p>
+    </div>
+  </section>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+
+<script>
+
+  let activeCategory = 'all';
+  let activeSearch = '';
+
+  /* INITIALIZE PAGE */
+  document.addEventListener('DOMContentLoaded', function () {
+    updateCategoryCount();
+    updateFilters();
+  });
+
+  /* CATEGORY COUNT */
+  function updateCategoryCount() {
+    const cards = document.querySelectorAll('.resource-card');
+    const categories = new Set();
+    cards.forEach(card => {
+      const category = card.dataset.category;
+      if (category) {
+        categories.add(category);
+      }
+    });
+
+    const categoryCount = document.getElementById('categoryCount');
+    if (categoryCount) {
+      categoryCount.textContent = categories.size;
+    }
+  }
+
+  /* UPDATE FILTERS */
+  function updateFilters() {
+    const cards = document.querySelectorAll('.resource-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const title = (card.dataset.title || '').toLowerCase();
+      const description = (card.dataset.description || '').toLowerCase();
+      const category = (card.dataset.category || '').toLowerCase();
+
+      const matchesCategory = activeCategory === 'all' || category === activeCategory.toLowerCase();
+      const matchesSearch = !activeSearch || title.includes(activeSearch) || description.includes(activeSearch) || category.includes(activeSearch);
+
+      if (matchesCategory && matchesSearch) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    updateResultCount(visibleCount);
+    updateEmptyState(visibleCount);
+  }
+
+  /* RESULT COUNT */
+  function updateResultCount(count) {
+    const resultCount = document.getElementById('resultCount');
+    if (!resultCount) return;
+
+    if (count === 1) {
+      resultCount.textContent = '1 resource';
+    } else {
+      resultCount.textContent = `${count} resources`;
+    }
+  }
+
+  /* EMPTY STATE */
+  function updateEmptyState(visibleCount) {
+    const emptyState = document.getElementById('resources-empty-state');
+    if (!emptyState) return;
+
+    if (visibleCount === 0) {
+      emptyState.classList.remove('hidden');
+      emptyState.classList.add('flex');
+    } else {
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+    }
+  }
+
+  /* CATEGORY FILTER */
+  function filterCategory(btn, category) {
+    activeCategory = category;
+
+    document.querySelectorAll('.category-tab').forEach(tab => {
+      tab.classList.remove('bg-[#111111]', 'text-white', 'border-[#111111]');
+      tab.classList.add('bg-white', 'text-[#525252]', 'border-[#E5E5E0]');
+    });
+
+    btn.classList.remove('bg-white', 'text-[#525252]', 'border-[#E5E5E0]');
+    btn.classList.add('bg-[#111111]', 'text-white', 'border-[#111111]');
+
+    updateFilters();
+  }
+
+  /* SEARCH */
+  function handleSearch(value) {
+    activeSearch = (value || '').toLowerCase().trim();
+    const clearBtn = document.getElementById('clearSearchBtn');
+
+    if (clearBtn) {
+      if (activeSearch.length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+    }
+
+    updateFilters();
+  }
+
+  /* CLEAR SEARCH */
+  function clearSearch() {
+    const input = document.getElementById('searchInput');
+    if (input) input.value = '';
+    activeSearch = '';
+
+    const clearBtn = document.getElementById('clearSearchBtn');
+    if (clearBtn) {
+      clearBtn.classList.add('hidden');
+      clearBtn.classList.remove('flex');
+    }
+
+    updateFilters();
+  }
+
+  /* RESET FILTERS */
+  function resetFilters() {
+    activeCategory = 'all';
+    activeSearch = '';
+
+    const input = document.getElementById('searchInput');
+    if (input) input.value = '';
+
+    const clearBtn = document.getElementById('clearSearchBtn');
+    if (clearBtn) {
+      clearBtn.classList.add('hidden');
+      clearBtn.classList.remove('flex');
+    }
+
+    const tabs = document.querySelectorAll('.category-tab');
+    tabs.forEach((tab, index) => {
+      tab.classList.remove('bg-[#111111]', 'text-white', 'border-[#111111]');
+      tab.classList.add('bg-white', 'text-[#525252]', 'border-[#E5E5E0]');
+
+      if (index === 0) {
+        tab.classList.remove('bg-white', 'text-[#525252]', 'border-[#E5E5E0]');
+        tab.classList.add('bg-[#111111]', 'text-white', 'border-[#111111]');
+      }
+    });
+
+    updateFilters();
+  }
+
+  /* ONLINE RESOURCE SEARCH */
+  async function triggerOnlineSearch() {
+    const queryInput = document.getElementById('searchInput');
+    const query = (queryInput ? queryInput.value : activeSearch).trim();
+
+    if (!query || query.length < 2) {
+      if (queryInput) {
+        queryInput.focus();
+        queryInput.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+        setTimeout(() => {
+          queryInput.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+        }, 1200);
+      }
+      alert('Please enter a search topic first.');
+      return;
+    }
+
+    const section = document.getElementById('online-resources-section');
+    const grid = document.getElementById('online-resources-grid');
+    const messageBox = document.getElementById('online-message-box');
+    const messageText = document.getElementById('online-message-text');
+    const statusLbl = document.getElementById('online-status-lbl');
+    const searchBtn = document.getElementById('webSearchBtn');
+
+    section.classList.remove('hidden');
+
+    setTimeout(() => {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+
+    grid.innerHTML = '';
+    messageBox.classList.remove('hidden');
+    messageText.innerHTML = `Finding trusted online resources for <strong class="text-[#111111]">"${escapeHtml(query)}"</strong>...`;
+    statusLbl.textContent = 'Searching...';
+
+    if (searchBtn) {
+      searchBtn.disabled = true;
+      searchBtn.classList.add('opacity-70', 'cursor-not-allowed');
+      searchBtn.innerHTML = `<span>Searching...</span>`;
+    }
+
+    try {
+      const resp = await fetch("{{ url_for('student.search_online_resources') }}?query=" + encodeURIComponent(query));
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+      const data = await resp.json();
+      if (!data.ok) {
+        messageBox.classList.remove('hidden');
+        messageText.textContent = data.error || 'Online resource search is temporarily unavailable.';
+        statusLbl.textContent = 'Search unavailable';
+        return;
+      }
+
+      const results = data.results || [];
+      if (results.length === 0) {
+        messageBox.classList.remove('hidden');
+        messageText.textContent = `No trusted online resources were found for "${query}".`;
+        statusLbl.textContent = '0 results found';
+        return;
+      }
+
+      messageBox.classList.add('hidden');
+      statusLbl.textContent = `${results.length} online sources discovered`;
+
+      grid.innerHTML = results.map(r => {
+        const safeUrl = escapeHtml(r.url || '#');
+        const title = escapeHtml(r.title || 'Online Resource');
+        const description = escapeHtml(r.description || 'Educational resource discovered online.');
+        const domain = escapeHtml(r.domain || 'External');
+        const source = escapeHtml(r.source || 'Online Source');
+
+        return `
+          <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+             class="group relative rounded-2xl bg-white border border-[#E5E5E0] hover:border-[#CCCCCC] p-5 transition-all duration-200 hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#F5F5F0] text-[#111111] border border-[#E5E5E0] truncate max-w-[150px]">
+                  ${domain}
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FAF9F6] text-[#404040] border border-[#E5E5E0]">
+                  Web
+                </span>
+              </div>
+              <h4 class="font-bold text-sm text-[#111111] group-hover:text-[#404040] transition-colors line-clamp-2">
+                ${title}
+              </h4>
+              <p class="text-xs text-[#525252] mt-3 line-clamp-3 leading-relaxed">
+                ${description}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E5E5E0] flex items-center justify-between gap-3">
+              <span class="text-[10px] text-[#666666] font-medium truncate">${source}</span>
+              <span class="text-[#111111] font-bold text-[11px] flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                Open
+                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </span>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+    } catch (err) {
+      console.error('Online resource search error:', err);
+      messageBox.classList.remove('hidden');
+      messageText.textContent = 'Online resource search is temporarily unavailable. Please try again.';
+      statusLbl.textContent = 'Network error';
+    } finally {
+      if (searchBtn) {
+        searchBtn.disabled = false;
+        searchBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+        searchBtn.innerHTML = `
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.6 9h16.8M3.6 15h16.8" />
+          </svg>
+          <span>Search Web</span>
+        `;
+      }
+    }
+  }
+
+  /* BASIC HTML ESCAPE */
+  function escapeHtml(value) {
+    const div = document.createElement('div');
+    div.textContent = value == null ? '' : String(value);
+    return div.innerHTML;
+  }
+
+</script>
+
+{% endblock %}

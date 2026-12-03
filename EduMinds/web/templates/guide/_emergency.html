@@ -1,0 +1,133 @@
+<!-- ======================================================
+     EMERGENCY COUNSELOR USER GUIDE
+     (Rendered strictly for EmergencyCounselor role)
+     ====================================================== -->
+<div class="space-y-6">
+
+  <!-- Quick Table of Contents -->
+  <section class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-5 sm:p-6 shadow-2xs space-y-3">
+    <div class="text-[11px] font-bold uppercase tracking-wider text-[#991B1B]">Emergency Counselor Guide Contents</div>
+    <div class="flex flex-wrap gap-2">
+      <a href="#emergency-portal" class="px-3 py-1.5 rounded-xl bg-[#FEF2F2] hover:bg-[#FEE2E2] border border-[#FECACA] text-xs font-bold text-[#991B1B] transition">Login &amp; Emergency Dashboard</a>
+      <a href="#emergency-queue" class="px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] text-xs font-bold text-[#111111] transition">Queue, Privacy Modes &amp; Accepting</a>
+      <a href="#emergency-session" class="px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] text-xs font-bold text-[#111111] transition">Responding, Refresh Persistence &amp; Ending</a>
+      <a href="#emergency-history" class="px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F1E2C2] border border-[#E5E5E0] text-xs font-bold text-[#111111] transition">Emergency History</a>
+    </div>
+  </section>
+
+  <!-- Portal & Dashboard -->
+  <section id="emergency-portal" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">1. Dedicated Login &amp; Emergency Dashboard</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">How Emergency Responders access the urgent-support portal separately from standard workflows.</p>
+    </div>
+
+    <details open class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Emergency Responder Login &amp; Dashboard</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What it is:</strong> A dedicated Emergency Responder portal and live triage dashboard separate from scheduled appointments.</div>
+          <div><strong class="text-[#111111]">Why it is available:</strong> To ensure urgent student support requests are picked up rapidly without competing with scheduled calendars.</div>
+          <div><strong class="text-[#111111]">What it does:</strong> Signs responders in through the dedicated Emergency Responder login page and presents two live sections—<strong>Waiting Emergency Requests</strong> and your <strong>Active Assigned Sessions</strong>—plus a link to saved session history.</div>
+          <div><strong class="text-[#111111]">Expected benefit:</strong> Immediate visibility into incoming urgent requests as soon as a student submits one.</div>
+        </div>
+        <div>
+          <strong class="text-[#111111]">How to use it step by step:</strong>
+          <ol class="list-decimal pl-5 mt-1 space-y-1">
+            <li>Sign in through the dedicated Emergency Responder login portal using your responder credentials.</li>
+            <li>Keep the <strong>Emergency Dashboard</strong> open while on duty; new requests arrive automatically in the waiting queue.</li>
+          </ol>
+        </div>
+        <div class="rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+          <strong class="text-[#111111]">What is recorded &amp; access:</strong> Responder session assignments, timestamps, and privacy preferences are stored and accessible only to authorized Emergency Responders handling the session.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Pending Queue & Privacy Preferences -->
+  <section id="emergency-queue" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">2. Pending Queue, Privacy Modes &amp; Accepting Requests</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">Understanding student privacy selections and claiming a request safely.</p>
+    </div>
+
+    <details open class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Pending Queue, Identity &amp; Storage Modes, and Accepting a Request</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What it is:</strong> The unassigned live queue of urgent student requests awaiting responder pickup.</div>
+          <div><strong class="text-[#111111]">Why it is available:</strong> So only one responder claims each urgent student session cleanly without duplicate replies.</div>
+          <div><strong class="text-[#111111]">Student choices shown:</strong> Each request indicates whether the student chose <strong>Anonymous</strong> (displays an anonymous label instead of their username) vs <strong>Identified</strong>, and <strong>Temporary</strong> vs <strong>Saved</strong> session storage.</div>
+          <div><strong class="text-[#111111]">What Accepting does:</strong> Assigns the emergency conversation to your responder account, sends an automatic confirmation message directly into the student's chat, and opens the live emergency chat room.</div>
+        </div>
+        <div>
+          <strong class="text-[#111111]">How to accept a request step by step:</strong>
+          <ol class="list-decimal pl-5 mt-1 space-y-1">
+            <li>Review the pending entry in the <strong>Waiting Queue</strong> (note its identity and storage tags).</li>
+            <li>Click <strong>Accept</strong> on the request. This immediately claims the session for you and opens the responder chat window.</li>
+            <li>The student is notified in real time that an emergency counselor is now available so they can continue typing right away.</li>
+          </ol>
+        </div>
+        <div class="rounded-lg bg-[#FEF2F2] border border-[#FECACA] p-3 text-[#7F1D1D]">
+          <strong>What is recorded &amp; access:</strong> Acceptance assigns your responder username to that emergency conversation and triggers the persisted availability confirmation message once per session. Private emergency message text stays encrypted and hidden from Administrators.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Live Chat, Refresh Persistence & Ending -->
+  <section id="emergency-session" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">3. Responding in Emergency Chat, Refresh Persistence &amp; Ending Sessions</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">How active chats reload safely across refreshes and what happens when you end a session.</p>
+    </div>
+
+    <details open class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] overflow-hidden">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm text-[#111111] flex items-center justify-between hover:bg-[#F5F5F0] transition">
+        <span>Active Emergency Chat &amp; Ending the Session</span>
+        <span class="text-xs font-semibold text-[#525252]">Expand / Collapse</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-[#E5E5E0] bg-[#FFFFFF] space-y-3 text-xs text-[#404040] leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><strong class="text-[#111111]">What it is:</strong> A calm, real-time encrypted two-way chat workspace between you and the student in crisis.</div>
+          <div><strong class="text-[#111111]">Why it is available:</strong> To deliver continuous immediate human crisis support until the situation stabilizes.</div>
+          <div><strong class="text-[#111111]">Refresh &amp; continuity behavior:</strong> Messages—including the student's initial message and the system availability notification—are decrypted for the assigned responder and reloaded automatically if you refresh or reopen an active session.</div>
+          <div><strong class="text-[#111111]">When sessions end:</strong> Sessions stay open in your <strong>Active</strong> list until you explicitly click <strong>End Session</strong>.</div>
+        </div>
+        <div>
+          <strong class="text-[#111111]">How to conduct &amp; conclude a session step by step:</strong>
+          <ol class="list-decimal pl-5 mt-1 space-y-1">
+            <li>Read the student's initial message and reply clearly using the chat box.</li>
+            <li>If your browser reloads, refresh normally or reopen the session from <strong>Active Sessions</strong> on the Emergency Dashboard—all previous messages reload automatically.</li>
+            <li>Once the student is safe and the support conversation is complete, click <strong>End Session</strong> to close the live chat for both sides.</li>
+          </ol>
+        </div>
+        <div class="rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+          <strong class="text-[#111111]">Temporary vs. Saved retention:</strong> If the student chose <strong>Save Session</strong>, ended chats move into your saved <strong>Emergency History</strong>. If the student chose <strong>Temporary</strong>, encrypted messages remain visible while active (even across refreshes) and are cleared once you click <strong>End Session</strong>.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Emergency History -->
+  <section id="emergency-history" class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-2xs space-y-4">
+    <div class="border-b border-[#E5E5E0] pb-3.5">
+      <h2 class="font-display text-lg sm:text-xl font-bold text-[#111111]">4. Emergency History (Saved Sessions)</h2>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1">Review past saved emergency sessions handled by your responder account.</p>
+    </div>
+
+    <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-5 space-y-2 text-xs text-[#404040] leading-relaxed">
+      <p>
+        From the Emergency Dashboard, open <strong>Emergency History</strong> to review ended sessions that you personally accepted and that the student permitted to be <strong>Saved</strong>. Temporary emergency conversations do not retain readable message history after ending, and Administrators do not have access to private emergency chat transcripts.
+      </p>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block page_title %}Mentor Profile{% endblock %}
+
+{% block content %}
+<div class="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-6xl space-y-6 animate-fade-up">
+
+    <!-- Profile Header -->
+    <div class="relative overflow-hidden rounded-3xl border border-[#E5E5E0] bg-[#FFFFFF] shadow-xs dark:border-[#2B3038] dark:bg-[#171A20]">
+
+      <div class="relative p-6 sm:p-8">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+
+          <!-- Avatar -->
+          <div class="relative shrink-0">
+            <div id="avatarCircle"
+              class="grid h-24 w-24 place-items-center rounded-3xl
+                     bg-[#F1E2C2] border border-[#D6C49D]
+                     text-3xl font-extrabold uppercase text-[#111111] shadow-xs">
+              {{ (profile.get('name') or session.get('username') or 'M')[0].upper() }}
+            </div>
+
+            <div class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center
+                        justify-center rounded-full border-4 border-[#FFFFFF]
+                        bg-emerald-500 dark:border-[#171A20]">
+              <span class="h-2 w-2 rounded-full bg-[#FFFFFF]"></span>
+            </div>
+          </div>
+
+          <!-- Name -->
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="truncate text-2xl font-bold text-[#111111] sm:text-3xl dark:text-[#F5F5F3]">
+                {{ profile.get('name') or session.get('username') or 'Mentor' }}
+              </h1>
+
+              <span class="rounded-full border border-[#D6C49D]
+                           bg-[#F1E2C2]/40 px-3 py-1 text-xs font-bold
+                           text-[#111111]
+                           dark:border-[#F1E2C2]/30 dark:bg-[#F1E2C2]/15
+                           dark:text-[#F1E2C2]">
+                Professional Mentor
+              </span>
+            </div>
+
+            <p class="mt-2 text-sm text-[#525252] dark:text-[#A5A8AD]">
+              {{ profile.get('department') or 'Mentoring Department' }}
+
+              {% if profile.get('year_of_study') %}
+                · {{ profile.get('year_of_study') }} years experience
+              {% endif %}
+            </p>
+
+            <p class="mt-3 max-w-2xl text-sm leading-6 text-[#404040] dark:text-[#D0D2D5]">
+              {{ profile.get('bio') or
+                 'Build your mentor profile so students can understand your experience and areas of expertise.' }}
+            </p>
+          </div>
+
+          <!-- Status -->
+          <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-5 py-4">
+
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20">
+                <svg class="h-5 w-5 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                  Profile Active
+                </p>
+
+                <p class="text-xs text-emerald-700 dark:text-emerald-400">
+                  Available for students
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+      <!-- Edit Profile -->
+      <div class="lg:col-span-2">
+        <form method="post" class="rounded-3xl border border-[#E5E5E0] bg-[#FFFFFF] shadow-xs dark:border-[#2B3038] dark:bg-[#171A20]">
+
+          <!-- Form Header -->
+          <div class="border-b border-[#E5E5E0] px-6 py-5 dark:border-[#2B3038]">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] dark:bg-[#0F1115] dark:border-[#2B3038]">
+                <svg class="h-5 w-5 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5 M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </div>
+
+              <div>
+                <h2 class="text-lg font-bold text-[#111111] dark:text-[#F5F5F3]">
+                  Edit Mentor Profile
+                </h2>
+
+                <p class="text-sm text-[#525252] dark:text-[#A5A8AD]">
+                  Keep your professional information up to date.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+
+          <div class="space-y-7 p-6">
+
+            <!-- Personal -->
+            <section>
+              <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD]">
+                Personal Information
+              </h3>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                    Full Name
+                  </label>
+
+                  <input
+                    name="name"
+                    value="{{ profile.get('name','') }}"
+                    placeholder="Full name"
+                    required
+                    class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]">
+                </div>
+
+
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                    Email Address
+                  </label>
+
+                  <input
+                    name="email"
+                    value="{{ profile.get('email','') }}"
+                    placeholder="Email address"
+                    type="email"
+                    required
+                    class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]">
+                </div>
+
+              </div>
+            </section>
+
+
+            <!-- Professional -->
+            <section>
+              <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD]">
+                Professional Information
+              </h3>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                    Department
+                  </label>
+
+                  <input
+                    name="department"
+                    value="{{ profile.get('department','') }}"
+                    placeholder="e.g. Computer Science"
+                    class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]">
+                </div>
+
+
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                    Years of Experience
+                  </label>
+
+                  <input
+                    name="year_of_study"
+                    value="{{ profile.get('year_of_study','') }}"
+                    placeholder="e.g. 8"
+                    class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]">
+                </div>
+
+              </div>
+            </section>
+
+
+            <!-- Expertise -->
+            <section>
+              <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD]">
+                Expertise
+              </h3>
+
+              <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                Skills & Specializations
+              </label>
+
+              <input
+                name="skill"
+                value="{{ profile.get('skill','') }}"
+                placeholder="e.g. Python, Machine Learning, Data Science"
+                class="w-full rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]">
+
+              <p class="mt-2 text-xs text-[#666666] dark:text-[#A5A8AD]">
+                Add the subjects, technologies or professional areas where you can mentor students.
+              </p>
+            </section>
+
+
+            <!-- Bio -->
+            <section>
+              <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A5A8AD]">
+                About You
+              </h3>
+
+              <label class="mb-2 block text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                Professional Bio
+              </label>
+
+              <textarea
+                name="bio"
+                rows="5"
+                placeholder="Tell students about your experience, mentoring approach and expertise..."
+                class="w-full resize-none rounded-xl border border-[#E5E5E0] bg-[#FFFFFF] px-4 py-3 text-sm leading-6 text-[#111111] outline-none transition placeholder-[#737373] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] dark:border-[#2B3038] dark:bg-[#0F1115] dark:text-[#F5F5F3] dark:placeholder-[#A5A8AD]">{{ profile.get('bio','') }}</textarea>
+
+              <p class="mt-2 text-xs text-[#666666] dark:text-[#A5A8AD]">
+                A clear bio helps students understand what kind of guidance you provide.
+              </p>
+            </section>
+
+
+            <!-- Actions -->
+            <div class="flex flex-col gap-3 border-t border-[#E5E5E0] pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-[#2B3038]">
+
+              <span class="text-xs text-[#666666] dark:text-[#A5A8AD]">
+                {% if profile.get('created_at') %}
+                  Mentor since {{ profile.get('created_at','')[:10] }}
+                {% else %}
+                  Keep your profile information updated.
+                {% endif %}
+              </span>
+
+              <div class="flex flex-col gap-3 sm:flex-row">
+
+                <a
+                  href="{{ url_for('mentor.dashboard') }}"
+                  class="inline-flex items-center justify-center rounded-xl border border-[#E5E5E0] bg-transparent px-5 py-3 text-sm font-semibold text-[#404040] transition hover:bg-[#FAF9F6] dark:border-[#2B3038] dark:text-[#D0D2D5] dark:hover:bg-[#0F1115]">
+                  Cancel
+                </a>
+
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center rounded-xl border border-[#D6C49D] bg-[#F1E2C2] hover:bg-[#E8D6B0] px-5 py-3 text-sm font-bold text-[#111111] shadow-xs transition cursor-pointer">
+                  <svg class="mr-2 h-4 w-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  Save Changes
+                </button>
+
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+
+      <!-- Right Column -->
+      <div class="space-y-6">
+
+        <!-- Profile Summary -->
+        <div class="rounded-3xl border border-[#E5E5E0] bg-[#FFFFFF] p-6 shadow-xs dark:border-[#2B3038] dark:bg-[#171A20]">
+
+          <h2 class="text-lg font-bold text-[#111111] dark:text-[#F5F5F3]">
+            Profile Summary
+          </h2>
+
+          <p class="mt-1 text-sm text-[#525252] dark:text-[#A5A8AD]">
+            Your professional information at a glance.
+          </p>
+
+
+          <div class="mt-6 space-y-5">
+
+            <!-- Role -->
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] dark:bg-[#0F1115] dark:border-[#2B3038]">
+                <svg class="h-5 w-5 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v7"/>
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-xs text-[#666666] dark:text-[#A5A8AD]">Role</p>
+                <p class="text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                  Professional Mentor
+                </p>
+              </div>
+            </div>
+
+
+            <!-- Department -->
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] dark:bg-[#0F1115] dark:border-[#2B3038]">
+                <svg class="h-5 w-5 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l7-4 7 4v14 M9 21v-6h6v6 M9 10h.01M12 10h.01M15 10h.01"/>
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-xs text-[#666666] dark:text-[#A5A8AD]">Department</p>
+                <p class="text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                  {{ profile.get('department') or 'Not specified' }}
+                </p>
+              </div>
+            </div>
+
+
+            <!-- Experience -->
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] dark:bg-[#0F1115] dark:border-[#2B3038]">
+                <svg class="h-5 w-5 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" stroke-width="2"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l3 2"/>
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-xs text-[#666666] dark:text-[#A5A8AD]">Experience</p>
+                <p class="text-sm font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                  {% if profile.get('year_of_study') %}
+                    {{ profile.get('year_of_study') }} years
+                  {% else %}
+                    Not specified
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+
+
+            <!-- Status -->
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <svg class="h-5 w-5 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-xs text-[#666666] dark:text-[#A5A8AD]">Account Status</p>
+                <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                  Active
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- Profile Tip -->
+        <div class="rounded-3xl border border-[#D6C49D] bg-[#F1E2C2]/30 p-6 dark:border-[#F1E2C2]/30 dark:bg-[#F1E2C2]/10">
+          <div class="flex items-start gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1E2C2] border border-[#D6C49D] text-[#111111]">
+              <svg class="h-5 w-5 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M12 14a4 4 0 10-4-4"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 21h5M8 17h8"/>
+              </svg>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-[#111111] dark:text-[#F5F5F3]">
+                Profile Tip
+              </h3>
+
+              <p class="mt-2 text-sm leading-6 text-[#404040] dark:text-[#D0D2D5]">
+                Add specific skills and areas of expertise to help students find the right mentor for their goals.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

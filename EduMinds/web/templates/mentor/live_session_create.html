@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block page_title %}Create Live Mentor Session{% endblock %}
+{% block content %}
+<div class="p-6 max-w-4xl mx-auto space-y-6 animate-fade-up">
+  <div class="flex items-center justify-between pb-4 border-b border-[#E5E5E0] dark:border-[#2B3038]">
+    <div>
+      <h1 class="text-2xl font-display font-extrabold tracking-tight text-[#111111] dark:text-[#F5F5F3] flex items-center gap-2">
+        <svg class="w-6 h-6 text-[#111111] dark:text-[#F5F5F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+        </svg>
+        <span>Create Live Session</span>
+      </h1>
+      <p class="text-xs text-[#525252] dark:text-[#A5A8AD] mt-1">Schedule an academic tutoring or project guidance session.</p>
+    </div>
+    <a href="{{ url_for('mentor.dashboard') }}" class="px-4 py-2 bg-[#FFFFFF] hover:bg-[#FAF9F6] text-[#111111] dark:bg-[#171A20] dark:hover:bg-[#1D2128] dark:text-[#F5F5F3] font-semibold text-xs rounded-xl border border-[#E5E5E0] dark:border-[#2B3038] transition flex items-center gap-2">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+  <form method="POST" class="space-y-6">
+    <div class="grid md:grid-cols-2 gap-6">
+      
+      <!-- Left Column: Details -->
+      <div class="p-6 rounded-2xl space-y-4 bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] shadow-xs">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F3]">Session Information</h3>
+        
+        <div class="space-y-1">
+          <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Session Title <span class="text-red-500">*</span></label>
+          <input type="text" name="title" required placeholder="e.g., Python Advanced Data Structures" class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] placeholder-[#737373] dark:placeholder-[#A5A8AD] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition">
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Topic <span class="text-red-500">*</span></label>
+          <input type="text" name="topic" required placeholder="e.g., Recursion & Dynamic Programming" class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] placeholder-[#737373] dark:placeholder-[#A5A8AD] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition">
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Category</label>
+          <select name="category" class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition">
+            <option value="Programming" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Programming / CS</option>
+            <option value="Mathematics" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Mathematics</option>
+            <option value="Engineering" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Engineering</option>
+            <option value="Project Guidance" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Project Guidance</option>
+            <option value="Career & Industry" class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">Career Advice</option>
+            <option value="General" selected class="bg-[#FFFFFF] dark:bg-[#171A20] text-[#111111] dark:text-[#F5F5F3]">General Academics</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Description / Purpose</label>
+          <textarea name="description" rows="3" placeholder="Explain the focus of this mentoring session..." class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] placeholder-[#737373] dark:placeholder-[#A5A8AD] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition resize-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Session Date <span class="text-red-500">*</span></label>
+            <input type="date" name="session_date" required class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition">
+          </div>
+          
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Start Time <span class="text-red-500">*</span></label>
+            <input type="time" name="start_time" required class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Duration (optional)</label>
+            <input type="text" name="duration" placeholder="e.g., 1 hour" class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] placeholder-[#737373] dark:placeholder-[#A5A8AD] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition">
+          </div>
+          
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-[#404040] dark:text-[#D0D2D5]">Participant Limit</label>
+            <input type="number" name="participant_limit" value="5" min="1" max="15" class="w-full bg-[#FFFFFF] dark:bg-[#0F1115] border border-[#E5E5E0] dark:border-[#2B3038] rounded-xl px-3 py-2.5 text-sm text-[#111111] dark:text-[#F5F5F3] focus:border-[#D6C49D] focus:ring-1 focus:ring-[#D6C49D] focus:outline-none transition">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Select Students -->
+      <div class="p-6 rounded-2xl flex flex-col justify-between bg-[#FFFFFF] dark:bg-[#171A20] border border-[#E5E5E0] dark:border-[#2B3038] shadow-xs">
+        <div class="space-y-4 flex-1 flex flex-col">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F3]">Select Invited Students</h3>
+            <span class="text-[10px] bg-[#F1E2C2]/40 text-[#111111] border border-[#D6C49D] dark:bg-[#F1E2C2]/15 dark:text-[#F1E2C2] dark:border-[#F1E2C2]/30 px-2 py-0.5 rounded-full font-bold uppercase">Invite-Only</span>
+          </div>
+          <p class="text-xs text-[#525252] dark:text-[#A5A8AD]">Only checked students will receive notifications and be granted permission to join the live room.</p>
+          
+          <div class="border border-[#E5E5E0] dark:border-[#2B3038] bg-[#FAF9F6] dark:bg-[#0F1115] rounded-xl p-3 flex-1 overflow-y-auto max-h-[300px] space-y-2 mt-2">
+            {% if students %}
+              {% for student in students %}
+              <label class="flex items-center gap-3 p-2 hover:bg-[#FFFFFF] dark:hover:bg-[#1D2128] rounded-lg cursor-pointer transition border border-transparent hover:border-[#E5E5E0] dark:hover:border-[#2B3038]">
+                <input type="checkbox" name="students" value="{{ student.username }}" class="h-4 w-4 rounded border-[#E5E5E0] dark:border-[#2B3038] text-[#111111] bg-[#FFFFFF] dark:bg-[#171A20] focus:ring-[#D6C49D]">
+                <div class="flex-1">
+                  <div class="text-sm font-medium text-[#111111] dark:text-[#F5F5F3]">{{ student.full_name or student.username }}</div>
+                  <div class="text-[10px] text-[#666666] dark:text-[#A5A8AD]">@{{ student.username }} • {{ student.email }}</div>
+                </div>
+              </label>
+              {% endfor %}
+            {% else %}
+              <div class="text-center py-10 text-[#737373] dark:text-[#A5A8AD] text-sm">No active students registered.</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="pt-6">
+          <button type="submit" class="w-full text-center py-3 px-4 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold transition flex items-center justify-center gap-2 border border-[#D6C49D] cursor-pointer shadow-xs">
+            Create Session & Send Invites
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+{% endblock %}

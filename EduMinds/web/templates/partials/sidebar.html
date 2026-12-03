@@ -1,0 +1,64 @@
+{% set role = session.get('role', 'Student') %}
+<aside id="sidebar"
+  class="group/sb hidden md:flex flex-col w-64 shrink-0 border-r border-ink-700 bg-ink-900/80 backdrop-blur-sm
+         transition-[width] duration-200 ease-out data-[collapsed=true]:w-16">
+  <div class="h-16 flex items-center gap-3 px-4 border-b border-ink-700">
+    <img src="{{ url_for('static', filename='img/eduminds_logo.png') }}" alt="EduMinds AI" class="h-10 w-10 object-contain shrink-0">
+    <div class="sb-label font-display font-semibold text-base tracking-tight text-slate-100">EduMinds <span class="gradient-text">AI</span></div>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-2 py-4 space-y-1 text-sm">
+    {% if role == 'Student' %}
+      {% set items = [
+        ('student.dashboard', 'Dashboard',          'M3 12l9-9 9 9M5 10v10h14V10'),
+        ('student.ai_tutor', 'AI Tutor', 'M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25'),
+        ('student.ai_quiz', 'AI Quiz', 'M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z'),
+        ('student.roadmap', 'My Roadmap', 'M9 6.75V15m6-6v8.25m.503-13.484 4.875 1.462c.382.114.622.47.622.867v11.69c0 .59-.554 1.026-1.125.855l-4.372-1.312a1.125 1.125 0 0 0-.649 0l-5.626 1.688a1.125 1.125 0 0 1-.649 0L2.875 18.17C2.493 18.056 2.25 17.7 2.25 17.303V5.613c0-.59.554-1.026 1.125-.855l4.372 1.312a1.125 1.125 0 0 1 .649 0l5.626-1.688a1.125 1.125 0 0 1 .649 0Z'),
+        ('student.chat_hub_landing', 'Chat Hub', 'M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-.64 0-1.28-.01-1.919-.03-1.134-.035-2.05-.93-2.05-2.065v-.435m-3.75 0V8.25c0-1.136.847-2.1 1.98-2.193a47.502 47.502 0 0 1 6.04-.072A1.983 1.983 0 0 1 18 7.981v4.286c0 1.136-.847 2.1-1.98 2.193a47.64 47.64 0 0 1-6.04.072 1.983 1.983 0 0 1-1.98-1.981Z'),
+        ('student.ai_counselor', 'AI Counselor', 'M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M15.75 3v1.5m0 15V21M6.75 6.75h10.5a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H6.75a1.5 1.5 0 0 1-1.5-1.5v-8.5a1.5 1.5 0 0 1 1.5-1.5ZM9 10.5h.008v.008H9V10.5Zm6 0h.008v.008H15V10.5Z'),
+        ('student.ai_mentor_chat', 'AI Mentor', 'M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z'),
+        ('student.counselors', 'Human Counselor', 'M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z'),
+        ('student.mentors', 'Human Mentor', 'M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'),
+        ('student.live_sessions_list', 'Live Rooms', 'm15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z'),
+        ('student.student_progress', 'Progress', 'M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941'),
+        ('student.student_weekly_report', 'Weekly Report', 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5'),
+        ('student.resources', 'Resources', 'M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l1.122 1.12c.281.28.662.44 1.06.44H18A2.25 2.25 0 0 1 20.25 8v1.776'),
+      ] %}
+    {% elif role == 'Counselor' %}
+      {% set items = [
+        ('counselor.dashboard', 'Dashboard', 'M3 12l9-9 9 9M5 10v10h14V10'),
+        ('counselor.profile', 'Profile', 'M16 14a4 4 0 1 0-8 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'),
+      ] %}
+    {% elif role == 'Mentor' %}
+      {% set items = [
+        ('mentor.dashboard', 'Dashboard', 'M3 12l9-9 9 9M5 10v10h14V10'),
+        ('mentor.profile', 'Profile', 'M16 14a4 4 0 1 0-8 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'),
+      ] %}
+    {% elif role == 'EmergencyCounselor' %}
+      {% set items = [
+        ('emergency.dashboard', 'Emergency Dashboard', 'M3 12l9-9 9 9M5 10v10h14V10'),
+      ] %}
+    {% else %}
+      {% set items = [
+        ('admin.dashboard', 'Admin Console', 'M3 12l9-9 9 9M5 10v10h14V10'),
+      ] %}
+    {% endif %}
+
+    {% for endpoint, label, path in items %}
+      {% set active = request.endpoint == endpoint %}
+      <a href="{{ url_for(endpoint) }}"
+         class="flex items-center gap-3 px-3 py-2 rounded-lg transition
+                {% if active %}bg-brand-500/15 text-slate-100 ring-1 ring-brand-500/30{% else %}text-slate-300 hover:bg-ink-800 hover:text-slate-100{% endif %}">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ path }}"/></svg>
+        <span class="sb-label">{{ label }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="p-3 border-t border-ink-700">
+    <a href="{{ url_for('auth.logout') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 hover:bg-ink-800 hover:text-slate-100 text-sm">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      <span class="sb-label">Sign out</span>
+    </a>
+  </div>
+</aside>

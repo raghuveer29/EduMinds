@@ -1,0 +1,523 @@
+{% extends "base.html" %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 animate-fade-up">
+
+  <!-- ======================================================
+       WELCOME HERO & XP PROGRESS
+       ====================================================== -->
+  <section class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] shadow-[0_10px_30px_rgba(15,23,42,0.04)] dark:shadow-2xl p-6 sm:p-8">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="min-w-0 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1EFE9] dark:bg-[#262626] border border-[#E2E0D8] dark:border-[#383838] text-xs font-bold text-[#404040] dark:text-[#D4D4D4]">
+          <span class="h-2 w-2 rounded-full bg-[#171717] dark:bg-[#F1E2C2]"></span>
+          <span>Student Overview</span>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#111111] dark:text-[#FFFFFF]">
+          Welcome back, {{ profile.get('name') or session['username'] }}
+        </h1>
+
+        {% if profile.get('goal') %}
+        <p class="text-xs sm:text-sm text-[#525252] dark:text-[#D4D4D4] font-medium max-w-2xl leading-relaxed">
+          Current Goal: <span class="font-bold text-[#171717] dark:text-[#F1E2C2]">{{ profile.get('goal') }}</span>
+        </p>
+        {% else %}
+        <p class="text-xs sm:text-sm text-[#525252] dark:text-[#D4D4D4] font-medium max-w-2xl leading-relaxed">
+          Track your learning progress, consult AI tutors, and connect with mentors to reach your academic goals.
+        </p>
+        {% endif %}
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="{{ url_for('student.ai_tutor') }}" class="inline-flex items-center gap-2 bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold text-xs px-4 py-2.5 rounded-xl border border-[#E2D2B0] shadow-2xs transition">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+            <span>Ask AI Tutor</span>
+          </a>
+          <a href="{{ url_for('student.roadmap') }}" class="inline-flex items-center gap-2 bg-white dark:bg-[#242424] hover:bg-[#FAF9F6] dark:hover:bg-[#2D2D2D] text-[#171717] dark:text-[#F5F5F5] border border-[#DCDCD6] dark:border-[#383838] font-bold text-xs px-4 py-2.5 rounded-xl transition">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-13.484 4.875 1.462c.382.114.622.47.622.867v11.69c0 .59-.554 1.026-1.125.855l-4.372-1.312a1.125 1.125 0 0 0-.649 0l-5.626 1.688a1.125 1.125 0 0 1-.649 0L2.875 18.17C2.493 18.056 2.25 17.7 2.25 17.303V5.613c0-.59.554-1.026 1.125-.855l4.372 1.312a1.125 1.125 0 0 0 .649 0l5.626-1.688a1.125 1.125 0 0 1 .649 0Z"/></svg>
+            <span>View Roadmap</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Streak Badge -->
+      <div class="bg-[#FAF9F6] dark:bg-[#222222] border border-[#E6E5E0] dark:border-[#333333] rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0 self-start lg:self-center">
+        <div class="h-11 w-11 rounded-xl bg-[#F1E2C2] text-[#111111] grid place-items-center shrink-0 border border-[#E2D2B0]">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/></svg>
+        </div>
+        <div>
+          <div class="font-mono text-2xl font-bold leading-none text-[#111111] dark:text-[#FFFFFF]">{{ streak }}</div>
+          <div class="text-[10px] text-[#525252] dark:text-[#D4D4D4] mt-1 uppercase tracking-wider font-bold">Day Streak</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- XP Progress Bar -->
+    <div class="mt-6 pt-5 border-t border-[#E6E5E0] dark:border-[#2C2C2C]">
+      <div class="flex justify-between items-center text-xs font-bold mb-2">
+        <div>
+          <span class="text-[#171717] dark:text-[#FFFFFF]">Level {{ xp_level }}</span>
+          <span class="text-[#737373] dark:text-[#A3A3A3] font-medium ml-2">Learning XP</span>
+        </div>
+        <span class="font-mono text-[#525252] dark:text-[#D4D4D4]">{{ xp_into_level }} / 250 XP</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-[#EFECE6] dark:bg-[#282828] overflow-hidden">
+        <div class="h-full rounded-full bg-[#171717] dark:bg-[#F1E2C2] transition-all duration-500" style="width: {{ (xp_into_level / 250 * 100) | round(1) }}%"></div>
+      </div>
+      <div class="flex justify-between text-[11px] font-semibold text-[#737373] dark:text-[#A3A3A3] mt-2">
+        <span>Current level</span>
+        <span>{% if xp_into_level < 250 %}{{ 250 - xp_into_level }} XP to next level{% else %}Level complete{% endif %}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       QUICK STATS METRICS
+       ====================================================== -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- Level -->
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Current Level</div>
+          <div class="font-mono text-2xl font-bold mt-1.5 text-[#111111] dark:text-[#FFFFFF]">{{ xp_level }}</div>
+        </div>
+        <div class="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] shrink-0">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
+        </div>
+      </div>
+      <div class="text-[11px] font-semibold text-[#525252] dark:text-[#D4D4D4] mt-2">Earn XP by studying</div>
+    </div>
+
+    <!-- Streak -->
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Day Streak</div>
+          <div class="font-mono text-2xl font-bold mt-1.5 text-[#111111] dark:text-[#FFFFFF]">{{ streak }}</div>
+        </div>
+        <div class="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] shrink-0">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/></svg>
+        </div>
+      </div>
+      <div class="text-[11px] font-semibold text-[#525252] dark:text-[#D4D4D4] mt-2">Consecutive active days</div>
+    </div>
+
+    <!-- Roadmap Progress -->
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Roadmap Progress</div>
+          <div class="font-mono text-2xl font-bold mt-1.5 text-[#111111] dark:text-[#FFFFFF]">{{ completion_percentage }}%</div>
+        </div>
+        <div class="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] shrink-0">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-13.484 4.875 1.462c.382.114.622.47.622.867v11.69c0 .59-.554 1.026-1.125.855l-4.372-1.312a1.125 1.125 0 0 0-.649 0l-5.626 1.688a1.125 1.125 0 0 1-.649 0L2.875 18.17C2.493 18.056 2.25 17.7 2.25 17.303V5.613c0-.59.554-1.026 1.125-.855l4.372 1.312a1.125 1.125 0 0 0 .649 0l5.626-1.688a1.125 1.125 0 0 1 .649 0Z"/></svg>
+        </div>
+      </div>
+      <div class="text-[11px] font-semibold text-[#525252] dark:text-[#D4D4D4] mt-2">Overall goal completion</div>
+    </div>
+
+    <!-- Subjects -->
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Tracked Subjects</div>
+          <div class="font-mono text-2xl font-bold mt-1.5 text-[#111111] dark:text-[#FFFFFF]">{{ perf.subjects|length if perf.subjects else 0 }}</div>
+        </div>
+        <div class="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] shrink-0">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+        </div>
+      </div>
+      <div class="text-[11px] font-semibold text-[#525252] dark:text-[#D4D4D4] mt-2">Subjects in study plan</div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       HUMAN SUPPORT SYSTEM (Counselors & Mentors)
+       ====================================================== -->
+  <section class="space-y-3">
+    <div>
+      <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Support System</div>
+      <h2 class="font-display font-bold text-lg text-[#111111] dark:text-[#FFFFFF] mt-0.5">Mentors & Counselors</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <!-- Human Counselor -->
+      <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 sm:p-6 shadow-2xs flex items-start gap-4">
+        <div class="h-11 w-11 shrink-0 rounded-xl bg-[#FAF9F6] dark:bg-[#242424] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF]">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Human Counselor</span>
+            <span id="humanCounselorBadge" class="hidden shrink-0 text-[10px] px-2 py-0.5 rounded-full border font-bold uppercase"></span>
+            {% if active_counselor and not pending_counselor %}
+            <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#F1EFE9] dark:bg-[#262626] border border-[#E2E0D8] dark:border-[#383838] text-[#171717] dark:text-[#FFFFFF] font-bold uppercase">Active</span>
+            {% elif pending_counselor %}
+            <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold uppercase">Pending</span>
+            {% endif %}
+          </div>
+
+          {% if active_counselor %}
+          <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] mt-2 truncate">{{ active_counselor }}</h3>
+          <div class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 flex items-center gap-1.5 font-semibold">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#171717] dark:bg-[#F1E2C2]"></span>
+            <span>Active Counselor</span>
+          </div>
+          <a id="humanCounselorStatus" href="{{ url_for('student.chat_hub_landing') }}" class="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-[#171717] dark:text-[#F1E2C2] hover:underline transition">
+            Resume Chat →
+          </a>
+          {% elif pending_counselor %}
+          <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] mt-2">Request Pending</h3>
+          <div class="text-xs text-[#92400E] mt-1 flex items-center gap-1.5 font-semibold">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F59E0B]"></span>
+            <span>Waiting for counselor assignment...</span>
+          </div>
+          <span id="humanCounselorStatus" class="hidden"></span>
+          {% else %}
+          <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] mt-2">Connect with a Counselor</h3>
+          <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 font-medium">Book confidential guidance with certified academic counselors.</p>
+          <a id="humanCounselorStatus" href="#" onclick="handleHumanCounselorClick(); return false;" class="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-[#171717] dark:text-[#F1E2C2] hover:underline transition">
+            Browse Counselors →
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Human Mentor -->
+      <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 sm:p-6 shadow-2xs flex items-start gap-4">
+        <div class="h-11 w-11 shrink-0 rounded-xl bg-[#FAF9F6] dark:bg-[#242424] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF]">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Human Mentor</span>
+            {% if active_mentor %}
+            <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#F1EFE9] dark:bg-[#262626] border border-[#E2E0D8] dark:border-[#383838] text-[#171717] dark:text-[#FFFFFF] font-bold uppercase">Active</span>
+            {% elif pending_mentor %}
+            <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold uppercase">Pending</span>
+            {% endif %}
+          </div>
+
+          {% if active_mentor %}
+          <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] mt-2 truncate">{{ active_mentor }}</h3>
+          <div class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 flex items-center gap-1.5 font-semibold">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#171717] dark:bg-[#F1E2C2]"></span>
+            <span>Active Mentor</span>
+          </div>
+          <a href="{{ url_for('student.chat_hub_landing') }}" class="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-[#171717] dark:text-[#F1E2C2] hover:underline transition">
+            Resume Chat →
+          </a>
+          {% elif pending_mentor %}
+          <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] mt-2">Request Pending</h3>
+          <div class="text-xs text-[#92400E] mt-1 flex items-center gap-1.5 font-semibold">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F59E0B]"></span>
+            <span>Awaiting mentor approval...</span>
+          </div>
+          {% else %}
+          <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] mt-2">Find a Human Mentor</h3>
+          <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 font-medium">Connect with subject expert mentors for customized support.</p>
+          <a href="{{ url_for('student.mentors') }}" class="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-[#171717] dark:text-[#F1E2C2] hover:underline transition">
+            Browse Mentors →
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       LIVE SESSION ALERT
+       ====================================================== -->
+  {% if live_session_info %}
+  <section class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 sm:p-6 shadow-2xs relative overflow-hidden">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-start gap-3.5">
+        <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] shrink-0">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            {% if live_session_info.state == 'LIVE_NOW' %}
+            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-900 uppercase">Live Now</span>
+            {% elif live_session_info.state == 'INVITATION_PENDING' %}
+            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-900 uppercase">Invitation Pending</span>
+            {% else %}
+            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-[#F1EFE9] dark:bg-[#262626] text-[#171717] dark:text-[#FFFFFF] border border-[#E2E0D8] dark:border-[#383838] uppercase">Upcoming</span>
+            {% endif %}
+            <h3 class="text-sm font-bold text-[#111111] dark:text-[#FFFFFF]">{{ live_session_info.title }}</h3>
+          </div>
+          <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 font-medium">
+            Host: <span class="font-bold text-[#171717] dark:text-[#FFFFFF]">{{ live_session_info.mentor_name }}</span>
+            {% if live_session_info.session_date %}
+            <span class="mx-1">•</span> {{ live_session_info.session_date }} at {{ live_session_info.start_time }}
+            {% endif %}
+          </p>
+        </div>
+      </div>
+      <div>
+        {% if live_session_info.state == 'LIVE_NOW' %}
+        <a href="{{ url_for('student.student_live_session_room', meeting_id=live_session_info.meeting_id) }}" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-2xs">Join Session</a>
+        {% elif live_session_info.state == 'INVITATION_PENDING' %}
+        <a href="{{ url_for('student.live_sessions_list') }}" class="bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] font-bold text-xs px-4 py-2.5 rounded-xl border border-[#E2D2B0] transition">View Invitation →</a>
+        {% else %}
+        <a href="{{ url_for('student.live_sessions_list') }}" class="text-xs font-bold text-[#171717] dark:text-[#F1E2C2] hover:underline transition">View Details →</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ======================================================
+       ROADMAP & MILESTONES
+       ====================================================== -->
+  <section class="space-y-3">
+    <div>
+      <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Learning Journey</div>
+      <h2 class="font-display font-bold text-lg text-[#111111] dark:text-[#FFFFFF] mt-0.5">Study Roadmap</h2>
+    </div>
+
+    <!-- Study Roadmap -->
+    <div class="w-full rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Study Roadmap</span>
+          <span class="font-mono text-xl font-bold text-[#111111] dark:text-[#FFFFFF]">{{ completion_percentage }}%</span>
+        </div>
+
+        {% if active_goal %}
+        <div class="mt-4">
+          <div class="text-[10px] uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3] font-bold">Active Goal</div>
+          <h3 class="font-bold text-base text-[#111111] dark:text-[#FFFFFF] mt-1">{{ active_goal.goal_text }}</h3>
+          <div class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1.5 flex items-center gap-1 font-semibold">
+            <svg class="h-3.5 w-3.5 text-[#737373]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+            <span>Target date: <span class="text-[#171717] dark:text-[#FFFFFF]">{{ active_goal.target_date }}</span></span>
+          </div>
+        </div>
+        {% else %}
+        <div class="mt-4">
+          <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF]">No active roadmap goal</h3>
+          <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 font-medium">Set an academic goal to generate your study plan.</p>
+        </div>
+        {% endif %}
+
+        <div class="mt-5">
+          <div class="w-full h-2.5 rounded-full bg-[#EFECE6] dark:bg-[#282828] overflow-hidden">
+            <div class="h-full rounded-full bg-[#171717] dark:bg-[#F1E2C2] transition-all duration-500" style="width: {{ completion_percentage }}%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-semibold text-[#737373] dark:text-[#A3A3A3] mt-2">
+            <span>Start</span>
+            <span>{{ completion_percentage }}% Complete</span>
+            <span>Goal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-[#E6E5E0] dark:border-[#2C2C2C]">
+        <span class="text-xs font-semibold text-[#525252] dark:text-[#D4D4D4]">Follow your personalized study schedule</span>
+        <a href="{{ url_for('student.roadmap') }}" class="bg-white dark:bg-[#242424] hover:bg-[#FAF9F6] dark:hover:bg-[#2D2D2D] text-[#171717] dark:text-[#F5F5F5] border border-[#DCDCD6] dark:border-[#383838] px-3.5 py-1.5 text-xs font-bold rounded-xl transition">
+          Open Roadmap →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       AI LEARNING TOOLKIT
+       ====================================================== -->
+  <section class="space-y-3">
+    <div>
+      <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">AI Learning</div>
+      <h2 class="font-display font-bold text-lg text-[#111111] dark:text-[#FFFFFF] mt-0.5">Study Toolkit</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="{{ url_for('student.ai_tutor') }}" class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 shadow-2xs hover:border-[#171717] dark:hover:border-[#F1E2C2] transition group">
+        <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] mb-3">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] group-hover:underline transition">AI Tutor</h3>
+        <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 leading-relaxed font-medium">Upload notes and ask grounded study questions.</p>
+      </a>
+
+      <a href="{{ url_for('student.courses') }}" class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 shadow-2xs hover:border-[#171717] dark:hover:border-[#F1E2C2] transition group">
+        <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] mb-3">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] group-hover:underline transition">Courses</h3>
+        <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 leading-relaxed font-medium">Track progress and syllabus coverage by subject.</p>
+      </a>
+
+      <a href="{{ url_for('student.ai_quiz') }}" class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 shadow-2xs hover:border-[#171717] dark:hover:border-[#F1E2C2] transition group">
+        <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] mb-3">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] group-hover:underline transition">AI Quiz</h3>
+        <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 leading-relaxed font-medium">Generate adaptive quizzes and review answers.</p>
+      </a>
+
+      <a href="{{ url_for('student.roadmap') }}" class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 shadow-2xs hover:border-[#171717] dark:hover:border-[#F1E2C2] transition group">
+        <div class="h-10 w-10 rounded-xl bg-[#FAF9F6] dark:bg-[#262626] border border-[#EAE8E2] dark:border-[#333333] grid place-items-center text-[#171717] dark:text-[#FFFFFF] mb-3">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-13.484 4.875 1.462c.382.114.622.47.622.867v11.69c0 .59-.554 1.026-1.125.855l-4.372-1.312a1.125 1.125 0 0 0-.649 0l-5.626 1.688a1.125 1.125 0 0 1-.649 0L2.875 18.17C2.493 18.056 2.25 17.7 2.25 17.303V5.613c0-.59.554-1.026 1.125-.855l4.372 1.312a1.125 1.125 0 0 0 .649 0l5.626-1.688a1.125 1.125 0 0 1 .649 0Z"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[#111111] dark:text-[#FFFFFF] group-hover:underline transition">My Roadmap</h3>
+        <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 leading-relaxed font-medium">Follow your adaptive 7-day study plan.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       UPCOMING APPOINTMENTS
+       ====================================================== -->
+  <section>
+    <div class="rounded-2xl bg-white dark:bg-[#1C1C1C] border border-[#E5E5E0] dark:border-[#2C2C2C] p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+      <div>
+        <div class="text-[10px] uppercase tracking-wider font-bold text-[#737373] dark:text-[#A3A3A3]">Schedule</div>
+        <h2 class="font-display font-bold text-base text-[#111111] dark:text-[#FFFFFF] mt-0.5">Upcoming Bookings</h2>
+
+        <div class="mt-4">
+          {% if upcoming_appointments %}
+          <div class="space-y-2.5 max-h-[220px] overflow-y-auto pr-1">
+            {% for appt in upcoming_appointments %}
+            <div class="p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#222222] border border-[#EAE8E2] dark:border-[#333333]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#171717] dark:text-[#FFFFFF] truncate">{{ appt.provider_username }}</span>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase bg-[#F1EFE9] dark:bg-[#2A2A2A] text-[#171717] dark:text-[#FFFFFF] border border-[#E2E0D8] dark:border-[#383838]">
+                  {{ appt.status }}
+                </span>
+              </div>
+              <div class="text-[11px] font-semibold text-[#525252] dark:text-[#D4D4D4] mt-1.5 flex items-center gap-1 font-mono">
+                <svg class="h-3.5 w-3.5 text-[#737373]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+                <span>{{ appt.appointment_date }}</span>
+              </div>
+              <div class="text-[11px] font-semibold text-[#525252] dark:text-[#D4D4D4] mt-1 flex items-center gap-1 font-mono">
+                <svg class="h-3.5 w-3.5 text-[#737373]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                <span>{{ appt.display_start_time or appt.start_time }} - {{ appt.display_end_time or appt.end_time }}</span>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="text-center py-6">
+            <p class="text-xs text-[#525252] dark:text-[#D4D4D4] font-medium">No upcoming appointments.</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-[#E6E5E0] dark:border-[#2C2C2C]">
+        <a href="{{ url_for('appointments.student_appointments') }}" class="bg-white dark:bg-[#242424] hover:bg-[#FAF9F6] dark:hover:bg-[#2D2D2D] text-[#171717] dark:text-[#F5F5F5] border border-[#DCDCD6] dark:border-[#383838] font-bold block text-center w-full py-2.5 text-xs rounded-xl transition">
+          Manage Bookings
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========================================================
+     COUNSELOR REQUEST DIALOG
+     ======================================================== -->
+<dialog id="counselorDialog" class="rounded-2xl p-0 bg-white dark:bg-[#1C1C1C] text-[#171717] dark:text-[#F5F5F5] border border-[#E5E5E0] dark:border-[#2C2C2C] backdrop:bg-black/50 shadow-2xl">
+  <form method="dialog" class="p-6 w-[calc(100vw-2rem)] max-w-md space-y-4">
+    <div>
+      <h3 class="font-display font-bold text-base text-[#111111] dark:text-[#FFFFFF]">Request a Human Counselor</h3>
+      <p class="text-xs text-[#525252] dark:text-[#D4D4D4] mt-1 font-medium">A certified counselor will review your request and connect with you.</p>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-[#171717] dark:text-[#F5F5F5] mb-1.5">Reason for Request</label>
+      <textarea id="reqReason" placeholder="What would you like support with?" class="w-full bg-white dark:bg-[#141414] border border-[#DCDCD6] dark:border-[#333333] rounded-xl p-3 text-sm text-[#171717] dark:text-[#FFFFFF] h-24 resize-none placeholder:text-[#737373] focus:outline-none focus:border-[#171717] dark:focus:border-[#F1E2C2] focus:ring-4 focus:ring-black/5 transition font-medium"></textarea>
+    </div>
+
+    <label class="flex items-center gap-2 text-xs font-semibold text-[#525252] dark:text-[#D4D4D4] cursor-pointer">
+      <input id="reqAnon" type="checkbox" class="rounded border-[#DCDCD6] dark:border-[#333333] accent-[#171717] dark:accent-[#F1E2C2]">
+      <span>Stay anonymous</span>
+    </label>
+
+    <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E5E0] dark:border-[#2C2C2C]">
+      <button value="cancel" class="bg-white dark:bg-[#242424] hover:bg-[#FAF9F6] dark:hover:bg-[#2D2D2D] text-[#171717] dark:text-[#F5F5F5] border border-[#DCDCD6] dark:border-[#383838] px-4 py-2 text-xs font-bold rounded-xl transition">Cancel</button>
+      <button type="button" onclick="submitCounselorRequest()" class="bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] border border-[#E2D2B0] px-4 py-2 text-xs font-bold rounded-xl transition">Send Request</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- JavaScript Handlers -->
+<script>
+  let _hcRequestId = null;
+
+  function updateHumanCounselorCard(data) {
+    const statusEl = document.getElementById('humanCounselorStatus');
+    const badgeEl = document.getElementById('humanCounselorBadge');
+    if (!statusEl) return;
+
+    if (!data || !data.status) {
+      statusEl.textContent = 'Request a session →';
+      if (badgeEl) badgeEl.classList.add('hidden');
+      return;
+    }
+
+    if (data.status === 'pending') {
+      statusEl.textContent = 'Waiting for a counselor…';
+      if (badgeEl) {
+        badgeEl.textContent = 'Pending';
+        badgeEl.className = 'shrink-0 text-[10px] px-2 py-0.5 rounded-full border font-bold uppercase bg-[#FEF3C7] border-[#FDE68A] text-[#92400E]';
+        badgeEl.classList.remove('hidden');
+      }
+      _hcRequestId = data.request_id;
+    } else if (data.status === 'accepted') {
+      statusEl.textContent = 'Open chat session →';
+      if (badgeEl) {
+        badgeEl.textContent = 'Active';
+        badgeEl.className = 'shrink-0 text-[10px] px-2 py-0.5 rounded-full border font-bold uppercase bg-[#F1EFE9] dark:bg-[#262626] border-[#E2E0D8] dark:border-[#383838] text-[#171717] dark:text-[#FFFFFF]';
+        badgeEl.classList.remove('hidden');
+      }
+      _hcRequestId = data.request_id;
+    } else {
+      statusEl.textContent = 'Request a session →';
+      if (badgeEl) badgeEl.classList.add('hidden');
+    }
+  }
+
+  function handleHumanCounselorClick() {
+    if (_hcRequestId) {
+      fetch('/student/request_status')
+        .then(r => r.json())
+        .then(data => {
+          if (data.status === 'accepted') {
+            window.location.href = '/student/human_chat/' + data.counselor;
+          } else {
+            document.getElementById('counselorDialog').showModal();
+          }
+        });
+    } else {
+      document.getElementById('counselorDialog').showModal();
+    }
+  }
+
+  function submitCounselorRequest() {
+    const reason = document.getElementById('reqReason').value.trim();
+    const is_anon = document.getElementById('reqAnon').checked;
+
+    fetch('/student/request_counselor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reason, is_anonymous: is_anon })
+    })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('counselorDialog').close();
+      if (data.ok) updateHumanCounselorCard(data);
+    });
+  }
+
+  fetch('/student/request_status')
+    .then(r => r.json())
+    .then(updateHumanCounselorCard)
+    .catch(() => {});
+</script>
+
+{% endblock %}

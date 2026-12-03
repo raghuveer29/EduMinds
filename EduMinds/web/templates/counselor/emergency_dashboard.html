@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Support Dashboard{% endblock %}
+{% block page_title %}Emergency Support Dashboard{% endblock %}
+
+{% block content %}
+<div class="px-4 py-8 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-8 animate-fade-up">
+
+  <!-- Header -->
+  <div class="flex flex-col gap-2">
+    <h1 class="text-2xl font-bold font-display text-[#111111] dark:text-[#F5F5F3]">Emergency Support Dashboard</h1>
+    <p class="text-[#525252] dark:text-[#A5A8AD]">View and respond to urgent student distress sessions.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Waiting Sessions -->
+    <div class="bg-white dark:bg-[#171A20] border border-red-200 dark:border-red-900/50 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-lg font-semibold text-red-600 dark:text-red-400 mb-4 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+        Waiting Sessions ({{ waiting|length }})
+      </h2>
+      
+      <div class="space-y-4">
+        {% for session in waiting %}
+        <div class="bg-[#FAF9F6] dark:bg-[#1D2128] rounded-xl p-4 border border-[#E5E5E5] dark:border-[#2B3038]">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-xs text-[#737373] dark:text-[#A5A8AD] font-medium mb-1">Started: {{ session.created_at|format_topic }}</p>
+              <h3 class="font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                {% if session.is_anonymous %}
+                  Anonymous Student
+                {% else %}
+                  {{ session.student_name or session.student_username }}
+                {% endif %}
+              </h3>
+            </div>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50">
+              URGENT
+            </span>
+          </div>
+          <button onclick="acceptSession({{ session.id }})" class="w-full py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition shadow-sm">
+            Accept Session
+          </button>
+        </div>
+        {% else %}
+        <div class="text-center py-8 text-[#737373] dark:text-[#A5A8AD] text-sm">
+          <p>No waiting emergency sessions.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Active Sessions -->
+    <div class="bg-white dark:bg-[#171A20] border border-[#E5E5E5] dark:border-[#2B3038] rounded-2xl p-6 shadow-sm">
+      <h2 class="text-lg font-semibold text-[#111111] dark:text-[#F5F5F3] mb-4 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        Active Sessions ({{ active|length }})
+      </h2>
+      
+      <div class="space-y-4">
+        {% for session in active %}
+        <div class="bg-[#FAF9F6] dark:bg-[#1D2128] rounded-xl p-4 border border-[#E5E5E5] dark:border-[#2B3038]">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-xs text-[#737373] dark:text-[#A5A8AD] font-medium mb-1">Started: {{ session.created_at|format_topic }}</p>
+              <h3 class="font-semibold text-[#111111] dark:text-[#F5F5F3]">
+                {% if session.is_anonymous %}
+                  Anonymous Student
+                {% else %}
+                  {{ session.student_name or session.student_username }}
+                {% endif %}
+              </h3>
+            </div>
+          </div>
+          <a href="/chat/session/{{ session.id }}?emergency=1" class="block text-center w-full py-2 bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] hover:text-[#111111] font-bold text-sm rounded-lg transition border border-[#E2E2DE] shadow-sm">
+            Open Chat
+          </a>
+        </div>
+        {% else %}
+        <div class="text-center py-8 text-[#737373] dark:text-[#A5A8AD] text-sm">
+          <p>No active sessions assigned to you.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+async function acceptSession(conversationId) {
+  if (!confirm("Are you ready to accept this emergency session?")) return;
+  
+  try {
+    const res = await fetch(`/counselor/emergency/accept/${conversationId}`, { method: 'POST' });
+    const data = await res.json();
+    if (data.success) {
+      window.location.reload();
+    } else {
+      alert(data.error || "Could not accept session.");
+    }
+  } catch(e) {
+    alert("Error accepting session.");
+  }
+}
+</script>
+{% endblock %}
+

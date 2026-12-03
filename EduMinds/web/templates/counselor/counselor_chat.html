@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block page_title %}Session #{{ request_id }}{% endblock %}
+{% block content %}
+<div class="flex h-full overflow-hidden">
+
+  <!-- ══════════════ CHAT AREA ══════════════ -->
+  <div class="flex flex-col flex-1 min-w-0">
+
+    <!-- Header bar -->
+    <div class="px-5 py-3 border-b border-ink-700 bg-ink-900/80 backdrop-blur flex items-center gap-3 shrink-0">
+      <div class="h-8 w-8 rounded-full bg-brand-600 grid place-items-center text-sm font-bold uppercase">
+        {{ history[0]['sender'][0] if history else '?' }}
+      </div>
+      <div>
+        <div class="text-sm font-medium">Session #{{ request_id }}</div>
+        <div class="text-[11px] text-mint-400 flex items-center gap-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-mint-400 inline-block animate-pulse-soft"></span> Active
+        </div>
+      </div>
+      <div class="ml-auto text-xs text-slate-500">Counselor: <span class="text-slate-300">{{ session.get('username') }}</span></div>
+    </div>
+
+    <!-- Messages -->
+    <div id="chatLog" class="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-4 scroll-smooth">
+      {% if not history %}
+        <div class="text-center text-sm text-slate-400 py-16 select-none">
+          <div class="h-12 w-12 mx-auto mb-3 rounded-2xl bg-white dark:bg-[#1D2128] border border-[#E5E5E5] dark:border-[#2B3038] grid place-items-center text-[#737373] dark:text-[#A5A8AD] shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </div>
+          <div class="text-[#111111] dark:text-[#F5F5F3] font-semibold">Session opened</div>
+          <div class="text-xs text-[#737373] dark:text-[#A5A8AD] mt-1">Send a message to start the conversation.</div>
+        </div>
+      {% endif %}
+
+      {% for m in history %}
+        {% set me = m['sender'] == session['username'] %}
+        <div class="flex {{ 'justify-end' if me else 'justify-start' }} items-end gap-2 animate-fade-up">
+
+          {% if not me %}
+            <div class="h-7 w-7 shrink-0 rounded-full bg-ink-600 grid place-items-center text-xs font-bold uppercase mb-0.5">
+              {{ m['sender'][0] }}
+            </div>
+          {% endif %}
+
+          <div class="max-w-[75%] md:max-w-[60%] space-y-0.5">
+            <div class="text-[10px] {{ 'text-right text-brand-300/70' if me else 'text-slate-500' }} px-1">
+              {{ m['sender'] }}
+            </div>
+            <div class="rounded-2xl px-4 py-2.5 text-sm leading-relaxed
+                        {{ 'bg-brand-500 text-slate-100 rounded-br-none' if me
+                           else 'bg-ink-800 border border-ink-700 text-slate-100 rounded-bl-none' }}">
+              {{ m['message'] }}
+            </div>
+            <div class="text-[10px] {{ 'text-right' if me else '' }} text-slate-500 px-1">
+              {{ m['timestamp'][:16] if m.get('timestamp') else '' }}
+            </div>
+          </div>
+
+          {% if me %}
+            <div class="h-7 w-7 shrink-0 rounded-full bg-brand-700 grid place-items-center text-xs font-bold uppercase mb-0.5">
+              {{ session['username'][0] }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <!-- Typing indicator -->
+      <div id="typingIndicator" class="hidden flex justify-start items-end gap-2">
+        <div class="h-7 w-7 shrink-0 rounded-full bg-ink-600 grid place-items-center text-xs">…</div>
+        <div class="bg-ink-800 border border-ink-700 rounded-2xl rounded-bl-none px-4 py-3 flex items-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:0ms"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:150ms"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:300ms"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="border-t border-ink-700 p-3 md:p-4 shrink-0">
+      <div class="max-w-3xl mx-auto flex items-end gap-2 bg-ink-800 border border-ink-600 rounded-2xl p-2
+                  focus-within:ring-2 focus-within:ring-brand-500/50 transition">
+        <textarea id="msg" rows="1" placeholder="Type your reply…"
+          class="flex-1 bg-transparent resize-none px-2 py-2 text-sm focus:outline-none placeholder:text-slate-500 max-h-36"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+        <button onclick="sendMsg()"
+                class="h-9 w-9 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] grid place-items-center text-[#111111] transition shrink-0 shadow-sm">
+          <svg class="h-4 w-4 text-[#111111]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="text-[11px] text-slate-500 text-center mt-2">Enter to send · Shift+Enter for newline</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STUDENT INFO PANEL ══════════════ -->
+  <aside class="hidden lg:flex w-64 shrink-0 flex-col border-l border-ink-700 bg-ink-900 overflow-y-auto">
+
+    <!-- Counselor profile block -->
+    <div class="p-5 border-b border-ink-700 space-y-3">
+      <div class="text-[10px] uppercase tracking-widest text-brand-400/70 font-semibold">Counselor</div>
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-brand-600 grid place-items-center text-base font-bold uppercase shadow-glow">
+          {{ (session.get('username') or 'C')[0] }}
+        </div>
+        <div>
+          <div class="text-sm font-medium">{{ session.get('username') }}</div>
+          <div class="text-[11px] text-mint-400">● Online</div>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <div class="rounded-lg bg-ink-800 border border-ink-700 p-2 text-center">
+          <div class="text-lg font-semibold text-brand-300" id="sessionCount">—</div>
+          <div class="text-[10px] text-slate-500">Sessions</div>
+        </div>
+        <div class="rounded-lg bg-ink-800 border border-ink-700 p-2 text-center">
+          <div class="text-lg font-semibold text-mint-400" id="msgCount">{{ history|length }}</div>
+          <div class="text-[10px] text-slate-500">Messages</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student info -->
+    <div class="p-5 border-b border-ink-700 space-y-3">
+      <div class="text-[10px] uppercase tracking-widest text-mint-500/70 font-semibold">Student</div>
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-ink-700 border border-ink-600 grid place-items-center text-base font-bold uppercase">
+          {{ (history[0]['sender'][0] if history else '?') }}
+        </div>
+        <div>
+          <div class="text-sm font-medium" id="studentName">
+            {{ history[0]['sender'] if history else 'Student' }}
+          </div>
+          <div class="text-[11px] text-slate-500">Session #{{ request_id }}</div>
+        </div>
+      </div>
+
+      <!-- Student risk pill (loaded async) -->
+      <div id="riskPill" class="hidden text-xs px-3 py-1.5 rounded-lg border text-center font-medium"></div>
+    </div>
+
+    <!-- Session info -->
+    <div class="p-5 space-y-3">
+      <div class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Session info</div>
+      <div class="space-y-2 text-xs text-slate-400">
+        <div class="flex justify-between">
+          <span>Request ID</span>
+          <span class="text-slate-200 font-mono">#{{ request_id }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Status</span>
+          <span class="text-mint-400 font-medium">Active</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Messages</span>
+          <span class="text-slate-200" id="msgCountInline">{{ history|length }}</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const REQ_ID   = {{ request_id }};
+  const ME       = "{{ session.get('username') }}";
+  let lastTs     = null;
+  let pollTimer  = null;
+
+  // ── Scroll ──
+  function scrollToBottom(smooth) {
+    const log = document.getElementById('chatLog');
+    log.scrollTo({ top: log.scrollHeight, behavior: smooth ? 'smooth' : 'instant' });
+  }
+  scrollToBottom(false);
+
+  // ── Escape ──
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  }
+
+  // ── Append bubble ──
+  function appendMessage(sender, text, timestamp) {
+    const log = document.getElementById('chatLog');
+    const placeholder = log.querySelector('.text-center.py-16');
+    if (placeholder) placeholder.remove();
+
+    const me   = sender === ME;
+    const wrap = document.createElement('div');
+    wrap.className = 'flex items-end gap-2 animate-fade-up ' + (me ? 'justify-end' : 'justify-start');
+
+    const ts = timestamp ? timestamp.slice(0, 16) : '';
+    const avatarInit = sender[0].toUpperCase();
+
+    wrap.innerHTML = (!me
+      ? `<div class="h-7 w-7 shrink-0 rounded-full bg-ink-600 grid place-items-center text-xs font-bold uppercase mb-0.5">${avatarInit}</div>`
+      : '') +
+    `<div class="max-w-[75%] md:max-w-[60%] space-y-0.5">
+      <div class="text-[10px] ${me ? 'text-right text-brand-300/70' : 'text-slate-500'} px-1">${escapeHtml(sender)}</div>
+      <div class="rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${me
+        ? 'bg-brand-500 text-slate-100 rounded-br-none'
+        : 'bg-ink-800 border border-ink-700 text-slate-100 rounded-bl-none'}">${escapeHtml(text)}</div>
+      <div class="text-[10px] ${me ? 'text-right' : ''} text-slate-500 px-1">${ts}</div>
+    </div>` +
+    (me
+      ? `<div class="h-7 w-7 shrink-0 rounded-full bg-brand-700 grid place-items-center text-xs font-bold uppercase mb-0.5">${ME[0].toUpperCase()}</div>`
+      : '');
+
+    document.getElementById('typingIndicator').before(wrap);
+    scrollToBottom(true);
+
+    // Update message count
+    const cnt = log.querySelectorAll('.animate-fade-up').length;
+    const el1 = document.getElementById('msgCount');
+    const el2 = document.getElementById('msgCountInline');
+    if (el1) el1.textContent = cnt;
+    if (el2) el2.textContent = cnt;
+  }
+
+  // ── Send ──
+  async function sendMsg() {
+    const inp  = document.getElementById('msg');
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = '';
+    inp.style.height = 'auto';
+
+    try {
+      const res = await fetch(`/counselor/chat/${REQ_ID}/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text }),
+      });
+      if (res.ok) {
+        const now = new Date().toISOString().replace('T', ' ');
+        appendMessage(ME, text, now);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  // ── Poll for new messages ──
+  async function pollMessages() {
+    try {
+      const url = `/counselor/chat/${REQ_ID}/messages` + (lastTs ? `?since=${encodeURIComponent(lastTs)}` : '');
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (data.messages && data.messages.length) {
+        for (const m of data.messages) {
+          if (m.sender !== ME) {
+            appendMessage(m.sender, m.message, m.timestamp);
+          }
+          lastTs = m.timestamp;
+        }
+      }
+    } catch (e) {}
+    pollTimer = setTimeout(pollMessages, 3000);
+  }
+
+  // Set lastTs from existing history
+  {% if history %}
+    lastTs = "{{ history[-1]['timestamp'] }}";
+  {% endif %}
+  pollTimer = setTimeout(pollMessages, 3000);
+
+  // ── Load student risk ──
+  {% if history %}
+  (async function loadRisk() {
+    try {
+      const student = "{{ history[0]['sender'] }}";
+      const res  = await fetch(`/counselor/student/${student}/risk`);
+      const data = await res.json();
+      const pill = document.getElementById('riskPill');
+      if (!pill) return;
+      const level = (data.level || 'Low').toLowerCase();
+      const map   = {
+        low:    'bg-mint-500/10 border-mint-500/30 text-mint-400',
+        medium: 'bg-yellow-500/10 border-yellow-500/30 text-yellow-400',
+        high:   'bg-red-500/10 border-red-500/30 text-red-400',
+      };
+      pill.className = `text-xs px-3 py-1.5 rounded-lg border text-center font-medium ${map[level] || map.low}`;
+      pill.textContent = `Risk: ${data.level || 'Low'} (${data.score || 0})`;
+      pill.classList.remove('hidden');
+
+      // session count
+      const sc = document.getElementById('sessionCount');
+      if (sc && data.sessions !== undefined) sc.textContent = data.sessions;
+    } catch (e) {}
+  })();
+  {% endif %}
+
+  // Auto-resize textarea
+  document.getElementById('msg').addEventListener('input', function () {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 144) + 'px';
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block page_title %}User Management{% endblock %}
+{% block content %}
+{% set pending_users = users | selectattr('approval_status', 'equalto', 'pending') | list %}
+{% set pending_count = pending_users | length %}
+
+<input type="hidden" id="csrf_token_val" value="{{ csrf_token() }}">
+
+<div class="p-6 space-y-6 animate-fade-up">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-xl font-display font-semibold text-[#111111]">All Users</h2>
+ </div>
+
+ <div class="flex items-center gap-4 mb-4 border-b border-ink-700 pb-2">
+ <button onclick="filterUsers('All')" id="tab-All" class="admin-tab-active text-sm font-semibold px-3 py-1.5 flex items-center gap-1.5 transition">All</button>
+ <button onclick="filterUsers('Pending')" id="tab-Pending" class="admin-tab-inactive text-sm font-medium px-3 py-1.5 flex items-center gap-1.5 transition">
+ Pending Approvals
+ {% if pending_count > 0 %}
+ <span class="admin-badge-pending px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-800 border border-amber-500/30">{{ pending_count }}</span>
+ {% endif %}
+ </button>
+ <button onclick="filterUsers('Student')" id="tab-Student" class="admin-tab-inactive text-sm font-medium px-3 py-1.5 flex items-center gap-1.5 transition">Students</button>
+ <button onclick="filterUsers('Counselor')" id="tab-Counselor" class="admin-tab-inactive text-sm font-medium px-3 py-1.5 flex items-center gap-1.5 transition">Counselors</button>
+ <button onclick="filterUsers('Mentor')" id="tab-Mentor" class="admin-tab-inactive text-sm font-medium px-3 py-1.5 flex items-center gap-1.5 transition">Mentors</button>
+ <button onclick="filterUsers('Admin')" id="tab-Admin" class="admin-tab-inactive text-sm font-medium px-3 py-1.5 flex items-center gap-1.5 transition">Admins</button>
+ </div>
+
+ <!-- ── Users table ── -->
+ <section class="rounded-2xl bg-ink-900 border border-ink-700">
+ <div class="px-5 py-3.5 border-b border-ink-700 flex items-center justify-between">
+ <h3 id="current-tab-title" class="font-semibold text-sm">Users</h3>
+ <span id="user-count" class="text-xs text-[#555550]">{{ users|length }} total</span>
+ </div>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm">
+ <thead class="text-[11px] uppercase tracking-wider text-[#555550] bg-ink-800/60">
+ <tr>
+ <th class="text-left px-5 py-2.5">User</th>
+ <th class="text-left px-5 py-2.5">Role</th>
+ <th class="text-left px-5 py-2.5">Email</th>
+ <th class="text-left px-5 py-2.5">Status</th>
+ <th class="text-right px-5 py-2.5">Actions</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-ink-700/50">
+ {% for u in users %}
+ {% if u['username'] != 'SYSTEM_EMERGENCY' and u['role'] != 'system/emergency' %}
+ <tr class="user-row hover:bg-ink-800/40 transition" data-role="{{ u['role'] | trim }}" data-status="{{ u['approval_status'] }}">
+ <td class="px-5 py-3 font-medium">
+ <div class="flex items-center gap-2.5">
+ <div class="h-7 w-7 rounded-full bg-brand-600/60 grid place-items-center text-xs font-bold uppercase">
+ {{ u['username'][0] }}
+ </div>
+ {{ u['username'] }}
+ </div>
+ </td>
+ <td class="px-5 py-3">
+ <span class="text-xs px-2.5 py-0.5 rounded-full inline-block
+ {% if u['role']=='Admin' %}role-badge-admin
+ {% elif u['role']=='Counselor' %}role-badge-counselor
+ {% else %}role-badge-neutral{% endif %}">
+ {{ u['role'] }}
+ </span>
+ </td>
+ <td class="px-5 py-3 text-[#555550] text-xs">{{ u['email'] or '—' }}</td>
+ <td class="px-5 py-3">
+ {% if u['approval_status'] == 'pending' %}
+ <span class="status-badge-pending inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full">
+ <span class="h-1.5 w-1.5 rounded-full bg-amber-500 inline-block"></span>Pending Review
+ </span>
+ {% elif u['approval_status'] == 'rejected' %}
+ <span class="status-badge-rejected inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full">
+ <span class="h-1.5 w-1.5 rounded-full bg-red-500 inline-block"></span>Rejected
+ </span>
+ {% elif u['is_active'] %}
+ <span class="status-badge-active inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full">
+ <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 inline-block"></span>Active
+ </span>
+ {% else %}
+ <span class="status-badge-disabled inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full">
+ <span class="h-1.5 w-1.5 rounded-full bg-slate-400 inline-block"></span>Disabled
+ </span>
+ {% endif %}
+ </td>
+ <td class="px-5 py-3 text-right space-x-2">
+ {% if u['role'] in ['Counselor', 'Mentor'] and u['approval_status'] == 'pending' %}
+ <button onclick="adminApprove('{{ u['username'] }}')"
+ class="admin-btn-approve text-xs px-2.5 py-1 rounded-md bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition font-semibold">
+ Approve
+ </button>
+ <button onclick="adminReject('{{ u['username'] }}')"
+ class="admin-btn-reject text-xs px-2.5 py-1 rounded-md bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 transition">
+ Reject
+ </button>
+ {% elif u['role'] in ['Counselor', 'Mentor'] %}
+ {% if u['approval_status'] == 'rejected' %}
+ <button onclick="adminApprove('{{ u['username'] }}')"
+ class="admin-btn-approve text-xs px-2.5 py-1 rounded-md bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition font-semibold">
+ Re-Approve
+ </button>
+ {% endif %}
+ <button onclick="adminToggle('{{ u['username'] }}')"
+ class="text-xs px-2.5 py-1 rounded-md bg-ink-700 hover:bg-ink-600 text-[#2A2A27] hover:text-[#111111] transition">
+ Toggle
+ </button>
+ {% if u['approval_status'] != 'rejected' %}
+ <button onclick="adminReject('{{ u['username'] }}')"
+ class="admin-btn-reject text-xs px-2.5 py-1 rounded-md bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 transition">
+ Reject
+ </button>
+ {% endif %}
+ {% elif u['role'] not in ['Admin', 'Counselor', 'Mentor', 'system/emergency'] and u['username'] != 'SYSTEM_EMERGENCY' %}
+ <button onclick="adminToggle('{{ u['username'] }}')"
+ class="text-xs px-2.5 py-1 rounded-md bg-ink-700 hover:bg-ink-600 text-[#2A2A27] hover:text-[#111111] transition">
+ Toggle
+ </button>
+ <button onclick="adminDelete('{{ u['username'] }}')"
+ class="admin-btn-reject text-xs px-2.5 py-1 rounded-md bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 transition">
+ Delete
+ </button>
+ {% endif %}
+ </td>
+ </tr>
+ {% endif %}
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </section>
+</div>
+
+<script>
+ function filterUsers(filterKey) {
+ const tabs = ['All', 'Pending', 'Student', 'Counselor', 'Mentor', 'Admin'];
+ tabs.forEach(t => {
+ const el = document.getElementById('tab-' + t);
+ if (el) {
+ if (t === filterKey) {
+ el.className = "admin-tab-active text-sm font-semibold px-3 py-1.5 flex items-center gap-1.5 transition";
+ } else {
+ el.className = "admin-tab-inactive text-sm font-medium px-3 py-1.5 flex items-center gap-1.5 transition";
+ }
+ }
+ });
+
+ const rows = document.querySelectorAll('.user-row');
+ let count = 0;
+ rows.forEach(row => {
+ const role = row.getAttribute('data-role');
+ const status = row.getAttribute('data-status');
+ if (filterKey === 'All' || (filterKey === 'Pending' && status === 'pending') || role === filterKey) {
+ row.style.display = '';
+ count++;
+ } else {
+ row.style.display = 'none';
+ }
+ });
+
+ document.getElementById('user-count').textContent = count + ' total';
+ document.getElementById('current-tab-title').textContent = filterKey === 'All' ? 'Users' : (filterKey === 'Pending' ? 'Pending Approvals' : filterKey + 's');
+ }
+
+ async function adminApprove(u) {
+ if (confirm('Approve registration for ' + u + '? This will activate the provider account.')) {
+ const formData = new FormData();
+ formData.append('csrf_token', document.getElementById('csrf_token_val').value);
+ const res = await fetch(`/admin/user/${u}/approve`, { method: 'POST', body: formData });
+ const data = await res.json();
+ if (data.ok) {
+ location.reload();
+ } else {
+ alert(data.error || 'Failed to approve user.');
+ }
+ }
+ }
+
+ async function adminReject(u) {
+ if (confirm('Reject registration for ' + u + '? The user will not be able to log in unless re-approved.')) {
+ const formData = new FormData();
+ formData.append('csrf_token', document.getElementById('csrf_token_val').value);
+ const res = await fetch(`/admin/user/${u}/reject`, { method: 'POST', body: formData });
+ const data = await res.json();
+ if (data.ok) {
+ location.reload();
+ } else {
+ alert(data.error || 'Failed to reject user.');
+ }
+ }
+ }
+
+ async function _postAdminUserAction(url, fallbackError) {
+ const formData = new FormData();
+ formData.append('csrf_token', document.getElementById('csrf_token_val').value);
+ try {
+ const res = await fetch(url, { method: 'POST', body: formData });
+ let data = {};
+ try { data = await res.json(); } catch (e) {}
+ if (res.ok && data.ok) {
+ location.reload();
+ } else {
+ alert(data.error || fallbackError);
+ }
+ } catch (e) {
+ alert(fallbackError);
+ }
+ }
+
+ async function adminToggle(u) {
+ await _postAdminUserAction(`/admin/user/${u}/toggle`, 'Failed to update user status.');
+ }
+
+ async function adminDelete(u) {
+ if (confirm('Delete user ' + u + '? This cannot be undone.')) {
+ await _postAdminUserAction(`/admin/user/${u}/delete`, 'Failed to delete user.');
+ }
+ }
+</script>
+{% endblock %}

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}EduMinds AI{% endblock %}</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            display: ['"Space Grotesk"', 'Inter', 'ui-sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace'],
+          },
+          colors: {
+            ink: {
+              950: 'rgb(var(--ink-950) / <alpha-value>)',
+              900: 'rgb(var(--ink-900) / <alpha-value>)',
+              800: 'rgb(var(--ink-800) / <alpha-value>)',
+              700: 'rgb(var(--ink-700) / <alpha-value>)',
+              600: 'rgb(var(--ink-600) / <alpha-value>)',
+              500: 'rgb(var(--ink-500) / <alpha-value>)',
+            },
+            brand: {
+              50:  'rgb(var(--brand-50) / <alpha-value>)',
+              100: 'rgb(var(--brand-100) / <alpha-value>)',
+              200: 'rgb(var(--brand-200) / <alpha-value>)',
+              300: 'rgb(var(--brand-300) / <alpha-value>)',
+              400: 'rgb(var(--brand-400) / <alpha-value>)',
+              500: 'rgb(var(--brand-500) / <alpha-value>)',
+              600: 'rgb(var(--brand-600) / <alpha-value>)',
+              700: 'rgb(var(--brand-700) / <alpha-value>)',
+              800: 'rgb(var(--brand-800) / <alpha-value>)',
+              900: 'rgb(var(--brand-900) / <alpha-value>)',
+            },
+            mint: {
+              300: 'rgb(var(--mint-300) / <alpha-value>)',
+              400: 'rgb(var(--mint-400) / <alpha-value>)',
+              500: 'rgb(var(--mint-500) / <alpha-value>)',
+              600: 'rgb(var(--mint-600) / <alpha-value>)',
+            },
+            neon: {
+              300: 'rgb(var(--neon-300) / <alpha-value>)',
+              400: 'rgb(var(--neon-400) / <alpha-value>)',
+              500: 'rgb(var(--neon-500) / <alpha-value>)',
+              600: 'rgb(var(--neon-600) / <alpha-value>)',
+            },
+            slate: {
+              100: 'rgb(var(--slate-100) / <alpha-value>)',
+              200: 'rgb(var(--slate-200) / <alpha-value>)',
+              300: 'rgb(var(--slate-300) / <alpha-value>)',
+              400: 'rgb(var(--slate-400) / <alpha-value>)',
+              500: 'rgb(var(--slate-500) / <alpha-value>)',
+              600: 'rgb(var(--slate-600) / <alpha-value>)',
+              700: 'rgb(var(--slate-700) / <alpha-value>)',
+            },
+          },
+          boxShadow: {
+            glow: '0 0 0 1px rgba(139,92,246,0.12), 0 20px 60px -20px rgba(124,58,237,0.55)',
+            'glow-pink': '0 0 0 1px rgba(236,72,153,0.12), 0 20px 60px -20px rgba(219,39,119,0.5)',
+            'glow-cyan': '0 0 0 1px rgba(6,182,212,0.12), 0 20px 60px -20px rgba(6,182,212,0.5)',
+            'glow-sm': '0 8px 24px -8px rgba(124,58,237,0.35)',
+          },
+          backgroundImage: {
+            aurora: 'radial-gradient(60% 50% at 20% 20%, rgba(124,58,237,0.35), transparent 60%), radial-gradient(50% 40% at 85% 15%, rgba(6,182,212,0.28), transparent 60%), radial-gradient(55% 45% at 75% 85%, rgba(236,72,153,0.28), transparent 60%)',
+            'gradient-brand': 'linear-gradient(135deg, rgb(var(--brand-500)) 0%, rgb(var(--mint-500)) 50%, rgb(var(--neon-500)) 100%)',
+          },
+          animation: {
+            'fade-up': 'fadeUp .45s cubic-bezier(.16,1,.3,1) both',
+            'pulse-soft': 'pulseSoft 2.4s ease-in-out infinite',
+            float: 'float 7s ease-in-out infinite',
+            'float-slow': 'float 11s ease-in-out infinite',
+            'spin-slow': 'spin 14s linear infinite',
+            flame: 'flame 1.8s ease-in-out infinite',
+            shimmer: 'shimmer 2.5s linear infinite',
+            'gradient-x': 'gradientX 6s ease infinite',
+          },
+          keyframes: {
+            fadeUp: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            pulseSoft: { '0%,100%': { opacity: '.6' }, '50%': { opacity: '1' } },
+            float: { '0%,100%': { transform: 'translateY(0) translateX(0)' }, '50%': { transform: 'translateY(-18px) translateX(8px)' } },
+            flame: { '0%,100%': { transform: 'scale(1) rotate(-2deg)' }, '50%': { transform: 'scale(1.08) rotate(2deg)' } },
+            shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+            gradientX: { '0%,100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
+            slideDown: { '0%': { opacity: '0', transform: 'translateY(-10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @keyframes notifSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .notif-card-animate {
+      animation: notifSlideDown 0.25s ease-out forwards;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+
+<body class="h-full bg-ink-950 text-slate-100 font-sans antialiased">
+  {% if session.get('username') %}
+  {% if not disable_socketio %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+  {% endif %}
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- Mobile backdrop -->
+    <div id="mobileBackdrop" onclick="toggleMobileSidebar(false)"
+      class="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm hidden lg:hidden"></div>
+
+    <!-- ══════════════════ SIDEBAR ══════════════════ -->
+    <aside id="sidebar"
+      class="w-64 shrink-0 glass-panel border-r border-ink-700/80 flex flex-col overflow-y-auto fixed lg:static inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <!-- Logo -->
+      <div class="px-5 py-4 flex items-center gap-3 border-b border-ink-700/80 shrink-0">
+        <img src="{{ url_for('static', filename='img/eduminds_logo.png') }}" alt="EduMinds AI" class="h-10 w-10 object-contain shrink-0">
+        <span class="sb-label font-display font-semibold text-base tracking-tight text-slate-100">EduMinds <span class="gradient-text">AI</span></span>
+        <button onclick="toggleMobileSidebar(false)" class="ml-auto lg:hidden text-slate-400 hover:text-slate-100 transition">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 space-y-5 text-sm">
+
+        {% if session.get('role') != 'Student' %}
+        <!-- Overview — visible to non-students -->
+        <div>
+          <a href="{% if session.get('role') == 'Counselor' %}{{ url_for('counselor.dashboard') }}{% elif session.get('role') == 'Mentor' %}{{ url_for('mentor.dashboard') }}{% elif session.get('role') == 'Admin' %}{{ url_for('admin.dashboard') }}{% else %}{{ url_for('student.dashboard') }}{% endif %}"
+            class="nav-link {% if request.endpoint in ('counselor.dashboard', 'mentor.dashboard', 'admin.dashboard') %}nav-link-active{% endif %}">
+            <span class="nav-icon">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+            </span>
+            <span class="sb-label">Dashboard</span>
+          </a>
+          {% if session.get('role') in ('Counselor', 'Mentor') %}
+          <a href="{% if session.get('role') == 'Counselor' %}{{ url_for('counselor.chat') }}{% else %}{{ url_for('mentor.chat') }}{% endif %}"
+            class="nav-link mt-0.5 {% if request.endpoint in ('counselor.chat', 'mentor.chat') %}nav-link-active{% endif %}">
+            <span class="nav-icon">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+            </span>
+            <span class="sb-label">Messages</span>
+          </a>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {% if session.get('role') == 'Student' %}
+
+        <!-- ── OVERVIEW ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">OVERVIEW</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('student.dashboard') }}"
+              class="nav-link {% if request.endpoint == 'student.dashboard' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+              </span>
+              <span class="sb-label">Dashboard</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ── AI LEARNING ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">AI LEARNING</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('student.ai_tutor') }}"
+              class="nav-link {% if request.endpoint == 'student.ai_tutor' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+              </span>
+              <span class="sb-label">AI Tutor</span>
+            </a>
+            <a href="{{ url_for('student.ai_quiz') }}"
+              class="nav-link {% if request.endpoint == 'student.ai_quiz' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg>
+              </span>
+              <span class="sb-label">AI Quiz</span>
+            </a>
+            <a href="{{ url_for('student.roadmap') }}"
+              class="nav-link {% if request.endpoint == 'student.roadmap' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-13.484 4.875 1.462c.382.114.622.47.622.867v11.69c0 .59-.554 1.026-1.125.855l-4.372-1.312a1.125 1.125 0 0 0-.649 0l-5.626 1.688a1.125 1.125 0 0 1-.649 0L2.875 18.17C2.493 18.056 2.25 17.7 2.25 17.303V5.613c0-.59.554-1.026 1.125-.855l4.372 1.312a1.125 1.125 0 0 0 .649 0l5.626-1.688a1.125 1.125 0 0 1 .649 0Z"/></svg>
+              </span>
+              <span class="sb-label">My Roadmap</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ── SUPPORT ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">SUPPORT</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('student.chat_hub_landing') }}"
+              class="nav-link {% if request.endpoint in ('student.chat_hub_landing', 'student.chat_hub') %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-.64 0-1.28-.01-1.919-.03-1.134-.035-2.05-.93-2.05-2.065v-.435m-3.75 0V8.25c0-1.136.847-2.1 1.98-2.193a47.502 47.502 0 0 1 6.04-.072A1.983 1.983 0 0 1 18 7.981v4.286c0 1.136-.847 2.1-1.98 2.193a47.64 47.64 0 0 1-6.04.072 1.983 1.983 0 0 1-1.98-1.981Z"/></svg>
+              </span>
+              <span class="sb-label">Chat Hub</span>
+            </a>
+            <a href="{{ url_for('student.ai_counselor') }}"
+              class="nav-link {% if request.endpoint in ('student.ai_counselor', 'student.ai_counselor_chat') %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M15.75 3v1.5m0 15V21M6.75 6.75h10.5a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H6.75a1.5 1.5 0 0 1-1.5-1.5v-8.5a1.5 1.5 0 0 1 1.5-1.5ZM9 10.5h.008v.008H9V10.5Zm6 0h.008v.008H15V10.5Z"/></svg>
+              </span>
+              <span class="sb-label">AI Counselor</span>
+            </a>
+            <a href="{{ url_for('student.ai_mentor_chat') }}"
+              class="nav-link {% if request.endpoint and ('ai_mentor' in request.endpoint or request.endpoint == 'student.mentor_home') %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg>
+              </span>
+              <span class="sb-label">AI Mentor</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ── HUMAN SYSTEM ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">HUMAN SYSTEM</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('student.counselors') }}" id="nav-human-counselor"
+              class="nav-link {% if request.endpoint in ('student.counselors', 'student.human_chat') %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+              </span>
+              <span class="sb-label">Human Counselor</span>
+            </a>
+            <a href="{{ url_for('student.mentors') }}"
+              class="nav-link {% if request.endpoint in ('student.mentors', 'student.mentor_chat') %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+              </span>
+              <span class="sb-label">Human Mentor</span>
+            </a>
+            <a href="{{ url_for('student.live_sessions_list') }}"
+              class="nav-link {% if request.endpoint == 'student.live_sessions_list' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+              </span>
+              <span class="sb-label">Live Rooms</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ── MORE ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">MORE</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('student.student_progress') }}"
+              class="nav-link {% if request.endpoint == 'student.student_progress' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg>
+              </span>
+              <span class="sb-label">My Progress</span>
+            </a>
+            <a href="{{ url_for('student.resources') }}" class="nav-link {% if request.endpoint == 'student.resources' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l1.122 1.12c.281.28.662.44 1.06.44H18A2.25 2.25 0 0 1 20.25 8v1.776"/></svg>
+              </span>
+              <span class="sb-label">Resources</span>
+            </a>
+          </div>
+        </div>
+
+        {% endif %}{# end Student-only nav #}
+
+        {% if session.get('role') == 'Counselor' %}
+        <!-- ── COUNSELOR NAVIGATION ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Counselor</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('appointments.provider_appointments') }}"
+              class="nav-link {% if request.endpoint == 'appointments.provider_appointments' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9 3.75h.008v.008H12v-.008Z"/></svg>
+              </span>
+              <span class="sb-label">Appointments</span>
+            </a>
+            <a href="{{ url_for('appointments.provider_schedule') }}"
+              class="nav-link {% if request.endpoint == 'appointments.provider_schedule' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              </span>
+              <span class="sb-label">Set Schedule</span>
+            </a>
+            <a href="{{ url_for('counselor.profile') }}"
+              class="nav-link {% if request.endpoint == 'counselor.profile' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+              </span>
+              <span class="sb-label">Profile</span>
+            </a>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if session.get('role') == 'EmergencyCounselor' %}
+        <!-- ── EMERGENCY COUNSELOR NAVIGATION ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-rose-400">Emergency Responder</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('emergency.dashboard') }}"
+              class="nav-link text-rose-400 hover:text-rose-300 {% if request.endpoint == 'emergency.dashboard' %}nav-link-active-neon{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+              </span>
+              <span class="sb-label">Emergency Dashboard</span>
+            </a>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if session.get('role') == 'Mentor' %}
+        <!-- ── MENTOR NAVIGATION ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Mentor</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('mentor.live_session_create') }}"
+              class="nav-link {% if request.endpoint == 'mentor.live_session_create' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+              </span>
+              <span class="sb-label">Create Live Room</span>
+            </a>
+            <a href="{{ url_for('appointments.provider_appointments') }}"
+              class="nav-link {% if request.endpoint == 'appointments.provider_appointments' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9 3.75h.008v.008H12v-.008Z"/></svg>
+              </span>
+              <span class="sb-label">Appointments</span>
+            </a>
+            <a href="{{ url_for('appointments.provider_schedule') }}"
+              class="nav-link {% if request.endpoint == 'appointments.provider_schedule' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              </span>
+              <span class="sb-label">Set Schedule</span>
+            </a>
+            <a href="{{ url_for('mentor.profile') }}"
+              class="nav-link {% if request.endpoint == 'mentor.profile' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+              </span>
+              <span class="sb-label">Profile</span>
+            </a>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if session.get('role') == 'Admin' %}
+        <!-- ── ADMIN NAVIGATION ── -->
+        <div>
+          <div class="sb-label px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">Admin</div>
+          <div class="space-y-0.5">
+            <a href="{{ url_for('admin.users') }}"
+              class="nav-link {% if request.endpoint == 'admin.users' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6 0 3.375 3.375 0 0 1 6 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+              </span>
+              <span class="sb-label">Users</span>
+            </a>
+            <a href="{{ url_for('admin.appointments') }}"
+              class="nav-link {% if request.endpoint == 'admin.appointments' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9 3.75h.008v.008H12v-.008Z"/></svg>
+              </span>
+              <span class="sb-label">Appointments</span>
+            </a>
+            <a href="{{ url_for('admin.live_sessions') }}"
+              class="nav-link {% if request.endpoint == 'admin.live_sessions' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+              </span>
+              <span class="sb-label">Live Sessions</span>
+            </a>
+            <a href="{{ url_for('admin.analytics') }}"
+              class="nav-link {% if request.endpoint == 'admin.analytics' %}nav-link-active{% endif %}">
+              <span class="nav-icon">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+              </span>
+              <span class="sb-label">Analytics</span>
+            </a>
+          </div>
+        </div>
+        {% endif %}{# end Admin-only nav #}
+
+        <!-- ── HELP & GUIDE (All authenticated roles) ── -->
+        <div class="pt-3 border-t border-ink-700/80">
+          <a href="{{ url_for('guide.user_guide') }}"
+            class="nav-link {% if request.endpoint == 'guide.user_guide' %}nav-link-active{% endif %}">
+            <span class="nav-icon">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+            </span>
+            <span class="sb-label">About & User Guide</span>
+          </a>
+        </div>
+
+      </nav>
+
+
+      <!-- User footer -->
+      <div class="px-3 py-3 border-t border-ink-700/80 shrink-0 space-y-2">
+        <div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-ink-700/50 transition">
+          <div class="h-7 w-7 rounded-full bg-brand-600 grid place-items-center text-xs font-semibold uppercase text-white shrink-0">
+            {{ (session.get('username') or 'U')[0] }}
+          </div>
+          <div class="sb-label flex-1 min-w-0">
+            <div class="sidebar-user-name text-xs font-semibold truncate text-slate-100">{{ session.get('username') }}</div>
+            <div class="sidebar-user-role text-[10px] font-medium text-slate-400 capitalize">{{ session.get('role', 'Student') }}</div>
+          </div>
+          <div class="sb-label flex items-center gap-1.5 shrink-0">
+            {% if session.get('role') == 'Student' %}
+            <a href="{{ url_for('student.profile') }}" class="sidebar-action-icon p-1 text-slate-200 hover:text-slate-100 transition rounded" title="Settings">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            </a>
+            {% elif session.get('role') == 'Counselor' %}
+            <a href="{{ url_for('counselor.profile') }}" class="sidebar-action-icon p-1 text-slate-200 hover:text-slate-100 transition rounded" title="Settings">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            </a>
+            {% elif session.get('role') == 'Mentor' %}
+            <a href="{{ url_for('mentor.profile') }}" class="sidebar-action-icon p-1 text-slate-200 hover:text-slate-100 transition rounded" title="Settings">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            </a>
+            {% endif %}
+            <a href="{{ url_for('auth.logout') }}" class="sidebar-action-icon sidebar-logout p-1 text-slate-200 hover:text-rose-500 transition rounded" title="Sign out">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════════════════ MAIN ══════════════════ -->
+    <main class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+      <!-- Topbar -->
+      <header class="h-16 shrink-0 border-b border-ink-700/80 bg-ink-900/70 backdrop-blur-xl flex items-center px-4 sm:px-6 gap-3 relative z-50">
+        <button onclick="toggleMobileSidebar(true)" class="lg:hidden text-slate-300 hover:text-white -ml-1 p-1">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="flex-1 min-w-0 font-display font-semibold text-base sm:text-lg tracking-tight truncate">{% block page_title %}{% endblock %}</div>
+        
+        <!-- Notification Bell -->
+        <div class="relative" id="notification-container">
+          <button id="notification-btn" class="relative p-2 text-slate-200 hover:text-slate-100 transition rounded-full hover:bg-ink-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+            <!-- Badge -->
+            <span id="notification-badge" class="absolute top-1 right-1 flex items-center justify-center min-w-[14px] h-[14px] px-1 text-[9px] font-bold text-white bg-red-500 rounded-full border border-ink-900 hidden"></span>
+          </button>
+          
+          <!-- Dropdown Panel -->
+          <div id="notification-dropdown" class="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[32rem] overflow-hidden flex flex-col bg-ink-900 border border-ink-700/80 rounded-2xl shadow-2xl opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200">
+            <div class="px-5 py-4 border-b border-ink-800 flex items-center justify-between bg-ink-900 shrink-0">
+              <h3 class="text-sm font-semibold text-slate-200">Notifications</h3>
+              <div class="flex items-center gap-3">
+                <button id="mark-all-read-btn" class="text-xs font-medium text-brand-400 hover:text-brand-300 transition hidden">Mark all read</button>
+                <button id="clear-read-btn" class="text-xs font-medium text-slate-400 hover:text-red-400 transition hidden" title="Clear read notifications">Clear Read</button>
+                <button id="clear-all-btn" class="text-xs font-medium text-slate-400 hover:text-red-400 transition hidden" title="Clear all notifications">Clear All</button>
+              </div>
+            </div>
+            
+            <div id="notification-list" class="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-2 bg-ink-950/40">
+              <!-- Empty state -->
+              <div id="notification-empty" class="py-10 flex flex-col items-center justify-center text-center px-4">
+                <div class="h-12 w-12 rounded-full bg-ink-800 grid place-items-center text-slate-500 mb-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <p class="text-sm font-medium text-slate-300">You're all caught up!</p>
+                <p class="text-xs text-slate-500 mt-1">No new notifications</p>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-2 border-t border-ink-800 bg-ink-900 shrink-0 text-center">
+              <a href="/notifications" class="block py-2.5 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-ink-800 rounded-xl transition">View all notifications</a>
+            </div>
+          </div>
+        </div>
+
+        {% if session.get('role') != 'EmergencyCounselor' %}
+        <a href="{% if session.get('role') == 'Counselor' %}{{ url_for('counselor.profile') }}{% elif session.get('role') == 'Mentor' %}{{ url_for('mentor.profile') }}{% elif session.get('role') == 'Admin' %}{{ url_for('admin.dashboard') }}{% else %}{{ url_for('student.profile') }}{% endif %}"
+          class="header-link hidden sm:block text-xs font-medium text-slate-200 hover:text-slate-100 px-2.5 py-1.5 rounded-lg transition">{% if session.get('role') == 'Admin' %}Admin Console{% else %}Profile{% endif %}</a>
+        {% endif %}
+        <a href="{{ url_for('auth.logout') }}" class="header-signout text-xs font-semibold text-slate-200 hover:text-rose-500 px-2.5 py-1.5 rounded-lg hover:bg-ink-800 transition">Sign out</a>
+      </header>
+
+      <div class="flex-1 overflow-y-auto">
+        {% with msgs = get_flashed_messages(with_categories=true) %}
+        {% if msgs %}
+        <div class="px-4 sm:px-6 pt-4 space-y-2">
+          {% for cat, msg in msgs %}
+          <div class="rounded-xl border px-4 py-2.5 text-sm
+                  {% if cat == 'error' %}border-red-500/30 bg-red-500/10 text-red-300
+                  {% elif cat == 'success' %}border-mint-500/30 bg-mint-500/10 text-mint-400
+                  {% else %}border-ink-600 bg-ink-800 text-slate-300{% endif %}">
+            {{ msg }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+
+
+
+  <script>
+    // --- Global Notification Helpers (Shared between dropdown and /notifications page) ---
+    
+    window.getRelativeTime = function(dateString) {
+      if(!dateString) return '';
+      const utcDate = new Date(dateString.replace(' ', 'T') + 'Z');
+      const now = new Date();
+      const diff = Math.floor((now - utcDate) / 1000);
+      if(diff < 60) return 'Just now';
+      if(diff < 3600) return Math.floor(diff/60) + 'm ago';
+      if(diff < 86400) return Math.floor(diff/3600) + 'h ago';
+      if(diff < 604800) return Math.floor(diff/86400) + 'd ago';
+      return utcDate.toLocaleDateString();
+    };
+
+    window.getNotificationDestination = function(n) {
+      if (n.action_url && n.action_url !== '#') {
+        return n.action_url;
+      }
+      switch (n.notification_type) {
+        case 'new_message':
+        case 'message':
+          return n.reference_id ? `/chat/redirect/${n.reference_id}` : '/notifications';
+        case 'request_accepted':
+        case 'request_rejected':
+        case 'counselor_request':
+        case 'request':
+          return '/student/counselors';
+        case 'mentor_request':
+          return '/student/mentors';
+        case 'appointment_booked':
+        case 'appointment_accepted':
+        case 'appointment_rejected':
+        case 'appointment_cancelled':
+        case 'appointment_completed':
+        case 'appointment':
+          return '/appointments/student';
+        case 'ai_roadmap':
+        case 'roadmap':
+          return '/student/roadmap';
+        case 'ai_quiz':
+        case 'quiz':
+          return '/student/ai_quiz';
+        case 'ai_analysis':
+        case 'ai_module':
+          return '/student/ai_tutor';
+        default:
+          return '/notifications';
+      }
+    };
+
+    window.getNotificationIcon = function(type) {
+      switch(type) {
+        case 'message':
+          return '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>';
+        case 'appointment':
+          return '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>';
+        case 'request':
+          return '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>';
+        case 'ai_module':
+          return '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>';
+        default:
+          return '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>';
+      }
+    };
+
+    window.renderSharedNotifications = function(notifs, listEl, emptyEl, markAllBtn, onMarkReadFn, onDeleteFn, clearReadBtn, clearAllBtn) {
+      if(!notifs || notifs.length === 0) {
+        listEl.innerHTML = '';
+        listEl.appendChild(emptyEl);
+        emptyEl.classList.remove('hidden');
+        if (markAllBtn) markAllBtn.classList.add('hidden');
+        if (clearReadBtn) clearReadBtn.classList.add('hidden');
+        if (clearAllBtn) clearAllBtn.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      if (clearAllBtn) clearAllBtn.classList.remove('hidden');
+      
+      const hasUnread = notifs.some(n => !n.is_read);
+      const hasRead = notifs.some(n => n.is_read);
+      
+      if (markAllBtn) {
+        if (hasUnread) markAllBtn.classList.remove('hidden');
+        else markAllBtn.classList.add('hidden');
+      }
+      
+      if (clearReadBtn) {
+        if (hasRead) clearReadBtn.classList.remove('hidden');
+        else clearReadBtn.classList.add('hidden');
+      }
+      
+      listEl.innerHTML = '';
+
+      const groups = {
+        'Today': [],
+        'Yesterday': [],
+        'Earlier': []
+      };
+
+      const todayDate = new Date();
+      const yesterdayDate = new Date(todayDate);
+      yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+
+      notifs.forEach(n => {
+        const utcDate = new Date((n.created_at || '').replace(' ', 'T') + 'Z');
+        let groupKey = 'Earlier';
+        if (utcDate.toDateString() === todayDate.toDateString()) {
+          groupKey = 'Today';
+        } else if (utcDate.toDateString() === yesterdayDate.toDateString()) {
+          groupKey = 'Yesterday';
+        }
+        groups[groupKey].push(n);
+      });
+
+      let animDelay = 0;
+
+      ['Today', 'Yesterday', 'Earlier'].forEach(key => {
+        if (groups[key].length > 0) {
+          const header = document.createElement('div');
+          header.className = 'text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 mt-4 first:mt-1 px-2';
+          header.textContent = key;
+          listEl.appendChild(header);
+
+          groups[key].forEach(n => {
+            const iconHTML = window.getNotificationIcon(n.notification_type);
+            const destination = window.getNotificationDestination(n);
+            const wrapper = document.createElement('a');
+            wrapper.href = destination;
+            wrapper.className = `notif-card-animate block p-3 mb-2 rounded-xl border flex gap-3 transition-colors relative group ${n.is_read ? 'bg-ink-900/50 border-ink-800 hover:bg-ink-800/50 hover:border-ink-700/80' : 'bg-ink-800/60 border-brand-500/20 shadow-md hover:bg-ink-800/90'}`;
+            wrapper.style.animationDelay = `${animDelay}s`;
+            animDelay += 0.05;
+
+            wrapper.innerHTML = `
+              ${!n.is_read ? '<div class="unread-dot absolute top-1/2 -left-1 -translate-y-1/2 w-2 h-2 rounded-full bg-brand-500 shadow-[0_0_8px_rgba(var(--brand-500),0.8)]"></div>' : ''}
+              
+              <div class="icon-container mt-0.5 shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${n.is_read ? 'bg-ink-800 text-slate-400' : 'bg-brand-500/20 text-brand-400'}">
+                ${iconHTML}
+              </div>
+              
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="notification-title text-sm font-semibold ${n.is_read ? 'text-slate-300' : 'text-slate-100'}">${n.title || 'Notification'}</h4>
+                  <span class="time-stamp text-[10px] shrink-0 font-medium whitespace-nowrap mt-0.5 ${n.is_read ? 'text-slate-500' : 'text-brand-400'}">${window.getRelativeTime(n.created_at)}</span>
+                </div>
+                <p class="notification-message desc text-xs mt-1.5 leading-relaxed ${n.is_read ? 'text-slate-400' : 'text-slate-300/90'}">${n.message || ''}</p>
+              </div>
+            `;
+
+            // Actions container for mark as read and delete buttons
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'absolute top-3 right-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10';
+
+            if(!n.is_read) {
+              const readBtn = document.createElement('button');
+              readBtn.className = 'bg-ink-700/80 backdrop-blur-sm hover:bg-brand-500 hover:text-white text-slate-300 p-1.5 rounded-lg transition-all shadow-sm';
+              readBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>';
+              readBtn.title = 'Mark as read';
+              readBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if(onMarkReadFn) onMarkReadFn(n.id, wrapper);
+              };
+              actionsDiv.appendChild(readBtn);
+            }
+            
+            if (onDeleteFn) {
+              const delBtn = document.createElement('button');
+              delBtn.className = 'bg-ink-700/80 backdrop-blur-sm text-slate-300 hover:text-red-400 hover:bg-red-500/20 p-1.5 rounded-lg transition-all shadow-sm';
+              delBtn.title = 'Delete notification';
+              delBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>';
+              delBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onDeleteFn(n.id, wrapper);
+              };
+              actionsDiv.appendChild(delBtn);
+            }
+            
+            if (actionsDiv.children.length > 0) {
+              wrapper.appendChild(actionsDiv);
+            }
+
+            wrapper.addEventListener('click', async (e) => {
+              if (!e.defaultPrevented) {
+                e.preventDefault();
+                if (!n.is_read) {
+                  if(onMarkReadFn) await onMarkReadFn(n.id, wrapper);
+                }
+                window.location.href = destination;
+              }
+            });
+
+            listEl.appendChild(wrapper);
+          });
+        }
+      });
+    };
+
+    document.addEventListener('DOMContentLoaded', () => { 
+      // Setup minimal UI interactivity (dropdowns, alerts, basic fetch caching)
+      const userMenuBtn = document.getElementById('user-menu-btn');
+      const userDropdown = document.getElementById('user-dropdown');
+      
+      const notifBtn = document.getElementById('notification-btn');
+      const notifDropdown = document.getElementById('notification-dropdown');
+      const notifBadge = document.getElementById('notification-badge');
+      const notifList = document.getElementById('notification-list');
+      const notifEmpty = document.getElementById('notification-empty');
+      const markAllReadBtn = document.getElementById('mark-all-read-btn');
+      const clearReadBtn = document.getElementById('clear-read-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+      
+      if(!notifBtn) return; // Unauthenticated or missing
+
+      let dropdownOpen = false;
+
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownOpen = !dropdownOpen;
+        if(dropdownOpen) {
+          notifDropdown.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+          notifDropdown.classList.add('opacity-100', 'scale-100');
+          loadNotifications();
+        } else {
+          closeDropdown();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if(dropdownOpen && !notifDropdown.contains(e.target) && !notifBtn.contains(e.target)) {
+          dropdownOpen = false;
+          closeDropdown();
+        }
+      });
+
+      function closeDropdown() {
+        notifDropdown.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+        notifDropdown.classList.remove('opacity-100', 'scale-100');
+      }
+
+      async function loadNotifications() {
+        try {
+          const res = await fetch('/api/notifications');
+          const data = await res.json();
+          window.renderSharedNotifications(
+            data.notifications || [], 
+            notifList, 
+            notifEmpty, 
+            markAllReadBtn, 
+            (id, wrapper) => markAsRead(id, wrapper, false),
+            (id, wrapper) => deleteNotification(id, wrapper),
+            clearReadBtn,
+            clearAllBtn
+          );
+        } catch(e) {
+          console.error('Error loading notifications', e);
+        }
+      }
+
+      async function markAsRead(id, element, skipVisuals = false) {
+        try {
+          const res = await fetch('/api/notifications/read/' + id, {method: 'POST'});
+          if(res.ok && !skipVisuals) {
+            element.className = 'block p-3 mb-2 rounded-xl border flex gap-3 transition-all relative group bg-ink-900/50 border-ink-800 hover:bg-ink-800/50 hover:border-ink-700/80';
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+            element.querySelector('h4').className = 'text-sm font-semibold truncate text-slate-300';
+            element.querySelector('.desc').className = 'desc text-xs mt-1.5 leading-relaxed line-clamp-2 text-slate-400';
+            element.querySelector('.time-stamp').className = 'time-stamp text-[10px] shrink-0 font-medium whitespace-nowrap mt-0.5 text-slate-500';
+            
+            const dot = element.querySelector('.unread-dot');
+            if (dot) dot.remove();
+            
+            const iconContainer = element.querySelector('.icon-container');
+            if (iconContainer) iconContainer.className = 'icon-container mt-0.5 shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-ink-800 text-slate-400';
+            
+            const btn = element.querySelector('button');
+            if(btn) btn.remove();
+            
+            updateUnreadCount();
+          } else if (res.ok && skipVisuals) {
+             updateUnreadCount();
+          }
+        } catch(e) {
+          console.error(e);
+        }
+      }
+
+      markAllReadBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        try {
+          const res = await fetch('/api/notifications/read-all', {method: 'POST'});
+          if(res.ok) {
+            loadNotifications();
+            updateUnreadCount();
+          }
+        } catch(e) {
+          console.error(e);
+        }
+      });
+
+      if (clearReadBtn) {
+        clearReadBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          try {
+            const res = await fetch('/api/notifications/read', {method: 'DELETE'});
+            if(res.ok) {
+              loadNotifications();
+              updateUnreadCount();
+            }
+          } catch(e) { console.error(e); }
+        });
+      }
+
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          if (!confirm('Are you sure you want to delete all notifications?')) return;
+          try {
+            const res = await fetch('/api/notifications/all', {method: 'DELETE'});
+            if(res.ok) {
+              loadNotifications();
+              updateUnreadCount();
+            }
+          } catch(e) { console.error(e); }
+        });
+      }
+
+      async function deleteNotification(id, wrapper) {
+        if (!confirm('Are you sure you want to delete this notification?')) return;
+        try {
+          const res = await fetch('/api/notifications/' + id, {method: 'DELETE'});
+          if(res.ok) {
+            wrapper.remove();
+            loadNotifications();
+            updateUnreadCount();
+          }
+        } catch(e) {
+          console.error(e);
+        }
+      }
+
+      async function updateUnreadCount() {
+        try {
+          const res = await fetch('/api/notifications/unread');
+          const data = await res.json();
+          const count = data.count || 0;
+          if(count > 0) {
+            notifBadge.textContent = count > 99 ? '99+' : count;
+            notifBadge.classList.remove('hidden');
+          } else {
+            notifBadge.classList.add('hidden');
+          }
+        } catch(e) {
+          console.error(e);
+        }
+      }
+
+      updateUnreadCount();
+      
+      // Socket.IO Real-time Notifications
+      {% if not disable_socketio %}
+      if (typeof io !== 'undefined') {
+        const notifSocket = io({
+          reconnectionAttempts: 5,
+          reconnectionDelay: 1000
+        });
+
+        notifSocket.on('new_notification', (data) => {
+          if (data && data.notification) {
+            const n = data.notification;
+            
+            // Update unread count immediately
+            const count = data.unread_count || 1;
+            notifBadge.textContent = count > 99 ? '99+' : count;
+            notifBadge.classList.remove('hidden');
+
+            // If empty state is visible, hide it
+            if (!notifEmpty.classList.contains('hidden')) {
+              notifEmpty.classList.add('hidden');
+              notifList.innerHTML = '';
+              markAllReadBtn.classList.remove('hidden');
+            }
+
+            // Create and insert the new notification card at the top
+            const iconHTML = window.getNotificationIcon(n.notification_type);
+            const destination = window.getNotificationDestination(n);
+            const wrapper = document.createElement('a');
+            wrapper.href = destination;
+            wrapper.className = `notif-card-animate block p-3 mb-2 rounded-xl border flex gap-3 transition-colors relative group bg-ink-800/60 border-brand-500/20 shadow-md hover:bg-ink-800/90`;
+            
+            wrapper.innerHTML = `
+              <div class="unread-dot absolute top-1/2 -left-1 -translate-y-1/2 w-2 h-2 rounded-full bg-brand-500 shadow-[0_0_8px_rgba(var(--brand-500),0.8)]"></div>
+              <div class="icon-container mt-0.5 shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-brand-500/20 text-brand-400">
+                ${iconHTML}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="notification-title text-sm font-semibold text-slate-100">${n.title || 'Notification'}</h4>
+                  <span class="time-stamp text-[10px] shrink-0 font-medium whitespace-nowrap mt-0.5 text-brand-400">Just now</span>
+                </div>
+                <p class="notification-message desc text-xs mt-1.5 leading-relaxed text-slate-300/90">${n.message || ''}</p>
+              </div>
+            `;
+
+            const readBtn = document.createElement('button');
+            readBtn.className = 'absolute top-3 right-3 opacity-0 group-hover:opacity-100 bg-ink-700/80 backdrop-blur-sm hover:bg-brand-500 hover:text-white text-slate-300 p-1.5 rounded-lg transition-all shadow-sm';
+            readBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>';
+            readBtn.title = 'Mark as read';
+            readBtn.onclick = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              markAsRead(n.id, wrapper, false);
+            };
+            wrapper.appendChild(readBtn);
+            
+            wrapper.addEventListener('click', async (e) => {
+              if (!e.defaultPrevented) {
+                e.preventDefault();
+                if (!n.is_read) {
+                  await markAsRead(n.id, wrapper, true);
+                }
+                window.location.href = destination;
+              }
+            });
+
+            // Find or create the "Today" header
+            let todayHeader = Array.from(notifList.children).find(el => el.textContent === 'TODAY');
+            if (!todayHeader) {
+              todayHeader = document.createElement('div');
+              todayHeader.className = 'text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 mt-4 first:mt-1 px-2';
+              todayHeader.textContent = 'TODAY';
+              notifList.insertBefore(todayHeader, notifList.firstChild);
+            }
+            
+            // Insert after the header
+            todayHeader.after(wrapper);
+          }
+        });
+      }
+      {% endif %}
+    });
+  </script>
+
+
+  {% else %}
+  {% block bare %}{% endblock %}
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

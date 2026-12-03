@@ -1,0 +1,912 @@
+{% extends "base.html" %}
+
+{% block title %}My Progress – EduMinds{% endblock %}
+{% block page_title %}My Progress{% endblock %}
+
+{% block content %}
+
+<div class="p-4 sm:p-6 space-y-6 max-w-[1400px] mx-auto min-h-screen bg-[#FAF9F6]">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       1. PAGE HEADER
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section class="rounded-2xl bg-white border border-[#E5E5E0] p-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+
+      <div>
+        <div class="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F0] border border-[#E5E5E0] px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#404040] uppercase mb-2">
+          <svg class="w-3.5 h-3.5 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          Learning Analytics
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+          My Progress
+        </h2>
+
+        <p class="text-xs text-[#525252] mt-1 max-w-xl">
+          Track your learning activity, practice performance, and improvement over time.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a href="{{ url_for('student.student_revision_notes') }}"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F5F5F0] border border-[#E5E5E0] text-[#111111] text-xs font-bold shadow-sm transition group">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Smart Revision Notes</span>
+          <svg class="w-3.5 h-3.5 text-[#525252] group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+
+        <a href="{{ url_for('student.student_weekly_report_pdf') }}"
+           class="px-4 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold shadow-sm transition inline-flex items-center gap-2 border border-[#E2D2B0]">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Download Weekly Report PDF</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       2. WEEKLY LEARNING SUMMARY
+       ═══════════════════════════════════════════════════════════════ -->
+
+  {% if report and report.weekly_summary %}
+  <section class="rounded-2xl bg-white border border-[#E5E5E0] p-5 sm:p-6 shadow-sm">
+    <div class="flex items-start gap-4">
+      <div class="w-10 h-10 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <h3 class="text-base font-bold text-[#111111]">
+            Weekly Learning Summary
+          </h3>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#F5F5F0] text-[#404040] border border-[#E5E5E0]">
+            7-DAY OVERVIEW
+          </span>
+        </div>
+
+        <p class="text-xs leading-relaxed text-[#525252]">
+          {{ report.weekly_summary }}
+        </p>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CALCULATE WEEKLY ACCURACY & OVERALL MASTERY SAFELY
+       ═══════════════════════════════════════════════════════════════ -->
+
+  {% set practiced_topics = report.practiced_topics_list if report and report.practiced_topics_list else [] %}
+  {% set total_correct = namespace(value=0) %}
+  {% set total_attempts = namespace(value=0) %}
+
+  {% for tp in practiced_topics %}
+    {% set total_correct.value = total_correct.value + (tp.correct_count or 0) %}
+    {% set total_attempts.value = total_attempts.value + (tp.attempt_count or 0) %}
+  {% endfor %}
+
+  {% set has_weekly_practice = total_attempts.value > 0 %}
+  {% set weekly_accuracy = ((total_correct.value / total_attempts.value) * 100) | round(0) | int if has_weekly_practice else none %}
+
+  {% set overall_summary = analytics.overall_summary if analytics and analytics.overall_summary else {} %}
+  {% set total_tracked_topics = overall_summary.get('total_topics', 0) %}
+  {% set mastery_pct = overall_summary.get('overall_mastery_percentage', 0) | round(0) | int %}
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       3. LEARNING STATISTICS – FOUR KPI CARDS
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+    <!-- Card 1: Study Sessions -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Study Sessions
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-3xl font-extrabold text-[#111111] tracking-tight leading-none">
+          {{ report.study_sessions if report and report.study_sessions is not none else 0 }}
+        </span>
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        Last 7 days · {{ summary.total_sessions if summary and summary.total_sessions is not none else 0 }} all-time
+      </div>
+    </div>
+
+    <!-- Card 2: Practice Attempts -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Practice Attempts
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-3xl font-extrabold text-[#111111] tracking-tight leading-none">
+          {{ report.practice_attempts if report and report.practice_attempts is not none else 0 }}
+        </span>
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        Last 7 days · {{ summary.total_attempts if summary and summary.total_attempts is not none else 0 }} all-time
+      </div>
+    </div>
+
+    <!-- Card 3: Practice Accuracy -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Practice Accuracy
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center text-[#166534]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        {% if has_weekly_practice %}
+        <span class="text-3xl font-extrabold text-[#166534] tracking-tight leading-none">
+          {{ weekly_accuracy }}%
+        </span>
+        {% else %}
+        <span class="text-3xl font-extrabold text-[#737373] tracking-tight leading-none">
+          —
+        </span>
+        {% endif %}
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        {% if has_weekly_practice %}
+          {{ total_correct.value }} of {{ total_attempts.value }} correct this week
+        {% else %}
+          No weekly practice attempts yet
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Card 4: Overall Mastery -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Overall Mastery
+        </span>
+        <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3">
+        {% if total_tracked_topics > 0 %}
+        <span class="text-3xl font-extrabold text-[#111111] tracking-tight leading-none">
+          {{ mastery_pct }}%
+        </span>
+        {% else %}
+        <span class="text-3xl font-extrabold text-[#737373] tracking-tight leading-none">
+          —
+        </span>
+        {% endif %}
+      </div>
+      <div class="mt-2 text-[11px] text-[#666666] font-medium">
+        {% if total_tracked_topics > 0 %}
+          Across {{ total_tracked_topics }} topic{{ 's' if total_tracked_topics != 1 else '' }}
+        {% else %}
+          No topics tracked yet
+        {% endif %}
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       4. LEARNING STRENGTHS AND FOCUS AREAS
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+    <!-- Strongest Topic -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm flex items-start gap-4">
+      <div class="w-10 h-10 rounded-xl bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center text-[#166534] shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Strongest Topic
+        </div>
+        {% if report and report.strongest_topic %}
+        <div class="text-base font-bold text-[#111111] mt-1 truncate" title="{{ report.strongest_topic }}">
+          {{ report.strongest_topic }}
+        </div>
+        <p class="text-xs text-[#525252] mt-1">
+          Your highest-performing topic across tracked practice.
+        </p>
+        {% else %}
+        <div class="text-sm font-semibold text-[#525252] mt-1">
+          No topic data yet
+        </div>
+        <p class="text-xs text-[#666666] mt-1">
+          Complete evaluated practice to highlight your strongest topic.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Needs Improvement -->
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm flex items-start gap-4">
+      <div class="w-10 h-10 rounded-xl bg-[#FEFCE8] border border-[#FEF08A] flex items-center justify-center text-[#854D0E] shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+          Needs Improvement
+        </div>
+        {% if report and report.needs_improvement %}
+        <div class="text-base font-bold text-[#111111] mt-1 truncate" title="{{ report.needs_improvement }}">
+          {{ report.needs_improvement }}
+        </div>
+        <p class="text-xs text-[#525252] mt-1">
+          {% if report.strongest_topic and report.strongest_topic == report.needs_improvement %}
+            Your only tracked topic so far — practice additional topics to compare focus areas.
+          {% else %}
+            Recommended topic to revisit for stronger mastery.
+          {% endif %}
+        </p>
+        {% else %}
+        <div class="text-sm font-semibold text-[#525252] mt-1">
+          No focus areas yet
+        </div>
+        <p class="text-xs text-[#666666] mt-1">
+          Practice a few topics to see where extra review will help most.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       5. LEARNING ANALYTICS CHARTS
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- A. Weekly Activity Chart -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            Weekly Activity
+          </h3>
+          <p class="text-[11px] text-[#666666] mt-0.5">
+            Your study and practice activity each day
+          </p>
+        </div>
+      </div>
+
+      {% set timeline_data = report.timeline if report and report.timeline else [] %}
+
+      {% if timeline_data and report.total_weekly_activity > 0 %}
+      <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 h-[320px] shadow-sm">
+        <div class="relative h-full w-full" id="weeklyActivityContainer">
+          <canvas id="weeklyActivityChartCanvas"></canvas>
+        </div>
+      </div>
+      {% else %}
+      <div class="rounded-2xl bg-white border border-[#E5E5E0] h-[320px] flex flex-col items-center justify-center text-center p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#666666] mb-2">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <p class="text-xs font-bold text-[#111111]">
+          No activity data yet
+        </p>
+        <p class="text-xs text-[#666666] mt-1">
+          Your weekly activity chart will appear here.
+        </p>
+      </div>
+      {% endif %}
+    </div>
+
+
+    <!-- B. Practice Accuracy Chart -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Practice Accuracy
+          </h3>
+          <p class="text-[11px] text-[#666666] mt-0.5">
+            Correct and incorrect practice answers
+          </p>
+        </div>
+      </div>
+
+      {% if practiced_topics and report and report.practice_attempts > 0 %}
+      <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 h-[320px] shadow-sm">
+        <div class="relative h-full w-full" id="weeklyAccuracyContainer">
+          <canvas id="weeklyAccuracyChartCanvas"></canvas>
+        </div>
+      </div>
+      {% else %}
+      <div class="rounded-2xl bg-white border border-[#E5E5E0] h-[320px] flex flex-col items-center justify-center text-center p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#666666] mb-2">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <p class="text-xs font-bold text-[#111111]">
+          No practice data yet
+        </p>
+        <p class="text-xs text-[#666666] mt-1">
+          Complete some practice questions to see your accuracy.
+        </p>
+      </div>
+      {% endif %}
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       6. TOPICS PRACTICED THIS WEEK
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section>
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          Topics Practiced This Week
+        </h3>
+        <p class="text-[11px] text-[#666666] mt-0.5">
+          Your practice performance by topic over the last 7 days
+        </p>
+      </div>
+    </div>
+
+    {% if practiced_topics and practiced_topics | length > 0 %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] overflow-hidden shadow-sm">
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-[#E5E5E0] text-left text-[10px] uppercase tracking-wider text-[#666666] bg-[#FAF9F6]">
+              <th class="px-5 py-3.5 font-bold">Topic Name</th>
+              <th class="px-5 py-3.5 font-bold">Practice Attempts</th>
+              <th class="px-5 py-3.5 font-bold">Correct Attempts</th>
+              <th class="px-5 py-3.5 font-bold">Accuracy</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E5E0]">
+            {% for tp in practiced_topics %}
+            <tr class="hover:bg-[#FAF9F6] transition-colors">
+              <td class="px-5 py-3.5 font-bold text-[#111111]">
+                {{ tp.topic }}
+              </td>
+              <td class="px-5 py-3.5 text-[#525252] text-xs font-semibold">
+                {{ tp.attempt_count }}
+              </td>
+              <td class="px-5 py-3.5 text-[#166534] text-xs font-bold">
+                {{ tp.correct_count }}
+              </td>
+              <td class="px-5 py-3.5">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#F5F5F0] text-[#111111] border border-[#E5E5E0]">
+                  {{ tp.accuracy_percentage | round(0) | int }}%
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div class="md:hidden divide-y divide-[#E5E5E0]">
+        {% for tp in practiced_topics %}
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="font-bold text-sm text-[#111111]">
+              {{ tp.topic }}
+            </div>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#F5F5F0] text-[#111111] border border-[#E5E5E0]">
+              {{ tp.accuracy_percentage | round(0) | int }}%
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+              <div class="text-[10px] uppercase tracking-wider text-[#666666]">Attempts</div>
+              <div class="text-lg font-extrabold text-[#111111] mt-1">{{ tp.attempt_count }}</div>
+            </div>
+            <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] p-3">
+              <div class="text-[10px] uppercase tracking-wider text-[#666666]">Correct</div>
+              <div class="text-lg font-extrabold text-[#166534] mt-1">{{ tp.correct_count }}</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-6 text-center shadow-sm">
+      <p class="text-xs font-bold text-[#111111]">
+        No topics practiced this week yet
+      </p>
+      <p class="text-xs text-[#666666] mt-1">
+        Topics from your evaluated practice questions in the last 7 days will appear here.
+      </p>
+    </div>
+    {% endif %}
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       7. WEEKLY ACTIVITY TIMELINE
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <section>
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Weekly Activity Timeline
+        </h3>
+        <p class="text-[11px] text-[#666666] mt-0.5">
+          A day-by-day view of your learning activity
+        </p>
+      </div>
+    </div>
+
+    {% if timeline_data %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 sm:p-6 shadow-sm">
+      <div class="relative border-l-2 border-[#E5E5E0] ml-4 pl-6 space-y-6">
+
+        {% for day in timeline_data %}
+        <div class="relative group">
+          <!-- Timeline Dot -->
+          <div class="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white transition-transform group-hover:scale-125
+                      {% if day.has_activity %}bg-[#166534]{% else %}bg-[#CCCCCC]{% endif %}">
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-[#111111]">
+                  {{ day.day_name }}
+                </span>
+                <span class="text-xs text-[#666666]">
+                  {{ day.date }}
+                </span>
+
+                {% if day.is_today %}
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F1E2C2] text-[#111111] border border-[#E2D2B0]">
+                  Today
+                </span>
+                {% endif %}
+              </div>
+
+              <p class="text-xs font-medium mt-1 {% if day.has_activity %}text-[#166534]{% else %}text-[#666666]{% endif %}">
+                {{ day.activity_summary }}
+              </p>
+            </div>
+
+            {% if day.has_activity %}
+            <div class="inline-flex items-center gap-1.5 self-start sm:self-auto text-[11px] font-bold text-[#166534] bg-[#F0FDF4] border border-[#BBF7D0] px-3 py-1.5 rounded-lg">
+              <svg class="w-3.5 h-3.5 text-[#166534]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Active
+            </div>
+            {% else %}
+            <div class="self-start sm:self-auto text-[11px] font-medium text-[#666666] bg-[#F5F5F0] border border-[#E5E5E0] px-3 py-1.5 rounded-lg">
+              No activity
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+    {% else %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-6 text-center shadow-sm">
+      <p class="text-xs font-bold text-[#111111]">
+        No timeline data available yet
+      </p>
+      <p class="text-xs text-[#666666] mt-1">
+        Your daily learning activity over the last 7 days will appear here.
+      </p>
+    </div>
+    {% endif %}
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       8. WEEKLY GOALS
+       ═══════════════════════════════════════════════════════════════ -->
+
+  {% set weekly_goals = report.goals if report and report.goals else [] %}
+
+  <section>
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Weekly Goals
+        </h3>
+        <p class="text-[11px] text-[#666666] mt-0.5">
+          Your progress toward this week's learning targets
+        </p>
+      </div>
+    </div>
+
+    {% if weekly_goals and weekly_goals | length > 0 %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {% for g in weekly_goals %}
+      {% set g_pct = [g.get('percentage', 0) | int, 100] | min %}
+      {% set g_status = g.get('status', 'Not Started') %}
+      {% set g_unit = g.get('unit', '') %}
+      <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#111111] shrink-0">
+              {% if g.get('id') == 'study_sessions' %}
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              {% elif g.get('id') == 'practice_attempts' %}
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              {% else %}
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              {% endif %}
+            </div>
+            <h4 class="text-sm font-bold text-[#111111] truncate">
+              {{ g.get('title', 'Goal') }}
+            </h4>
+          </div>
+
+          {% if g_status == 'Completed' %}
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0] shrink-0">
+            Completed
+          </span>
+          {% elif g_status == 'In Progress' %}
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A] shrink-0">
+            In Progress
+          </span>
+          {% else %}
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#F5F5F0] text-[#666666] border border-[#E5E5E0] shrink-0">
+            Not Started
+          </span>
+          {% endif %}
+        </div>
+
+        <div>
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-[#525252]">
+              {{ g.get('current', 0) }}{% if g_unit == '%' %}%{% else %} {{ g_unit }}{% endif %} / {{ g.get('target', 0) }}{% if g_unit == '%' %}%{% else %} {{ g_unit }}{% endif %}
+            </span>
+            <span class="text-xs font-mono font-bold text-[#111111]">
+              {{ g_pct }}%
+            </span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-[#F5F5F0] border border-[#E5E5E0] overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 {% if g_status == 'Completed' %}bg-[#22C55E]{% else %}bg-[#111111]{% endif %}"
+                 style="width: {{ g_pct }}%"></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-6 text-center shadow-sm">
+      <p class="text-xs font-bold text-[#111111]">
+        No weekly goals available yet
+      </p>
+      <p class="text-xs text-[#666666] mt-1">
+        Your weekly targets for study sessions, practice attempts, and mastery will appear here.
+      </p>
+    </div>
+    {% endif %}
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       9. ACHIEVEMENTS
+       ═══════════════════════════════════════════════════════════════ -->
+
+  {% set weekly_achievements = report.achievements if report and report.achievements else [] %}
+
+  <section>
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#111111]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          Achievements
+        </h3>
+        <p class="text-[11px] text-[#666666] mt-0.5">
+          Milestones unlocked from your weekly study and mastery progress
+        </p>
+      </div>
+    </div>
+
+    {% if weekly_achievements and weekly_achievements | length > 0 %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {% for ach in weekly_achievements %}
+      <div class="rounded-2xl bg-white border border-[#E5E5E0] p-5 shadow-sm flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-[#F1E2C2] border border-[#E2D2B0] flex items-center justify-center text-[#111111] shrink-0">
+          {% if 'Consistent' in ach.get('title', '') %}
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {% elif 'Champion' in ach.get('title', '') %}
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {% else %}
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+          {% endif %}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-[#111111] truncate">
+              {{ ach.get('title', 'Achievement') }}
+            </h4>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0] shrink-0">
+              Unlocked
+            </span>
+          </div>
+          <p class="text-xs text-[#525252] mt-1 leading-relaxed">
+            {{ ach.get('description', '') }}
+          </p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="rounded-2xl bg-white border border-[#E5E5E0] p-6 text-center shadow-sm flex flex-col items-center">
+      <div class="w-10 h-10 rounded-xl bg-[#F5F5F0] border border-[#E5E5E0] flex items-center justify-center text-[#666666] mb-2">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+      </div>
+      <p class="text-xs font-bold text-[#111111]">
+        No achievements unlocked this week yet
+      </p>
+      <p class="text-xs text-[#666666] mt-1">
+        Complete weekly study sessions, practice attempts, or reach 80%+ mastery to unlock badges.
+      </p>
+    </div>
+    {% endif %}
+  </section>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CHART.JS
+     ═══════════════════════════════════════════════════════════════ -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+(function() {
+
+  /* ═══════════════════════════════════════════════════════
+     WEEKLY ACTIVITY BAR CHART
+  ═══════════════════════════════════════════════════════ */
+
+  function initializeWeeklyActivityChart(timelineData) {
+    const canvas = document.getElementById('weeklyActivityChartCanvas');
+    if (!canvas || !timelineData || !timelineData.length || typeof Chart === 'undefined') return;
+
+    const labels = timelineData.map(item => (item.day_name || '').slice(0, 3));
+    const dataPoints = timelineData.map(item => (item.session_count || 0) + (item.attempt_count || 0));
+
+    if (window.weeklyActivityChart && typeof window.weeklyActivityChart.destroy === 'function') {
+      window.weeklyActivityChart.destroy();
+    }
+
+    const ctx = canvas.getContext('2d');
+
+    window.weeklyActivityChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: dataPoints,
+          backgroundColor: '#111111',
+          borderColor: '#111111',
+          borderWidth: 1,
+          borderRadius: 4,
+          barThickness: 18
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111111',
+            titleColor: '#FFFFFF',
+            bodyColor: '#E5E5E5',
+            borderColor: '#333333',
+            borderWidth: 1,
+            padding: 10,
+            callbacks: {
+              label: function(context) {
+                return ` Activities: ${context.parsed.y}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: '#E5E5E0', drawBorder: false },
+            ticks: { color: '#666666', font: { size: 10 } }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: '#E5E5E0', drawBorder: false },
+            ticks: { color: '#666666', font: { size: 10 }, stepSize: 1, precision: 0 }
+          }
+        }
+      }
+    });
+  }
+
+
+  /* ═══════════════════════════════════════════════════════
+     PRACTICE ACCURACY DOUGHNUT CHART
+  ═══════════════════════════════════════════════════════ */
+
+  function initializeWeeklyAccuracyChart(practicedTopicsData) {
+    const canvas = document.getElementById('weeklyAccuracyChartCanvas');
+    if (!canvas || !practicedTopicsData || !practicedTopicsData.length || typeof Chart === 'undefined') return;
+
+    let totalCorrect = 0;
+    let totalIncorrect = 0;
+
+    practicedTopicsData.forEach(item => {
+      const correct = item.correct_count || 0;
+      const total = item.attempt_count || 0;
+      totalCorrect += correct;
+      totalIncorrect += Math.max(total - correct, 0);
+    });
+
+    const totalAttempts = totalCorrect + totalIncorrect;
+    if (totalAttempts <= 0) return;
+
+    if (window.weeklyAccuracyChart && typeof window.weeklyAccuracyChart.destroy === 'function') {
+      window.weeklyAccuracyChart.destroy();
+    }
+
+    const ctx = canvas.getContext('2d');
+    const accuracyPct = Math.round((totalCorrect / totalAttempts) * 100);
+
+    window.weeklyAccuracyChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Correct', 'Incorrect'],
+        datasets: [{
+          data: [totalCorrect, totalIncorrect],
+          backgroundColor: ['#22C55E', '#EF4444'],
+          borderColor: ['#22C55E', '#EF4444'],
+          borderWidth: 1,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '72%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#111111', font: { size: 10, weight: 'bold' }, boxWidth: 10, padding: 10 }
+          },
+          tooltip: {
+            backgroundColor: '#111111',
+            titleColor: '#FFFFFF',
+            bodyColor: '#E5E5E5',
+            borderColor: '#333333',
+            borderWidth: 1,
+            padding: 10
+          }
+        }
+      },
+      plugins: [{
+        id: 'centerAccuracyText',
+        beforeDraw: function(chart) {
+          const width = chart.width;
+          const height = chart.height;
+          const chartCtx = chart.ctx;
+
+          chartCtx.save();
+          chartCtx.textBaseline = 'middle';
+          chartCtx.textAlign = 'center';
+          chartCtx.font = 'bold 13px sans-serif';
+          chartCtx.fillStyle = '#111111';
+
+          const text = accuracyPct + '% Accuracy';
+          const legendHeight = chart.legend ? chart.legend.height : 0;
+          const centerY = (height - legendHeight) / 2;
+
+          chartCtx.fillText(text, width / 2, centerY);
+          chartCtx.restore();
+        }
+      }]
+    });
+  }
+
+
+  /* ═══════════════════════════════════════════════════════
+     DATA FROM FLASK
+  ═══════════════════════════════════════════════════════ */
+
+  const timelineData = {{ (report.timeline if report and report.timeline else []) | tojson }};
+  const topicListData = {{ (report.practiced_topics_list if report and report.practiced_topics_list else []) | tojson }};
+
+  /* INITIALIZE */
+  initializeWeeklyActivityChart(timelineData);
+  initializeWeeklyAccuracyChart(topicListData);
+
+})();
+</script>
+
+{% endblock %}

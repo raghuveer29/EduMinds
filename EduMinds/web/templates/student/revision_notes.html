@@ -1,0 +1,502 @@
+{% extends "base.html" %}
+{% block title %}Smart Revision Notes – EduMinds{% endblock %}
+{% block page_title %}Smart Revision Notes{% endblock %}
+{% block content %}
+
+<div class="p-4 sm:p-6 space-y-7 max-w-[1400px] mx-auto">
+  
+  <!-- Back navigation & top actions -->
+  <div class="flex items-center justify-between">
+    <a href="{{ url_for('student.student_progress') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#525252] hover:text-[#111111] transition">
+      <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+      <span>Back to My Progress</span>
+    </a>
+  </div>
+
+  <!-- Hero & Date Range Selector Card -->
+  <div class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 relative overflow-hidden shadow-sm">
+    <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="max-w-xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F0] border border-[#E5E5E0] text-[#404040] text-xs font-bold mb-3">
+          <span class="h-2 w-2 rounded-full bg-[#B45309]"></span>
+          <span>Personalized Date-Based Revision</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-display tracking-tight text-[#111111] mb-2">Smart Revision Notes</h2>
+        <p class="text-sm text-[#525252] leading-relaxed font-medium">
+          Select a learning timeframe to generate high-yield revision notes and active-recall checks strictly based on your actual study history, practice results, and past mistakes.
+        </p>
+      </div>
+
+      <!-- Date Selection Form -->
+      <div class="bg-[#FAF9F6] border border-[#E5E5E0] rounded-2xl p-5 shadow-2xs shrink-0 w-full lg:w-auto">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3 flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+          <span>Revision Period</span>
+        </div>
+        <form method="GET" action="{{ url_for('student.student_revision_notes') }}" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+          <div>
+            <label for="start_date" class="block text-[11px] font-bold text-[#404040] mb-1">Start Date</label>
+            <input
+              type="date"
+              id="start_date"
+              name="start_date"
+              value="{{ notes_data.start_date }}"
+              max="{{ notes_data.today }}"
+              class="bg-[#FFFFFF] border border-[#E5E5E0] text-[#111111] text-xs font-medium rounded-xl px-3 py-2 focus:border-[#111111] focus:outline-none w-full"
+              required
+            >
+          </div>
+          <div>
+            <label for="end_date" class="block text-[11px] font-bold text-[#404040] mb-1">End Date</label>
+            <input
+              type="date"
+              id="end_date"
+              name="end_date"
+              value="{{ notes_data.end_date }}"
+              max="{{ notes_data.today }}"
+              class="bg-[#FFFFFF] border border-[#E5E5E0] text-[#111111] text-xs font-medium rounded-xl px-3 py-2 focus:border-[#111111] focus:outline-none w-full"
+              required
+            >
+          </div>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold shadow-2xs transition inline-flex items-center justify-center gap-2 border border-[#D6C49D] whitespace-nowrap cursor-pointer active:scale-95"
+          >
+            <span>Generate Revision</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Validation / Error Alert -->
+  {% if notes_data.error_message %}
+  <div class="rounded-2xl bg-[#FEF2F2] border border-[#FECACA] p-5 flex items-center gap-4 text-[#991B1B]">
+    <div class="h-10 w-10 rounded-xl bg-[#FFFFFF] border border-[#FECACA] grid place-items-center text-[#991B1B] shrink-0">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+    </div>
+    <div>
+      <div class="text-sm font-bold text-[#991B1B]">Invalid Date Range</div>
+      <div class="text-xs text-[#7F1D1D] mt-0.5 font-medium">{{ notes_data.error_message }}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Empty State (No Academic Activity in Selected Range) -->
+  {% if notes_data.success and not notes_data.has_activity and not notes_data.error_message %}
+  <div class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-8 sm:p-12 text-center space-y-4 shadow-sm">
+    <div class="h-14 w-14 mx-auto rounded-2xl bg-[#FAF9F6] border border-[#E5E5E0] flex items-center justify-center text-[#111111]">
+      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+    </div>
+    <div class="max-w-md mx-auto space-y-2">
+      <h3 class="text-lg font-bold text-[#111111]">No Learning Activity Found</h3>
+      <p class="text-xs text-[#525252] leading-relaxed">
+        No academic learning activity was recorded between <strong class="text-[#111111]">{{ notes_data.start_date }}</strong> and <strong class="text-[#111111]">{{ notes_data.end_date }}</strong>.
+      </p>
+      <p class="text-xs text-[#525252]">
+        Try expanding your date range above, or start a study session with AI Mentor to build your learning record.
+      </p>
+    </div>
+    <div class="pt-2">
+      <a href="{{ url_for('student.ai_mentor_home') }}" class="px-5 py-2.5 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-xs font-bold shadow-2xs transition inline-flex items-center gap-2 border border-[#D6C49D]">
+        <span>Start AI Mentor Session</span>
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Activity & Revision Content -->
+  {% if notes_data.has_activity %}
+  
+  <!-- Period Summary & Topic Classification -->
+  <div class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 shadow-sm space-y-5">
+    
+    <!-- KPI Summary Row -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E0]">
+      <div class="text-xs font-semibold text-[#404040] flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#166534]"></span>
+        <span>Analyzed activity from <strong class="text-[#111111]">{{ notes_data.start_date }}</strong> to <strong class="text-[#111111]">{{ notes_data.end_date }}</strong>:</span>
+      </div>
+      
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] text-[#404040] font-semibold">
+          <svg class="w-3.5 h-3.5 text-[#111111] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25"/></svg>
+          <strong class="text-[#111111]">{{ notes_data.summary_stats.topics_count }}</strong> Topics
+        </span>
+        {% if notes_data.summary_stats.practice_count > 0 %}
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] text-[#404040] font-semibold">
+          <svg class="w-3.5 h-3.5 text-[#6D28D9] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z"/></svg>
+          <strong class="text-[#6D28D9]">{{ notes_data.summary_stats.practice_count }}</strong> Practice Attempts
+        </span>
+        {% endif %}
+        {% if notes_data.summary_stats.quiz_count > 0 %}
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] text-[#404040] font-semibold">
+          <svg class="w-3.5 h-3.5 text-[#0E7490] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          <strong class="text-[#0E7490]">{{ notes_data.summary_stats.quiz_count }}</strong> Quizzes
+        </span>
+        {% endif %}
+        {% if notes_data.summary_stats.signals_count > 0 %}
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E5E5E0] text-[#404040] font-semibold">
+          <svg class="w-3.5 h-3.5 text-[#92400E] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+          <strong class="text-[#92400E]">{{ notes_data.summary_stats.signals_count }}</strong> Mentor Discussions
+        </span>
+        {% endif %}
+        {% if notes_data.summary_stats.mistakes_count > 0 %}
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] font-semibold">
+          <svg class="w-3.5 h-3.5 text-[#991B1B] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+          <strong class="text-[#991B1B] font-bold">{{ notes_data.summary_stats.mistakes_count }}</strong> Mistakes Targeted
+        </span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Topic Badges by Category -->
+    <div class="space-y-3">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#525252]">Topics Studied in this Period &amp; Targeted Actions</div>
+      <div class="flex flex-wrap gap-2.5">
+        {% if notes_data.topic_categories.needs_revision %}
+          {% for topic in notes_data.topic_categories.needs_revision %}
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs font-bold shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
+            <span>{{ topic }}</span>
+            <span class="text-[10px] text-[#7F1D1D] font-semibold">(Needs Revision)</span>
+            <div class="inline-flex items-center gap-1.5 ml-1 border-l border-[#FCA5A5] pl-2">
+              <a href="{{ url_for('student.ai_quiz', topic=topic) }}" class="px-2.5 py-1 rounded-lg bg-[#FFFFFF] hover:bg-[#FEE2E2] text-[#991B1B] text-[10px] font-bold transition inline-flex items-center gap-1 border border-[#FCA5A5]" title="Take Targeted AI Quiz on {{ topic }}">
+                <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                <span>Targeted Quiz</span>
+              </a>
+              <a href="{{ url_for('student.ai_mentor_chat') }}?topic={{ topic|urlencode }}" class="px-2.5 py-1 rounded-lg bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-[10px] font-bold transition inline-flex items-center gap-1 border border-[#D6C49D]" title="Discuss {{ topic }} with AI Mentor">
+                <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+                <span>Discuss</span>
+              </a>
+            </div>
+          </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if notes_data.topic_categories.practiced %}
+          {% for topic in notes_data.topic_categories.practiced %}
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-[#FEFCE8] border border-[#FEF08A] text-[#854D0E] text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-[#CA8A04]"></span>
+            <span>{{ topic }}</span>
+            <span class="text-[10px] text-[#854D0E] font-semibold">(Practiced)</span>
+            <a href="{{ url_for('student.ai_quiz', topic=topic) }}" class="ml-1 px-2.5 py-1 rounded-lg bg-[#FFFFFF] hover:bg-[#FEF9C3] text-[#854D0E] text-[10px] font-bold transition inline-flex items-center gap-1 border border-[#FDE047]" title="Quiz on {{ topic }}">
+              <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              <span>Quiz</span>
+            </a>
+          </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if notes_data.topic_categories.mostly_learned %}
+          {% for topic in notes_data.topic_categories.mostly_learned %}
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-[#F0FDF4] border border-[#BBF7D0] text-[#166534] text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+            <span>{{ topic }}</span>
+            <span class="text-[10px] text-[#166534] font-semibold">(Mostly Learned)</span>
+            <a href="{{ url_for('student.ai_quiz', topic=topic) }}" class="ml-1 px-2.5 py-1 rounded-lg bg-[#FFFFFF] hover:bg-[#DCFCE7] text-[#166534] text-[10px] font-bold transition inline-flex items-center gap-1 border border-[#86EFAC]" title="Refresher Quiz on {{ topic }}">
+              <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              <span>Quiz</span>
+            </a>
+          </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if notes_data.topic_categories.unpracticed %}
+          {% for topic in notes_data.topic_categories.unpracticed %}
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-[#FAF9F6] border border-[#E5E5E0] text-[#111111] text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-[#737373]"></span>
+            <span>{{ topic }}</span>
+            <span class="text-[10px] text-[#525252] font-semibold">(Discussed)</span>
+            <a href="{{ url_for('student.ai_quiz', topic=topic) }}" class="ml-1 px-2.5 py-1 rounded-lg bg-[#FFFFFF] hover:bg-[#F1E2C2] text-[#111111] text-[10px] font-bold transition inline-flex items-center gap-1 border border-[#D6C49D]" title="Quiz on {{ topic }}">
+              <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              <span>Quiz</span>
+            </a>
+          </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Quick Check Cards (Active Recall) -->
+  {% if notes_data.quick_checks %}
+  <div class="rounded-2xl bg-[#FFFFFF] border border-[#D6C49D] p-6 shadow-sm space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="h-8 w-8 rounded-lg bg-[#F1E2C2] border border-[#D6C49D] grid place-items-center text-[#111111] shrink-0">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+        </div>
+        <h3 class="text-base font-bold font-display text-[#111111]">Quick Check &amp; Active Recall</h3>
+      </div>
+      <span class="text-[11px] font-bold text-[#111111] bg-[#F1E2C2] border border-[#D6C49D] px-3 py-1 rounded-full">
+        {{ notes_data.quick_checks|length }} Questions
+      </span>
+    </div>
+    <p class="text-xs text-[#525252] font-medium">
+      Test your recall on the concepts and mistake areas from this period. Click to reveal answers.
+    </p>
+
+    <div class="grid gap-3 pt-2">
+      {% for qc in notes_data.quick_checks %}
+      <div class="bg-[#FAF9F6] border border-[#E5E5E0] rounded-xl p-4 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="h-6 w-6 rounded-lg bg-[#F1E2C2] border border-[#D6C49D] text-[#111111] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              {{ qc.number }}
+            </span>
+            <div class="text-xs font-semibold text-[#111111] leading-relaxed">
+              {{ qc.question }}
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="toggleQuickCheckAnswer('qc-ans-{{ loop.index }}', this)"
+            class="px-3.5 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#F1E2C2] text-[#111111] text-[11px] font-bold border border-[#DCDCD6] hover:border-[#D6C49D] transition shrink-0 cursor-pointer self-end sm:self-auto"
+          >
+            Show Answer
+          </button>
+        </div>
+        <div id="qc-ans-{{ loop.index }}" class="hidden mt-3 text-xs text-[#166534] bg-[#F0FDF4] rounded-lg p-3 border border-[#BBF7D0] leading-relaxed">
+          <strong class="text-[#14532D] font-bold">Answer:</strong> {{ qc.answer }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- The AI Generated Notes Markdown Render (High-Contrast Theme-Aware) -->
+  <div class="rounded-2xl bg-[#FFFFFF] border border-[#E5E5E0] p-6 sm:p-8 shadow-sm">
+    <div class="revision-markdown-body max-w-none">
+      {{ notes_data.notes_html | safe }}
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex flex-wrap items-center justify-center mt-6 gap-4">
+    {% if notes_data.topic_categories.needs_revision and notes_data.topic_categories.needs_revision|length > 0 %}
+    <a href="{{ url_for('student.ai_quiz', topic=notes_data.topic_categories.needs_revision[0]) }}" class="px-6 py-3 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold shadow-sm transition inline-flex items-center gap-2 border border-[#7F1D1D]">
+      <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+      <span>Targeted Quiz ({{ notes_data.topic_categories.needs_revision[0] }})</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
+    {% endif %}
+    <a href="{{ url_for('student.ai_mentor_home') }}" class="px-6 py-3 rounded-xl bg-[#F1E2C2] hover:bg-[#E8D6B0] text-[#111111] text-sm font-bold shadow-sm transition inline-flex items-center gap-2 border border-[#D6C49D]">
+      <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+      <span>AI Mentor Experience</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
+  </div>
+
+  {% endif %}
+
+</div>
+
+<!-- Client-side Quick Check Toggle Script -->
+<script>
+  function toggleQuickCheckAnswer(answerId, btn) {
+    var ansEl = document.getElementById(answerId);
+    if (!ansEl) return;
+    if (ansEl.classList.contains('hidden')) {
+      ansEl.classList.remove('hidden');
+      btn.innerText = 'Hide Answer';
+      btn.classList.add('bg-[#F1E2C2]', 'border-[#D6C49D]');
+      btn.classList.remove('bg-[#FFFFFF]');
+    } else {
+      ansEl.classList.add('hidden');
+      btn.innerText = 'Show Answer';
+      btn.classList.remove('bg-[#F1E2C2]', 'border-[#D6C49D]');
+      btn.classList.add('bg-[#FFFFFF]');
+    }
+  }
+</script>
+
+<!-- High-Contrast Markdown Typography for Smart Revision Notes -->
+<style>
+  /* Base typography mapped cleanly for EduMinds permanent light theme */
+  .revision-markdown-body {
+    color: #262626;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Headings */
+  .revision-markdown-body h1 {
+    color: #111111 !important;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #E5E5E0;
+  }
+
+  .revision-markdown-body h2 {
+    color: #111111 !important;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid #E5E5E0;
+  }
+
+  .revision-markdown-body h3 {
+    color: #92400E !important;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .revision-markdown-body h4,
+  .revision-markdown-body h5 {
+    color: #111111 !important;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Body Text */
+  .revision-markdown-body p {
+    color: #262626;
+    margin-bottom: 1rem;
+    line-height: 1.65;
+  }
+
+  .revision-markdown-body strong,
+  .revision-markdown-body b {
+    color: #111111 !important;
+    font-weight: 700;
+  }
+
+  .revision-markdown-body em,
+  .revision-markdown-body i {
+    color: #404040;
+    font-style: italic;
+  }
+
+  /* Lists */
+  .revision-markdown-body ul {
+    list-style-type: disc;
+    margin-left: 1.5rem;
+    margin-bottom: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .revision-markdown-body ol {
+    list-style-type: decimal;
+    margin-left: 1.5rem;
+    margin-bottom: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .revision-markdown-body li {
+    color: #262626;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  .revision-markdown-body ul > li::marker,
+  .revision-markdown-body ol > li::marker {
+    color: #92400E;
+    font-weight: 700;
+  }
+
+  /* Links */
+  .revision-markdown-body a {
+    color: #92400E;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+    transition: opacity 0.15s ease;
+  }
+
+  .revision-markdown-body a:hover {
+    color: #78350F;
+  }
+
+  /* Code Blocks & Inline Code */
+  .revision-markdown-body code {
+    background-color: #F5F5F0;
+    border: 1px solid #E5E5E0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.375rem;
+    color: #111111;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.825em;
+  }
+
+  .revision-markdown-body pre {
+    background-color: #FAF9F6;
+    border: 1px solid #E5E5E0;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .revision-markdown-body pre code {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    color: #111111;
+    font-size: 0.85rem;
+  }
+
+  /* Blockquotes */
+  .revision-markdown-body blockquote {
+    border-left: 3px solid #D6C49D;
+    background-color: #FAF9F6;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    color: #404040;
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .revision-markdown-body hr {
+    border: 0;
+    border-top: 1px solid #E5E5E0;
+    margin: 1.75rem 0;
+  }
+
+  /* High-Contrast Priority Badge Enhancements inside generated notes */
+  .revision-markdown-body .text-rose-300 {
+    color: #991B1B !important;
+    background-color: #FEF2F2 !important;
+    border-color: #FECACA !important;
+  }
+
+  .revision-markdown-body .text-amber-300 {
+    color: #854D0E !important;
+    background-color: #FEFCE8 !important;
+    border-color: #FEF08A !important;
+  }
+
+  .revision-markdown-body .text-emerald-300 {
+    color: #166534 !important;
+    background-color: #F0FDF4 !important;
+    border-color: #BBF7D0 !important;
+  }
+</style>
+{% endblock %}

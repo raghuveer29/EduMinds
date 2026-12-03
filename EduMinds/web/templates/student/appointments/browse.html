@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Providers - EduMinds AI{% endblock %}
+
+{% block content %}
+<div class="p-4 sm:p-6 space-y-8 animate-fade-up max-w-[1400px] mx-auto">
+    <!-- Header & Toggle -->
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mt-4">
+        <div>
+            <h1 class="text-3xl font-display font-extrabold tracking-tight text-slate-100">Browse {{ provider_type | capitalize }}s</h1>
+            <p class="text-sm text-slate-400 mt-1">Connect with our qualified counseling or mentoring specialists.</p>
+        </div>
+        
+        <div class="flex bg-ink-900 border border-ink-750 p-1 rounded-xl">
+            <a href="{{ url_for('appointments.browse_providers', type='mentor') }}" 
+               class="px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-150 {% if provider_type == 'mentor' %}bg-brand-600 text-white shadow-glow{% else %}text-slate-400 hover:text-slate-200{% endif %}">
+                Mentors
+            </a>
+            <a href="{{ url_for('appointments.browse_providers', type='counselor') }}" 
+               class="px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-150 {% if provider_type == 'counselor' %}bg-mint-600 text-ink-950 shadow-glow-cyan{% else %}text-slate-400 hover:text-slate-200{% endif %}">
+                Counselors
+            </a>
+        </div>
+    </div>
+
+    <!-- Provider Listing Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for provider in providers %}
+            <div class="group rounded-3xl card p-6 flex flex-col justify-between hover:border-brand-500/35 transition-all duration-200 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 h-36 w-36 bg-brand-500/5 blur-[45px] rounded-full pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="h-12 w-12 rounded-2xl border bg-brand-500/10 border-brand-500/20 grid place-items-center text-xl shrink-0 group-hover:scale-105 transition-all">
+                            {% if provider_type == 'mentor' %}👨‍🏫{% else %}🤝{% endif %}
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-display font-bold text-slate-100 truncate">{{ provider.full_name }}</h3>
+                            <span class="text-[10px] text-slate-500 font-mono block">{{ provider.username }}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 space-y-4">
+                        {% if provider_type == 'mentor' %}
+                            <div>
+                                <span class="text-[9px] font-semibold uppercase tracking-wider text-brand-300">Expertise</span>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">{{ provider.expertise_areas or 'General Academic Pacing' }}</p>
+                            </div>
+                        {% else %}
+                            <div>
+                                <span class="text-[9px] font-semibold uppercase tracking-wider text-mint-400">Qualifications</span>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">{{ provider.qualifications or 'Licensed Student Counselor' }}</p>
+                            </div>
+                        {% endif %}
+
+                        <div>
+                            <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-500">Biography</span>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-3 leading-relaxed">{{ provider.bio or 'No bio provided.' }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-ink-800">
+                    <a href="{{ url_for('appointments.provider_profile', username=provider.username, type=provider_type) }}" 
+                       class="block w-full text-center py-2.5 text-xs font-semibold rounded-xl btn-gradient text-white shadow-glow transition">
+                        View Profile & Book
+                    </a>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-span-full py-16 text-center rounded-3xl card max-w-xl mx-auto flex flex-col items-center justify-center space-y-3">
+                <span class="text-4xl">🔍</span>
+                <h3 class="font-display font-semibold text-slate-200">No {{ provider_type }}s found</h3>
+                <p class="text-xs text-slate-400 max-w-xs leading-relaxed">There are currently no active specialists listed under this type. Please check back later.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
