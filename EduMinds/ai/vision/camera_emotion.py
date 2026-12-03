@@ -16,6 +16,7 @@ import json
 import os
 import io
 from collections import deque, Counter
+import requests
 
 # ---------------------------------------------------------------------------
 # Shared state
@@ -100,31 +101,15 @@ def _smooth_and_update(label: str, confidence: int, reason: str) -> dict:
 # Step 2 & 3 — Gemini Vision Analysis
 # ---------------------------------------------------------------------------
 
-_gemini_configured = False
-_vision_model = None
-
-def _init_gemini():
-    global _gemini_configured, _vision_model
-    if not _gemini_configured:
-        import google.generativeai as genai
-        from dotenv import load_dotenv
-        load_dotenv()
-        
-        api_key = os.getenv("GEMINI_API_KEY")
-        if api_key:
-            genai.configure(api_key=api_key)
-            _vision_model = genai.GenerativeModel("gemini-2.0-flash")
-            _gemini_configured = True
-        else:
-            print("[EmotionDetector] Warning: GEMINI_API_KEY not found.")
-
 def _analyze_with_gemini(pil_img) -> dict:
     """Send image to Gemini and parse JSON."""
-    _init_gemini()
-    
-    if not _vision_model:
+    from dotenv import load_dotenv
+    load_dotenv()
+
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
         return {"emotion": "Calm", "confidence": 0, "reason": "API Key missing"}
-        
+
     prompt = (
         "Analyze the facial expression in this image.\n"
         "Choose ONLY one emotion from: Happy, Calm, Nervous, Sad, Excited, Frustrated, Surprised.\n"
@@ -136,9 +121,38 @@ def _analyze_with_gemini(pil_img) -> dict:
         "}"
     )
 
+    image_buffer = io.BytesIO()
+    pil_img.save(image_buffer, format="JPEG", quality=85)
+    image_data = base64.b64encode(image_buffer.getvalue()).decode("ascii")
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+    payload = {
+        "contents": [{
+            "parts": [
+                {"text": prompt},
+                {"inlineData": {"mimeType": "image/jpeg", "data": image_data}},
+            ]
+        }],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
+
     try:
-        response = _vision_model.generate_content([prompt, pil_img])
-        text = response.text.strip()
+        response = requests.post(
+            url,
+            params={"key": api_key},
+            json=payload,
+            timeout=int(os.getenv("GEMINI_TIMEOUT", "45")),
+        )
+        if response.status_code == 429:
+            return {"emotion": "Calm", "confidence": 0, "reason": "API Quota Exceeded"}
+        if not response.ok:
+            print(f"[EmotionDetector] Gemini API request failed (HTTP {response.status_code}).")
+            return {"emotion": "Calm", "confidence": 0, "reason": "Gemini API request failed"}
+
+        candidates = response.json().get("candidates", [])
+        parts = candidates[0].get("content", {}).get("parts", [])
+        text = "".join(part.get("text", "") for part in parts).strip()
+        if not text:
+            raise ValueError("Gemini returned no text.")
         
         # Clean up possible markdown formatting
         if text.startswith("```json"):
@@ -151,11 +165,11 @@ def _analyze_with_gemini(pil_img) -> dict:
         data = json.loads(text.strip())
         return data
         
-    except Exception as exc:
-        err_msg = str(exc)
-        print(f"[EmotionDetector] Gemini API/Parsing error: {err_msg}")
-        if "429" in err_msg or "quota" in err_msg.lower():
-            return {"emotion": "Calm", "confidence": 0, "reason": "API Quota Exceeded"}
+    except requests.RequestException as exc:
+        print(f"[EmotionDetector] Gemini network error ({type(exc).__name__}).")
+        return {"emotion": "Calm", "confidence": 0, "reason": "Gemini API request failed"}
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        print(f"[EmotionDetector] Gemini response error ({type(exc).__name__}).")
         return {"emotion": "Calm", "confidence": 0, "reason": "Failed to parse"}
 
 
